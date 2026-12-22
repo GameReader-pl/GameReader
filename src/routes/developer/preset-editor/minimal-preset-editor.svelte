@@ -2,15 +2,15 @@
   import { onDestroy, onMount, untrack } from "svelte";
   import { beforeNavigate, goto } from "$app/navigation";
   import { open as openFileDialog, save as saveDialog } from "@tauri-apps/plugin-dialog";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { commands } from "$lib/bindings";
-  import type { OcrSettings, Preset } from "$lib/bindings";
-  import { PresetEditorState } from "$lib/components/preset-editor/preset-editor-state.svelte";
-  import { buildPreset, validateRois } from "$lib/components/preset-editor/preset-builder";
-  import ConfirmDialog from "$lib/components/pack-builder/confirm-dialog.svelte";
-  import { success } from "$lib/stores/toast.svelte";
-  import { unsavedWork } from "$lib/stores/unsaved-work.svelte";
-  import PresetEditorWorkspace from "$lib/components/preset-editor/preset-editor-workspace.svelte";
+  import { settingsStore } from "#lib/stores/settings.svelte.ts";
+  import { commands } from "#lib/bindings.ts";
+  import type { OcrSettings, Preset } from "#lib/bindings.ts";
+  import { PresetEditorState } from "#lib/components/preset-editor/preset-editor-state.svelte.ts";
+  import { buildPreset, validateRois } from "#lib/components/preset-editor/preset-builder.ts";
+  import ConfirmDialog from "#lib/components/pack-builder/confirm-dialog.svelte";
+  import { success } from "#lib/stores/toast.svelte.ts";
+  import { unsavedWork } from "#lib/stores/unsaved-work.svelte.ts";
+  import PresetEditorWorkspace from "#lib/components/preset-editor/preset-editor-workspace.svelte";
 
   interface Props {
     /** Document title + `<svelte:head>` title. */

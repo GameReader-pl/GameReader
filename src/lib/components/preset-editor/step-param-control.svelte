@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Slider } from "$lib/components/ui/slider/index.js";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import * as Select from "$lib/components/ui/select/index.js";
+  import { Slider } from "#lib/components/ui/slider/index.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import * as Select from "#lib/components/ui/select/index.ts";
   import type { Field } from "./preprocessing-catalog";
 
   type Props = {

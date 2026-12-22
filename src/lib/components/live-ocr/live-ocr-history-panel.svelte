@@ -2,10 +2,10 @@
   import Copy from "@lucide/svelte/icons/copy";
   import Check from "@lucide/svelte/icons/check";
   import Trash2 from "@lucide/svelte/icons/trash-2";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import type { SubtitleDetectionConfig } from "$lib/bindings";
-  import { copyWithFeedback } from "$lib/utils/clipboard";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import type { SubtitleDetectionConfig } from "#lib/bindings.ts";
+  import { copyWithFeedback } from "#lib/utils/clipboard.ts";
   import { explainFrame, fixed, TONE_CLASS } from "./live-ocr-diagnostics";
   import { HISTORY_LIMIT, type HistoryEntry, type OcrHistory } from "./live-ocr-history.svelte";
   import LiveOcrLineVerdicts from "./live-ocr-line-verdicts.svelte";

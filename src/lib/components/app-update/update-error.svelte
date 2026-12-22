@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { commands } from "$lib/bindings";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { destructive } from "$lib/stores/toast.svelte";
+  import { commands } from "#lib/bindings.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { destructive } from "#lib/stores/toast.svelte.ts";
 
   let { message, offerStore }: { message: string; offerStore: boolean } = $props();
 

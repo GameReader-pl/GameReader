@@ -4,13 +4,13 @@
   import CircleAlert from "@lucide/svelte/icons/circle-alert";
   import CircleCheck from "@lucide/svelte/icons/circle-check";
   import Snowflake from "@lucide/svelte/icons/snowflake";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import { Label } from "$lib/components/ui/label/index.js";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import * as Sheet from "$lib/components/ui/sheet/index.js";
-  import { destructive, success } from "$lib/stores/toast.svelte";
-  import { copyWithFeedback } from "$lib/utils/clipboard";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Label } from "#lib/components/ui/label/index.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import * as Sheet from "#lib/components/ui/sheet/index.ts";
+  import { destructive, success } from "#lib/stores/toast.svelte.ts";
+  import { copyWithFeedback } from "#lib/utils/clipboard.ts";
   import type { PackWizardState } from "./wizard-state.svelte";
 
   type Props = {

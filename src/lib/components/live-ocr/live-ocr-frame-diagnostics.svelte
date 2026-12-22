@@ -1,6 +1,10 @@
 <script lang="ts">
-  import type { FrameDiagnostics, SignalDiagnostics, SubtitleDetectionConfig } from "$lib/bindings";
-  import { countWithShare } from "$lib/components/preset-editor/signal-verdict";
+  import type {
+    FrameDiagnostics,
+    SignalDiagnostics,
+    SubtitleDetectionConfig,
+  } from "#lib/bindings.ts";
+  import { countWithShare } from "#lib/components/preset-editor/signal-verdict.ts";
   import { explainFrame, TONE_CLASS } from "./live-ocr-diagnostics";
   import LiveOcrLineVerdicts from "./live-ocr-line-verdicts.svelte";
 

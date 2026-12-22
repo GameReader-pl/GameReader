@@ -1,7 +1,7 @@
 import { afterEach, expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
 import { tick } from "svelte";
-import ScrollHint from "$lib/components/scroll-hint.svelte";
+import ScrollHint from "#lib/components/scroll-hint.svelte";
 import Tooltip from "./fixtures/tooltip.svelte";
 afterEach(() => vi.unstubAllGlobals());
 test("scroll hint reflects visible overflow in large panes and clears when scrolled or detached", async () => {

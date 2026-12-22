@@ -1,16 +1,16 @@
 import { describe, expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
 import { tick } from "svelte";
-import Output from "$lib/components/live-ocr/live-ocr-output.svelte";
-import HistoryPanel from "$lib/components/live-ocr/live-ocr-history-panel.svelte";
+import Output from "#lib/components/live-ocr/live-ocr-output.svelte";
+import HistoryPanel from "#lib/components/live-ocr/live-ocr-history-panel.svelte";
 import {
   explainFrame,
   explainLine,
   fixed,
   lineText,
-} from "$lib/components/live-ocr/live-ocr-diagnostics";
-import { HISTORY_LIMIT, OcrHistory } from "$lib/components/live-ocr/live-ocr-history.svelte";
-import { DEFAULT_SETTINGS, LiveOcrState } from "$lib/components/live-ocr/live-ocr-state.svelte";
+} from "#lib/components/live-ocr/live-ocr-diagnostics.ts";
+import { HISTORY_LIMIT, OcrHistory } from "#lib/components/live-ocr/live-ocr-history.svelte.ts";
+import { DEFAULT_SETTINGS, LiveOcrState } from "#lib/components/live-ocr/live-ocr-state.svelte.ts";
 import {
   commands,
   type FrameDiagnostics,
@@ -19,7 +19,7 @@ import {
   type LineVerdict,
   type PreviewResult,
   type SignalDiagnostics,
-} from "$lib/bindings";
+} from "#lib/bindings.ts";
 
 const line = (text: string, verdict: LineVerdict, confidence = 0.9): LineDiagnostic => ({
   text,

@@ -1,5 +1,5 @@
 import type { HandleClientError } from "@sveltejs/kit/hooks";
-import { installGlobalErrorLogging, log } from "$lib/logger";
+import { installGlobalErrorLogging, log } from "#lib/logger.ts";
 
 // Forward uncaught errors and unhandled rejections to the backend log pipeline.
 installGlobalErrorLogging();

@@ -22,7 +22,7 @@
 // Centre bands are edges in the prepared image (`center_line_filter::keep`),
 // inclusive on both sides. They are stored a quarter pixel outside the typed
 // edges so a box touching an edge is kept and one a pixel short is not.
-import type { RoiPreset } from "$lib/bindings";
+import type { RoiPreset } from "#lib/bindings.ts";
 import { UI_SCALE, isAnchored, mapSpecToFramePx, stretchGeometry } from "./roi-geometry";
 
 export type Rounding = "up" | "down";

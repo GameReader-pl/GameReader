@@ -1,4 +1,4 @@
-import { commands } from "$lib/bindings";
+import { commands } from "#lib/bindings.ts";
 
 /**
  * Resolves a `cover_url` from the catalog feed into a src usable in an

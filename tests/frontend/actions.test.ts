@@ -1,7 +1,7 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { matches, shortcut } from "$lib/actions/shortcut";
-import { lockBodyScroll, portal } from "$lib/actions/portal";
-import { trapFocus } from "$lib/actions/trap-focus";
+import { matches, shortcut } from "#lib/actions/shortcut.ts";
+import { lockBodyScroll, portal } from "#lib/actions/portal.ts";
+import { trapFocus } from "#lib/actions/trap-focus.ts";
 
 afterEach(() => {
   document.body.replaceChildren();

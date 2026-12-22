@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { platformStore } from "$lib/stores/platform.svelte";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import PlatformCapabilityNotice from "$lib/components/platform-capability-notice.svelte";
-  import { translateOverlayReason } from "$lib/utils/shortcut-status";
+  import { settingsStore } from "#lib/stores/settings.svelte.ts";
+  import { platformStore } from "#lib/stores/platform.svelte.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import PlatformCapabilityNotice from "#lib/components/platform-capability-notice.svelte";
+  import { translateOverlayReason } from "#lib/utils/shortcut-status.ts";
   import Layers from "@lucide/svelte/icons/layers";
   import Tag from "@lucide/svelte/icons/tag";
   import Sparkles from "@lucide/svelte/icons/sparkles";

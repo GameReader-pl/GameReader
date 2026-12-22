@@ -1,4 +1,4 @@
-import type { Preset, RoiPreset } from "$lib/bindings";
+import type { Preset, RoiPreset } from "#lib/bindings.ts";
 import { copySignalDetection, signalDetectionError } from "./signal-detection-model";
 import {
   copyCenterLineFilter,

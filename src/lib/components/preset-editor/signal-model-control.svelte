@@ -7,7 +7,7 @@
   import SignalToleranceControl from "./signal-tolerance-control.svelte";
   import { MAX_HUE_TOLERANCE, colorModelOf, type ColorModel } from "./color-model";
   import { hsvTargetIsGrey, withColorModel, withLegacyTolerance } from "./signal-fit";
-  import type { HsvTolerance, SubtitleSignal } from "$lib/bindings";
+  import type { HsvTolerance, SubtitleSignal } from "#lib/bindings.ts";
 
   type Props = {
     signal: SubtitleSignal;

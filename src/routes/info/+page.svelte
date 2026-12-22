@@ -1,5 +1,5 @@
 <script lang="ts">
-  import BrandMark from "$lib/components/shell/brand-mark.svelte";
+  import BrandMark from "#lib/components/shell/brand-mark.svelte";
   import Globe from "@lucide/svelte/icons/globe";
   import Coffee from "@lucide/svelte/icons/coffee";
   import Mail from "@lucide/svelte/icons/mail";
@@ -11,7 +11,7 @@
   import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
   import ChevronDown from "@lucide/svelte/icons/chevron-down";
   import ChevronUp from "@lucide/svelte/icons/chevron-up";
-  import { onboardingStore } from "$lib/stores/onboarding.svelte";
+  import { onboardingStore } from "#lib/stores/onboarding.svelte.ts";
 
   type Dev = {
     name: string;

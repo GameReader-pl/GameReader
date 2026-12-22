@@ -1,5 +1,5 @@
-import { commands, events, type Repository } from "$lib/bindings";
-import { success, info, destructive as destructiveToast } from "$lib/stores/toast.svelte";
+import { commands, events, type Repository } from "#lib/bindings.ts";
+import { success, info, destructive as destructiveToast } from "#lib/stores/toast.svelte.ts";
 
 /**
  * Manages the list of repository sources (add / remove / enable / refresh). Catalog

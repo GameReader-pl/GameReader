@@ -1,7 +1,7 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
-import { commands } from "$lib/bindings";
-import { settingsStore } from "$lib/stores/settings.svelte";
+import { commands } from "#lib/bindings.ts";
+import { settingsStore } from "#lib/stores/settings.svelte.ts";
 import Sound from "../../src/routes/settings/sound/+page.svelte";
 import { allSettings } from "./settings-fixture";
 import { usePlatform } from "./platform-fixture";

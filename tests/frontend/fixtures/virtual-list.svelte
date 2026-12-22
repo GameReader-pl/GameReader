@@ -1,5 +1,5 @@
 <script lang="ts">
-  import VirtualList from "$lib/components/ui/virtual-list/virtual-list.svelte";
+  import VirtualList from "#lib/components/ui/virtual-list/virtual-list.svelte";
 
   type Props = {
     items: string[];

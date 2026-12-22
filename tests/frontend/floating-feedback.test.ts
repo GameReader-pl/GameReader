@@ -1,8 +1,8 @@
 import { afterEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor } from "@testing-library/svelte";
 import { createRawSnippet, tick } from "svelte";
-import CursorTooltip from "$lib/components/cursor-tooltip.svelte";
-import Popover from "$lib/components/ui/popover/popover.svelte";
+import CursorTooltip from "#lib/components/cursor-tooltip.svelte";
+import Popover from "#lib/components/ui/popover/popover.svelte";
 
 afterEach(() => vi.unstubAllGlobals());
 

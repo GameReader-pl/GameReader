@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import { cardGradientFor, gradientStyle } from "$lib/utils/card-gradient";
-  import { cn } from "$lib/utils.js";
+  import { cardGradientFor, gradientStyle } from "#lib/utils/card-gradient.ts";
+  import { cn } from "#lib/utils.ts";
 
   type Props = {
     seed?: string | null;

@@ -1,7 +1,7 @@
 <script lang="ts">
   import RepeatOff from "@lucide/svelte/icons/repeat-off";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { settingsStore } from "$lib/stores/settings.svelte";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { settingsStore } from "#lib/stores/settings.svelte.ts";
 
   let {
     variant = "settings",

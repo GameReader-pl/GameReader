@@ -7,13 +7,13 @@
   import Link2 from "@lucide/svelte/icons/link-2";
   import Activity from "@lucide/svelte/icons/activity";
   import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import { Label } from "$lib/components/ui/label/index.js";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { Badge } from "$lib/components/ui/badge/index.js";
-  import * as Sheet from "$lib/components/ui/sheet/index.js";
-  import { repositoriesStore } from "$lib/stores/repositories.svelte";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Label } from "#lib/components/ui/label/index.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { Badge } from "#lib/components/ui/badge/index.ts";
+  import * as Sheet from "#lib/components/ui/sheet/index.ts";
+  import { repositoriesStore } from "#lib/stores/repositories.svelte.ts";
 
   let addOpen = $state(false);
   let newName = $state("");

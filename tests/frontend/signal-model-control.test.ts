@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
-import ModelControl from "$lib/components/preset-editor/signal-model-control.svelte";
-import type { SubtitleSignal } from "$lib/bindings";
+import ModelControl from "#lib/components/preset-editor/signal-model-control.svelte";
+import type { SubtitleSignal } from "#lib/bindings.ts";
 
 const red: SubtitleSignal = { color: [204, 73, 47], tolerance: 10 };
 

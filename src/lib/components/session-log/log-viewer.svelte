@@ -13,10 +13,10 @@
   import ListTree from "@lucide/svelte/icons/list-tree";
   import Search from "@lucide/svelte/icons/search";
   import TriangleAlert from "@lucide/svelte/icons/triangle-alert";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import type { LogLine } from "$lib/bindings";
-  import { cn } from "$lib/utils.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import type { LogLine } from "#lib/bindings.ts";
+  import { cn } from "#lib/utils.ts";
   import EventList from "./event-list.svelte";
   import LogFileActions from "./log-file-actions.svelte";
   import TranscriptList from "./transcript-list.svelte";

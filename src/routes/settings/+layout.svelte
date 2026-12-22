@@ -8,10 +8,10 @@
   import Wrench from "@lucide/svelte/icons/wrench";
   import HardDrive from "@lucide/svelte/icons/hard-drive";
   import FolderGit2 from "@lucide/svelte/icons/folder-git-2";
-  import SectionSideNav from "$lib/components/shell/section-side-nav.svelte";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { platformStore } from "$lib/stores/platform.svelte";
-  import { ROUTES } from "$lib/routes";
+  import SectionSideNav from "#lib/components/shell/section-side-nav.svelte";
+  import { settingsStore } from "#lib/stores/settings.svelte.ts";
+  import { platformStore } from "#lib/stores/platform.svelte.ts";
+  import { ROUTES } from "#lib/routes.ts";
 
   let { children } = $props();
 

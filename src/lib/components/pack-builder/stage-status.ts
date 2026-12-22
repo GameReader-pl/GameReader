@@ -1,4 +1,4 @@
-import { countLabel } from "$lib/utils/format";
+import { countLabel } from "#lib/utils/format.ts";
 import type { PackWizardState, StepId } from "./wizard-state.svelte";
 
 export type StageState = "done" | "active" | "ready" | "blocked" | "attention";

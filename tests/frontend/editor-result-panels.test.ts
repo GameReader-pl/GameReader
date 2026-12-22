@@ -1,12 +1,12 @@
 import { expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
-import OcrReadPanel from "$lib/components/preset-editor/ocr-read-panel.svelte";
-import VerifyResults from "$lib/components/preset-editor/verify-results-panel.svelte";
-import FrameStrip from "$lib/components/preset-editor/frame-thumbnail-strip.svelte";
-import StepParam from "$lib/components/preset-editor/step-param-control.svelte";
-import PipelinePreview from "$lib/components/session-wizard/pipeline-preview.svelte";
-import { repairFor } from "$lib/components/preset-editor/frame-outcome";
-import type { RoiPreset, RoiPreviewResult } from "$lib/bindings";
+import OcrReadPanel from "#lib/components/preset-editor/ocr-read-panel.svelte";
+import VerifyResults from "#lib/components/preset-editor/verify-results-panel.svelte";
+import FrameStrip from "#lib/components/preset-editor/frame-thumbnail-strip.svelte";
+import StepParam from "#lib/components/preset-editor/step-param-control.svelte";
+import PipelinePreview from "#lib/components/session-wizard/pipeline-preview.svelte";
+import { repairFor } from "#lib/components/preset-editor/frame-outcome.ts";
+import type { RoiPreset, RoiPreviewResult } from "#lib/bindings.ts";
 
 const result = (patch: Partial<RoiPreviewResult> = {}): RoiPreviewResult => ({
   after_png: "after",

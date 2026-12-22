@@ -1,6 +1,6 @@
 <script lang="ts">
   import Plus from "@lucide/svelte/icons/plus";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import type { StepKind, CategoryId } from "./preprocessing-catalog";
   import { CATEGORIES, entriesByCategory } from "./preprocessing-catalog";
 

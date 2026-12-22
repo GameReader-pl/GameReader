@@ -1,5 +1,5 @@
 import { open as openFileDialog } from "@tauri-apps/plugin-dialog";
-import { commands } from "$lib/bindings";
+import { commands } from "#lib/bindings.ts";
 import type {
   CaptureTarget,
   OcrSettings,
@@ -7,7 +7,7 @@ import type {
   PreviewLine,
   PreviewResult,
   RoiPreset,
-} from "$lib/bindings";
+} from "#lib/bindings.ts";
 import { liveOcrHistory, type OcrHistory } from "./live-ocr-history.svelte";
 
 /**

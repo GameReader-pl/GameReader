@@ -1,15 +1,15 @@
 import { expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
-import Switch from "$lib/components/ui/switch/switch.svelte";
-import Input from "$lib/components/ui/input/input.svelte";
-import Button from "$lib/components/ui/button/button.svelte";
-import Progress from "$lib/components/ui/progress/progress.svelte";
-import ConfirmRemove from "$lib/components/library/confirm-remove-dialog.svelte";
-import EmptyState from "$lib/components/shell/empty-state.svelte";
-import PageHero from "$lib/components/shell/page-hero.svelte";
-import SectionHeader from "$lib/components/shell/section-header.svelte";
-import SectionNav from "$lib/components/shell/section-top-nav.svelte";
-import { ROUTES } from "$lib/routes";
+import Switch from "#lib/components/ui/switch/switch.svelte";
+import Input from "#lib/components/ui/input/input.svelte";
+import Button from "#lib/components/ui/button/button.svelte";
+import Progress from "#lib/components/ui/progress/progress.svelte";
+import ConfirmRemove from "#lib/components/library/confirm-remove-dialog.svelte";
+import EmptyState from "#lib/components/shell/empty-state.svelte";
+import PageHero from "#lib/components/shell/page-hero.svelte";
+import SectionHeader from "#lib/components/shell/section-header.svelte";
+import SectionNav from "#lib/components/shell/section-top-nav.svelte";
+import { ROUTES } from "#lib/routes.ts";
 
 test.each(["default", "sm"] as const)(
   "%s switch toggles by mouse and keyboard, obeying disabled",

@@ -4,8 +4,8 @@
   import FileJson from "@lucide/svelte/icons/file-json";
   import ScanText from "@lucide/svelte/icons/scan-text";
   import Package from "@lucide/svelte/icons/package";
-  import SectionTopNav from "$lib/components/shell/section-top-nav.svelte";
-  import { ROUTES } from "$lib/routes";
+  import SectionTopNav from "#lib/components/shell/section-top-nav.svelte";
+  import { ROUTES } from "#lib/routes.ts";
 
   let { children } = $props();
 

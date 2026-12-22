@@ -2,8 +2,8 @@
   import { onMount } from "svelte";
   import StepIntro from "./step-intro.svelte";
   import ConfirmDialog from "./confirm-dialog.svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { commands, type Preset } from "$lib/bindings";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { commands, type Preset } from "#lib/bindings.ts";
   import MinimalPresetEditor from "../../../routes/developer/preset-editor/minimal-preset-editor.svelte";
   import type { PackWizardState } from "./wizard-state.svelte";
 

@@ -1,4 +1,4 @@
-import type { CatalogItemView } from "$lib/bindings";
+import type { CatalogItemView } from "#lib/bindings.ts";
 
 export function catalogItem(overrides: Partial<CatalogItemView> = {}): CatalogItemView {
   return {

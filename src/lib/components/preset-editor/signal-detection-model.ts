@@ -1,7 +1,7 @@
 // Editor-side model of `SubtitleDetectionConfig`: copying, validation that
 // mirrors `SubtitleDetectionConfig::validate`, and the legacy pixel floor an
 // app that predates `min_ratio` falls back to.
-import type { RoiPreset, SubtitleDetectionConfig, SubtitleSignal } from "$lib/bindings";
+import type { RoiPreset, SubtitleDetectionConfig, SubtitleSignal } from "#lib/bindings.ts";
 import { floorPixels } from "./signal-mask";
 import { copyVariants, variantsError } from "./mask-variants";
 import { MAX_HUE_TOLERANCE, MAX_OUTLINE_RADIUS } from "./color-model";

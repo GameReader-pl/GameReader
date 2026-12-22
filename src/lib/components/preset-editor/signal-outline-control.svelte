@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { Switch } from "$lib/components/ui/switch/index.js";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
   import ChoiceChips from "./choice-chips.svelte";
   import SignalChannelSlider from "./signal-channel-slider.svelte";
   import SignalColorPicker from "./signal-color-picker.svelte";
   import HelpHint from "./help-hint.svelte";
   import { MAX_OUTLINE_RADIUS } from "./color-model";
-  import type { OutlineRule } from "$lib/bindings";
+  import type { OutlineRule } from "#lib/bindings.ts";
 
   type Props = {
     outline: OutlineRule | null;

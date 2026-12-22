@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onDestroy, untrack } from "svelte";
-  import type { RoiRect } from "$lib/bindings";
+  import type { RoiRect } from "#lib/bindings.ts";
   import { clamp01, type FitRect } from "./roi-geometry";
 
   type Props = {

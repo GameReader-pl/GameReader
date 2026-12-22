@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, test } from "vitest";
 
-import type { SubtitleDetectionConfig, SubtitleSignal } from "$lib/bindings";
+import type { SubtitleDetectionConfig, SubtitleSignal } from "#lib/bindings.ts";
 import {
   colorModelOf,
   describeTolerance,
@@ -9,13 +9,16 @@ import {
   isOutline,
   legacyTolerance,
   signalMatches,
-} from "$lib/components/preset-editor/color-model";
+} from "#lib/components/preset-editor/color-model.ts";
 import {
   copySignalDetection,
   signalDetectionError,
   signalModelError,
-} from "$lib/components/preset-editor/signal-detection-model";
-import { copySpeakerLabel, speakerLabelError } from "$lib/components/preset-editor/speaker-label";
+} from "#lib/components/preset-editor/signal-detection-model.ts";
+import {
+  copySpeakerLabel,
+  speakerLabelError,
+} from "#lib/components/preset-editor/speaker-label.ts";
 
 const red: SubtitleSignal = { color: [204, 73, 47], tolerance: 10 };
 

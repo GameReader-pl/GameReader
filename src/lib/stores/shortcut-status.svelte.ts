@@ -1,5 +1,5 @@
-import { commands, events } from "$lib/bindings";
-import type { ShortcutStatus } from "$lib/bindings";
+import { commands, events } from "#lib/bindings.ts";
+import type { ShortcutStatus } from "#lib/bindings.ts";
 
 /**
  * Live registration state for every configured global shortcut.

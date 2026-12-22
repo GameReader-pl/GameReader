@@ -1,10 +1,10 @@
 <script lang="ts">
   import FolderOpen from "@lucide/svelte/icons/folder-open";
   import FileJson from "@lucide/svelte/icons/file-json";
-  import { Label } from "$lib/components/ui/label/index.js";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import * as Select from "$lib/components/ui/select/index.js";
-  import type { RoiPreset } from "$lib/bindings";
+  import { Label } from "#lib/components/ui/label/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import * as Select from "#lib/components/ui/select/index.ts";
+  import type { RoiPreset } from "#lib/bindings.ts";
 
   interface Props {
     presetName: string;

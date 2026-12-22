@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
-import ConfirmDialog from "$lib/components/pack-builder/confirm-dialog.svelte";
+import ConfirmDialog from "#lib/components/pack-builder/confirm-dialog.svelte";
 
 test("confirmation runs the action once and closes", async () => {
   const onConfirm = vi.fn();

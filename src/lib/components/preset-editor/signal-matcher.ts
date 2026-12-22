@@ -5,7 +5,7 @@
 // worked out once per signal here instead of once per pixel. Results are
 // identical to `signalMatches` / `isOutline` (pinned by the shared vectors and
 // `signal-matcher.test.ts`).
-import type { OutlineRule, SubtitleSignal } from "$lib/bindings";
+import type { OutlineRule, SubtitleSignal } from "#lib/bindings.ts";
 import { hsvFromRgb, luma } from "./color-model";
 import type { PixelRect } from "./roi-geometry";
 

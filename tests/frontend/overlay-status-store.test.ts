@@ -1,5 +1,5 @@
 import { beforeEach, expect, test, vi } from "vitest";
-import type { OverlayOperationalStatus } from "$lib/bindings";
+import type { OverlayOperationalStatus } from "#lib/bindings.ts";
 import { deferred } from "./deferred";
 
 const idle = (): OverlayOperationalStatus => ({
@@ -22,8 +22,8 @@ beforeEach(() => {
 });
 
 async function setup() {
-  const { commands, events } = await import("$lib/bindings");
-  const { overlayStatusStore: store } = await import("$lib/stores/overlay-status.svelte");
+  const { commands, events } = await import("#lib/bindings.ts");
+  const { overlayStatusStore: store } = await import("#lib/stores/overlay-status.svelte.ts");
   const unlisten = vi.fn();
   const listen = vi.spyOn(events.overlayStatusChanged, "listen").mockResolvedValue(unlisten);
   const get = vi.spyOn(commands, "getOverlayStatus").mockResolvedValue(idle());

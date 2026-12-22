@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor } from "@testing-library/svelte";
 import { tick } from "svelte";
-import Audio from "$lib/components/pack-builder/step-audio.svelte";
-import { PackWizardState } from "$lib/components/pack-builder/wizard-state.svelte";
-import { commands } from "$lib/bindings";
+import Audio from "#lib/components/pack-builder/step-audio.svelte";
+import { PackWizardState } from "#lib/components/pack-builder/wizard-state.svelte.ts";
+import { commands } from "#lib/bindings.ts";
 import { open } from "@tauri-apps/plugin-dialog";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 vi.mock("@tauri-apps/plugin-dialog");

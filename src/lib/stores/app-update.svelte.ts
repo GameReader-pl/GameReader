@@ -1,7 +1,7 @@
-import { commands, events } from "$lib/bindings";
-import type { AppUpdateStatus } from "$lib/bindings";
-import { log } from "$lib/logger";
-import { settingsStore } from "$lib/stores/settings.svelte";
+import { commands, events } from "#lib/bindings.ts";
+import type { AppUpdateStatus } from "#lib/bindings.ts";
+import { log } from "#lib/logger.ts";
+import { settingsStore } from "#lib/stores/settings.svelte.ts";
 
 /**
  * Mirror of the backend's app update status.

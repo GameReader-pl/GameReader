@@ -5,7 +5,7 @@
 // variants it suggests a floor per term instead (see `suggestVariantFloors`).
 import { hasVariants } from "./mask-variants";
 import type { MaskGate } from "./signal-verdict";
-import type { SignalDiagnostics } from "$lib/bindings";
+import type { SignalDiagnostics } from "#lib/bindings.ts";
 import type { FrameLabel, VerifyResult } from "./preset-editor-state.svelte";
 
 export type LabelOutcome = "hit" | "miss" | "false_alarm" | "rejected";

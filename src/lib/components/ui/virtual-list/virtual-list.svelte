@@ -1,5 +1,5 @@
 <script lang="ts" generics="T">
-  import { cn, type WithElementRef } from "$lib/utils.js";
+  import { cn, type WithElementRef } from "#lib/utils.ts";
   import type { HTMLAttributes } from "svelte/elements";
   import type { Snippet } from "svelte";
 

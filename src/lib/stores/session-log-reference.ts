@@ -1,4 +1,4 @@
-import type { CaptureTarget, SessionId, SubtitleSource } from "$lib/bindings";
+import type { CaptureTarget, SessionId, SubtitleSource } from "#lib/bindings.ts";
 
 const STORAGE_KEY = "gamereader:last-session-log";
 

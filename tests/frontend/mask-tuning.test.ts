@@ -1,16 +1,16 @@
 // @vitest-environment node
 import { expect, test } from "vitest";
 
-import type { SignalDiagnostics } from "$lib/bindings";
+import type { SignalDiagnostics } from "#lib/bindings.ts";
 import {
   labelOutcome,
   scoreLabels,
   suggestThresholds,
-} from "$lib/components/preset-editor/mask-tuning";
+} from "#lib/components/preset-editor/mask-tuning.ts";
 import type {
   FrameLabel,
   VerifyResult,
-} from "$lib/components/preset-editor/preset-editor-state.svelte";
+} from "#lib/components/preset-editor/preset-editor-state.svelte.ts";
 
 /** A verify row whose mask saw `perSignal` pixels in a 1000-pixel ROI. */
 function result(frameId: string, perSignal: number[], pass = true, union?: number): VerifyResult {

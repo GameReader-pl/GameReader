@@ -13,9 +13,9 @@ import {
   heightMinShareFromPx,
   pxFromShare,
   roiPixelSize,
-} from "$lib/components/preset-editor/pixel-share";
-import { anchoredGeometry, stretchGeometry } from "$lib/components/preset-editor/roi-geometry";
-import type { RoiPreset } from "$lib/bindings";
+} from "#lib/components/preset-editor/pixel-share.ts";
+import { anchoredGeometry, stretchGeometry } from "#lib/components/preset-editor/roi-geometry.ts";
+import type { RoiPreset } from "#lib/bindings.ts";
 import vectorFile from "../../crates/gr-ocr/tests/fixtures/pixel_share_vectors.json";
 
 type Kind = "floor" | "ceiling" | "height_min" | "height_max";

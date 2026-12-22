@@ -4,8 +4,8 @@ import {
   emptySettingsForm,
   isSettingsEmpty,
   toVoicePackSettings,
-} from "$lib/components/pack-builder/wizard-state.svelte";
-import { commands, events, type PackFolderSummary, type AudioScanSummary } from "$lib/bindings";
+} from "#lib/components/pack-builder/wizard-state.svelte.ts";
+import { commands, events, type PackFolderSummary, type AudioScanSummary } from "#lib/bindings.ts";
 
 vi.mock("@tauri-apps/api/path", () => ({ join: async (...parts: string[]) => parts.join("/") }));
 

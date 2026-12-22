@@ -1,13 +1,13 @@
 <script lang="ts">
   import { mode, setMode } from "mode-watcher";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { Slider } from "$lib/components/ui/slider/index.js";
+  import { settingsStore } from "#lib/stores/settings.svelte.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { Slider } from "#lib/components/ui/slider/index.ts";
   import Minimize2 from "@lucide/svelte/icons/minimize-2";
   import Monitor from "@lucide/svelte/icons/monitor";
   import ZoomIn from "@lucide/svelte/icons/zoom-in";
-  import AppUpdateRow from "$lib/components/settings/app-update-row.svelte";
-  import LastSubtitleReplayToggle from "$lib/components/settings/last-subtitle-replay-toggle.svelte";
+  import AppUpdateRow from "#lib/components/settings/app-update-row.svelte";
+  import LastSubtitleReplayToggle from "#lib/components/settings/last-subtitle-replay-toggle.svelte";
 
   $effect(() => {
     if (!settingsStore.loaded && !settingsStore.loading) {

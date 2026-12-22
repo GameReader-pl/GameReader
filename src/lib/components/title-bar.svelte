@@ -1,10 +1,10 @@
 <script lang="ts">
-  import BrandMark from "$lib/components/shell/brand-mark.svelte";
+  import BrandMark from "#lib/components/shell/brand-mark.svelte";
   import { openUrl } from "@tauri-apps/plugin-opener";
   import Coffee from "@lucide/svelte/icons/coffee";
-  import UpdateButton from "$lib/components/app-update/update-button.svelte";
-  import TopNav from "$lib/components/top-nav.svelte";
-  import WindowControls from "$lib/components/window-controls.svelte";
+  import UpdateButton from "#lib/components/app-update/update-button.svelte";
+  import TopNav from "#lib/components/top-nav.svelte";
+  import WindowControls from "#lib/components/window-controls.svelte";
 
   let version = $state("");
 

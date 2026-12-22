@@ -3,14 +3,14 @@
   import CircleAlert from "@lucide/svelte/icons/circle-alert";
   import CircleCheck from "@lucide/svelte/icons/circle-check";
   import RefreshCw from "@lucide/svelte/icons/refresh-cw";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { shortcutStatusStore } from "$lib/stores/shortcut-status.svelte";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { shortcutStatusStore } from "#lib/stores/shortcut-status.svelte.ts";
   import {
     comparePortalTrigger,
     shortcutBackendLabel,
     translateShortcutReason,
-  } from "$lib/utils/shortcut-status";
-  import { cn } from "$lib/utils.js";
+  } from "#lib/utils/shortcut-status.ts";
+  import { cn } from "#lib/utils.ts";
 
   const status = $derived(shortcutStatusStore.status);
   const error = $derived(shortcutStatusStore.error);

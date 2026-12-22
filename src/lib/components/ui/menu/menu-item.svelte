@@ -1,6 +1,6 @@
 <script lang="ts">
   import { getMenuContext } from "./menu.svelte";
-  import { cn, type WithElementRef } from "$lib/utils.js";
+  import { cn, type WithElementRef } from "#lib/utils.ts";
   import type { HTMLAttributes } from "svelte/elements";
   import type { Snippet } from "svelte";
   import Check from "@lucide/svelte/icons/check";

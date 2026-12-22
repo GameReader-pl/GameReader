@@ -1,5 +1,5 @@
 <script lang="ts">
-  import BrandMark from "$lib/components/shell/brand-mark.svelte";
+  import BrandMark from "#lib/components/shell/brand-mark.svelte";
   import { onMount, tick } from "svelte";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import ArrowLeft from "@lucide/svelte/icons/arrow-left";
@@ -10,11 +10,11 @@
   import Library from "@lucide/svelte/icons/library";
   import Scale from "@lucide/svelte/icons/scale";
   import X from "@lucide/svelte/icons/x";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { trapFocus } from "$lib/actions/trap-focus";
-  import { onboardingStore } from "$lib/stores/onboarding.svelte";
-  import { bumpModal } from "$lib/stores/ui-overlay.svelte";
-  import { ROUTES } from "$lib/routes";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { trapFocus } from "#lib/actions/trap-focus.ts";
+  import { onboardingStore } from "#lib/stores/onboarding.svelte.ts";
+  import { bumpModal } from "#lib/stores/ui-overlay.svelte.ts";
+  import { ROUTES } from "#lib/routes.ts";
 
   const STORAGE_KEY = "gamereader.onboarding.done";
   const LEGAL_STORAGE_KEY = "gamereader.onboarding.legal";

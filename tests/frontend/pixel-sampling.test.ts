@@ -9,8 +9,8 @@ import {
   sampleArea,
   sampleFromBuffer,
   type FrameBuffer,
-} from "$lib/components/preset-editor/pixel-sampling";
-import type { Rgb } from "$lib/components/preset-editor/signal-color";
+} from "#lib/components/preset-editor/pixel-sampling.ts";
+import type { Rgb } from "#lib/components/preset-editor/signal-color.ts";
 
 /** `width × height` frame filled with `fill`, with optional per-pixel overrides. */
 function frameOf(

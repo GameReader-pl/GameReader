@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy } from "svelte";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import { Slider } from "$lib/components/ui/slider/index.js";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Slider } from "#lib/components/ui/slider/index.ts";
   import { formatRgb, rgbCss } from "./signal-color";
 
   type Props = {

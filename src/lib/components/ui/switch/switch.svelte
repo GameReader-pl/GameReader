@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import { cn, type WithElementRef } from "$lib/utils.js";
+  import { cn, type WithElementRef } from "#lib/utils.ts";
   import type { HTMLButtonAttributes } from "svelte/elements";
 
   export type SwitchProps = WithElementRef<HTMLButtonAttributes, HTMLButtonElement> & {

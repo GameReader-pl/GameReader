@@ -1,6 +1,6 @@
 // Fits a signal's colour model to colours sampled on the subtitle, and keeps
 // the legacy single `tolerance` in step with the model an older app ignores.
-import type { HsvTolerance, SubtitleSignal } from "$lib/bindings";
+import type { HsvTolerance, SubtitleSignal } from "#lib/bindings.ts";
 import {
   MAX_HUE_TOLERANCE,
   colorModelOf,

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { Slider } from "$lib/components/ui/slider/index.js";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { packOverridesStore } from "$lib/stores/pack-overrides.svelte";
+  import { Slider } from "#lib/components/ui/slider/index.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { packOverridesStore } from "#lib/stores/pack-overrides.svelte.ts";
   import PackOverrideField, {
     type OverrideSource,
-  } from "$lib/components/library/pack-override-field.svelte";
+  } from "#lib/components/library/pack-override-field.svelte";
 
   const view = $derived(packOverridesStore.view);
 

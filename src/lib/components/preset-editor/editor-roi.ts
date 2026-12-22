@@ -10,7 +10,7 @@ import type {
   RoiGeometry,
   RoiPreset,
   RoiRect,
-} from "$lib/bindings";
+} from "#lib/bindings.ts";
 import { anchoredGeometry, isAnchored, stretchGeometry } from "./roi-geometry";
 import { toSteps, wrapSteps, type PipelineStep } from "./pipeline-model";
 import { copyLineAppearance } from "./line-appearance";

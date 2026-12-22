@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import * as g from "$lib/components/preset-editor/roi-geometry";
+import * as g from "#lib/components/preset-editor/roi-geometry.ts";
 
 test("contain fitting letterboxes both orientations and rejects missing dimensions", () => {
   expect(g.fitContain(100, 100, 200, 100)).toEqual({ left: 0, top: 25, width: 100, height: 50 });
@@ -101,7 +101,7 @@ test("screen coordinates, corners and scaled client coordinates map into the fit
 // Shared with gr-core's tests/roi_geometry_vectors.rs: the canvas and the
 // screenshot test must project an area exactly as the runtime captures it.
 import geometryVectors from "../../crates/gr-core/tests/fixtures/roi_geometry_vectors.json";
-import type { RoiGeometry } from "$lib/bindings";
+import type { RoiGeometry } from "#lib/bindings.ts";
 
 type GeometryCase = {
   name: string;

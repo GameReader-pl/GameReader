@@ -1,26 +1,26 @@
 <script lang="ts">
   // Must stay the first import: it seeds the stored theme before mode-watcher's
   // module evaluates (see the module for why `defaultMode` alone is not enough).
-  import "$lib/theme/default-mode";
+  import "#lib/theme/default-mode.ts";
   import "../app.css";
   import { onMount, tick } from "svelte";
   import { getCurrentWindow } from "@tauri-apps/api/window";
   import { ModeWatcher } from "mode-watcher";
-  import TitleBar from "$lib/components/title-bar.svelte";
-  import StatusBar from "$lib/components/status-bar.svelte";
-  import CommandPalette from "$lib/components/launcher/command-palette.svelte";
-  import { ToastHost } from "$lib/components/ui/toast/index.js";
-  import CursorTooltip from "$lib/components/cursor-tooltip.svelte";
-  import OnboardingWizard from "$lib/components/onboarding-wizard.svelte";
-  import ScrollHint from "$lib/components/scroll-hint.svelte";
+  import TitleBar from "#lib/components/title-bar.svelte";
+  import StatusBar from "#lib/components/status-bar.svelte";
+  import CommandPalette from "#lib/components/launcher/command-palette.svelte";
+  import { ToastHost } from "#lib/components/ui/toast/index.ts";
+  import CursorTooltip from "#lib/components/cursor-tooltip.svelte";
+  import OnboardingWizard from "#lib/components/onboarding-wizard.svelte";
+  import ScrollHint from "#lib/components/scroll-hint.svelte";
   import { page } from "$app/state";
   import { afterNavigate, goto } from "$app/navigation";
-  import { commands, events } from "$lib/bindings";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { platformStore } from "$lib/stores/platform.svelte";
-  import { appUpdateStore } from "$lib/stores/app-update.svelte";
-  import { toasts } from "$lib/stores/toast.svelte";
-  import { log } from "$lib/logger";
+  import { commands, events } from "#lib/bindings.ts";
+  import { settingsStore } from "#lib/stores/settings.svelte.ts";
+  import { platformStore } from "#lib/stores/platform.svelte.ts";
+  import { appUpdateStore } from "#lib/stores/app-update.svelte.ts";
+  import { toasts } from "#lib/stores/toast.svelte.ts";
+  import { log } from "#lib/logger.ts";
 
   let { children } = $props();
 

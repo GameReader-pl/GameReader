@@ -6,7 +6,7 @@
 // flag (per-step bypass — a UI-only concern). Only enabled steps are sent to
 // the backend / persisted.
 
-import type { PreprocessingStep } from "$lib/bindings";
+import type { PreprocessingStep } from "#lib/bindings.ts";
 
 export type PipelineStep = {
   id: string;

@@ -3,13 +3,13 @@
   import { page } from "$app/state";
   import RefreshCw from "@lucide/svelte/icons/refresh-cw";
   import Search from "@lucide/svelte/icons/search";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import * as Menu from "$lib/components/ui/menu/index.js";
-  import { debounce } from "$lib/utils/debounce";
-  import { type RepositoryId } from "$lib/bindings";
-  import { discoverStore, libraryStoreFor, myLibraryStore } from "$lib/stores/library.svelte";
-  import { repositoriesStore } from "$lib/stores/repositories.svelte";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import * as Menu from "#lib/components/ui/menu/index.ts";
+  import { debounce } from "#lib/utils/debounce.ts";
+  import { type RepositoryId } from "#lib/bindings.ts";
+  import { discoverStore, libraryStoreFor, myLibraryStore } from "#lib/stores/library.svelte.ts";
+  import { repositoriesStore } from "#lib/stores/repositories.svelte.ts";
 
   let { children } = $props();
 

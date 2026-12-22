@@ -1,5 +1,5 @@
 import { beforeEach, expect, test, vi } from "vitest";
-import type { AppUpdateStatus } from "$lib/bindings";
+import type { AppUpdateStatus } from "#lib/bindings.ts";
 import { appUpdateStatus } from "./app-update-fixture";
 import { deferred } from "./deferred";
 
@@ -11,9 +11,9 @@ beforeEach(() => {
 });
 
 async function setup() {
-  const { commands, events } = await import("$lib/bindings");
-  const { settingsStore } = await import("$lib/stores/settings.svelte");
-  const { appUpdateStore: store } = await import("$lib/stores/app-update.svelte");
+  const { commands, events } = await import("#lib/bindings.ts");
+  const { settingsStore } = await import("#lib/stores/settings.svelte.ts");
+  const { appUpdateStore: store } = await import("#lib/stores/app-update.svelte.ts");
   vi.spyOn(commands, "logEvent").mockResolvedValue(undefined);
   const listen = vi.spyOn(events.appUpdateStatusChanged, "listen").mockResolvedValue(vi.fn());
   const get = vi.spyOn(commands, "getAppUpdateStatus").mockResolvedValue(idle);

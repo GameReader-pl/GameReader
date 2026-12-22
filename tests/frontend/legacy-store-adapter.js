@@ -8,7 +8,7 @@ import { vi } from "vitest";
  */
 export async function withStore(modulePath, exportName, replacements, run) {
   vi.resetModules();
-  const { commands, events } = await import("$lib/bindings");
+  const { commands, events } = await import("#lib/bindings.ts");
   for (const [name, implementation] of Object.entries(replacements)) {
     const boundary = /** @type {Record<string, (...args: any[]) => any>} */ (commands);
     vi.spyOn(boundary, name).mockImplementation(implementation);

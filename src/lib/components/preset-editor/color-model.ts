@@ -3,7 +3,7 @@
 // `OutlineRule::is_outline`. Integer arithmetic throughout, truncating like
 // Rust's `/`, so the editor and the gate agree pixel for pixel. Pinned by the
 // shared vectors in `crates/gr-ocr/tests/fixtures/signal_mask_vectors.json`.
-import type { HsvTolerance, OutlineRule, SubtitleSignal } from "$lib/bindings";
+import type { HsvTolerance, OutlineRule, SubtitleSignal } from "#lib/bindings.ts";
 
 export type Hsv = { hue: number; saturation: number; value: number };
 

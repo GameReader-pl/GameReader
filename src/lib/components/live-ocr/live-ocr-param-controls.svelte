@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Slider } from "$lib/components/ui/slider/index.js";
-  import { round2 } from "$lib/utils/format";
+  import { Slider } from "#lib/components/ui/slider/index.ts";
+  import { round2 } from "#lib/utils/format.ts";
   import type { LiveOcrState } from "./live-ocr-state.svelte";
 
   interface Props {

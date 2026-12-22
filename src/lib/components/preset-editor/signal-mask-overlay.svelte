@@ -3,7 +3,7 @@
   import { createPainter, imageContext, paintKey } from "./paint-schedule";
   import type { FrameBuffer } from "./pixel-sampling";
   import type { PixelRect } from "./roi-geometry";
-  import type { SubtitleDetectionConfig } from "$lib/bindings";
+  import type { SubtitleDetectionConfig } from "#lib/bindings.ts";
 
   type Props = {
     frame: FrameBuffer;

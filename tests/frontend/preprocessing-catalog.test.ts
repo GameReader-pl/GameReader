@@ -6,8 +6,8 @@ import {
   defaultStep,
   entriesByCategory,
   CATEGORIES,
-} from "$lib/components/preset-editor/preprocessing-catalog";
-import { matchingTemplate, TEMPLATES } from "$lib/components/preset-editor/pipeline-templates";
+} from "#lib/components/preset-editor/preprocessing-catalog.ts";
+import { matchingTemplate, TEMPLATES } from "#lib/components/preset-editor/pipeline-templates.ts";
 
 test.each(allEntries().map((entry) => [entry.kind, entry] as const))(
   "%s exposes editable defaults and round-trips parameter values",

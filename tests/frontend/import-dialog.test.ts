@@ -1,10 +1,10 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
-import Dialog from "$lib/components/library/import-dialog.svelte";
-import { commands } from "$lib/bindings";
+import Dialog from "#lib/components/library/import-dialog.svelte";
+import { commands } from "#lib/bindings.ts";
 import { open } from "@tauri-apps/plugin-dialog";
 import { get } from "svelte/store";
-import { toasts } from "$lib/stores/toast.svelte";
+import { toasts } from "#lib/stores/toast.svelte.ts";
 import { deferred } from "./deferred";
 vi.mock("@tauri-apps/plugin-dialog");
 beforeEach(() => vi.useFakeTimers());

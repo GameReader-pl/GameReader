@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
-import ToleranceControl from "$lib/components/preset-editor/signal-tolerance-control.svelte";
+import ToleranceControl from "#lib/components/preset-editor/signal-tolerance-control.svelte";
 
 test("dragging updates the number, the range and the highlight before release", async () => {
   const onChange = vi.fn();

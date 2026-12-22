@@ -2,7 +2,7 @@
   import { tick } from "svelte";
   import Pipette from "@lucide/svelte/icons/pipette";
   import X from "@lucide/svelte/icons/x";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
 
   type Props = {
     label: string;

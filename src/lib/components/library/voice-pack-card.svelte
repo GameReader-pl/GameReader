@@ -1,10 +1,10 @@
 <script lang="ts">
-  import type { CatalogItemView } from "$lib/bindings";
+  import type { CatalogItemView } from "#lib/bindings.ts";
   import RefreshCw from "@lucide/svelte/icons/refresh-cw";
   import Check from "@lucide/svelte/icons/check";
-  import { cardGradientFor, gradientStyle } from "$lib/utils/card-gradient";
-  import { resolveCoverSrc } from "$lib/utils/cover-src";
-  import { cn } from "$lib/utils.js";
+  import { cardGradientFor, gradientStyle } from "#lib/utils/card-gradient.ts";
+  import { resolveCoverSrc } from "#lib/utils/cover-src.ts";
+  import { cn } from "#lib/utils.ts";
 
   interface Props {
     item: CatalogItemView;

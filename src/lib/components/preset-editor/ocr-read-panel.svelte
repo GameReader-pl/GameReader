@@ -5,9 +5,9 @@
   import AlertTriangle from "@lucide/svelte/icons/alert-triangle";
   import ShieldOff from "@lucide/svelte/icons/shield-off";
   import Check from "@lucide/svelte/icons/check";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import type { LineMeasurement, RoiPreviewResult } from "$lib/bindings";
-  import { countLabel } from "$lib/utils/format";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import type { LineMeasurement, RoiPreviewResult } from "#lib/bindings.ts";
+  import { countLabel } from "#lib/utils/format.ts";
   import { MISS_LABELS } from "./line-appearance";
   import type { MaskGate } from "./signal-verdict";
   import { rejectReason } from "./signal-verdict";

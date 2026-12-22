@@ -2,11 +2,11 @@
   import { tick, untrack } from "svelte";
   import VoicePackCard from "./voice-pack-card.svelte";
   import GameDetailPanel from "./game-detail-panel.svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { discoverStore as catalog } from "$lib/stores/library.svelte";
-  import { recent } from "$lib/stores/recent.svelte";
-  import { columnsForWidth, gridColumnsClass } from "$lib/utils/card-grid";
-  import type { CatalogItemView } from "$lib/bindings";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { discoverStore as catalog } from "#lib/stores/library.svelte.ts";
+  import { recent } from "#lib/stores/recent.svelte.ts";
+  import { columnsForWidth, gridColumnsClass } from "#lib/utils/card-grid.ts";
+  import type { CatalogItemView } from "#lib/bindings.ts";
 
   const OVERSCAN_ROWS = 2;
   const PREFETCH_ROWS = 3;

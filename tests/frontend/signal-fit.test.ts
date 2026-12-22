@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { legacyTolerance, signalMatches } from "$lib/components/preset-editor/color-model";
+import { legacyTolerance, signalMatches } from "#lib/components/preset-editor/color-model.ts";
 import {
   DEFAULT_HSV_TOLERANCE,
   fitPoints,
@@ -8,9 +8,9 @@ import {
   withColorModel,
   withLegacyTolerance,
   withSample,
-} from "$lib/components/preset-editor/signal-fit";
-import type { Rgb } from "$lib/components/preset-editor/signal-color";
-import type { SubtitleSignal } from "$lib/bindings";
+} from "#lib/components/preset-editor/signal-fit.ts";
+import type { Rgb } from "#lib/components/preset-editor/signal-color.ts";
+import type { SubtitleSignal } from "#lib/bindings.ts";
 
 const WHITE_POINTS: Rgb[] = [
   [250, 248, 240],

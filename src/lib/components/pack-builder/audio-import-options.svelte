@@ -1,9 +1,9 @@
 <script lang="ts">
-  import type { AudioMappingMode } from "$lib/bindings";
+  import type { AudioMappingMode } from "#lib/bindings.ts";
   import Hash from "@lucide/svelte/icons/hash";
   import ListOrdered from "@lucide/svelte/icons/list-ordered";
   import Info from "@lucide/svelte/icons/info";
-  import { Switch } from "$lib/components/ui/switch/index.js";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
   import type { PackWizardState } from "./wizard-state.svelte";
   let { wizard }: { wizard: PackWizardState } = $props();
 

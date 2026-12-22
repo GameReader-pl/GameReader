@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { toasts } from "$lib/stores/toast.svelte";
-  import { portal } from "$lib/actions/portal.js";
-  import { cn } from "$lib/utils.js";
+  import { toasts } from "#lib/stores/toast.svelte.ts";
+  import { portal } from "#lib/actions/portal.ts";
+  import { cn } from "#lib/utils.ts";
   import X from "@lucide/svelte/icons/x";
   import CircleCheck from "@lucide/svelte/icons/circle-check";
   import CircleAlert from "@lucide/svelte/icons/circle-alert";

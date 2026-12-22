@@ -3,11 +3,16 @@
   import AppWindow from "@lucide/svelte/icons/app-window";
   import RefreshCcw from "@lucide/svelte/icons/refresh-ccw";
   import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import * as Dialog from "$lib/components/ui/dialog/index.js";
-  import { commands, type CaptureTarget, type MonitorInfo, type WindowInfo } from "$lib/bindings";
-  import { windowLabel } from "$lib/utils/window-label";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import * as Dialog from "#lib/components/ui/dialog/index.ts";
+  import {
+    commands,
+    type CaptureTarget,
+    type MonitorInfo,
+    type WindowInfo,
+  } from "#lib/bindings.ts";
+  import { windowLabel } from "#lib/utils/window-label.ts";
 
   interface Props {
     /** Receives the capture target every time the selection changes. */

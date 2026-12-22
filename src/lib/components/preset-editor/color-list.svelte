@@ -14,7 +14,7 @@
   import CircleAlert from "@lucide/svelte/icons/circle-alert";
   import Plus from "@lucide/svelte/icons/plus";
   import Trash2 from "@lucide/svelte/icons/trash-2";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import RecentSampleNote from "./recent-sample-note.svelte";
   import SampleButton from "./sample-button.svelte";
   import SignalColorPicker from "./signal-color-picker.svelte";
@@ -24,7 +24,7 @@
   import { formatRgb, rgbCss } from "./signal-color";
   import { withLegacyTolerance } from "./signal-fit";
   import type { RecentSample } from "./preset-editor-state.svelte";
-  import type { SubtitleSignal } from "$lib/bindings";
+  import type { SubtitleSignal } from "#lib/bindings.ts";
 
   type Props = {
     colors: readonly SubtitleSignal[];

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { CircleAlert, CircleCheck } from "@lucide/svelte";
   import { rejectReason } from "./signal-verdict";
-  import type { SignalDiagnostics, SubtitleDetectionConfig } from "$lib/bindings";
+  import type { SignalDiagnostics, SubtitleDetectionConfig } from "#lib/bindings.ts";
 
   type Props = {
     cfg: SubtitleDetectionConfig;

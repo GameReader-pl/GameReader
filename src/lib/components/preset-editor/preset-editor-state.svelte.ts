@@ -1,6 +1,6 @@
 import { untrack } from "svelte";
 import { clearFrameBufferCache } from "./frame-buffer";
-import { commands } from "$lib/bindings";
+import { commands } from "#lib/bindings.ts";
 import type {
   CaptureTarget_Deserialize as CaptureTarget,
   CenterLineBand,
@@ -20,8 +20,8 @@ import type {
   SubtitleDetectionConfig,
   SubtitleSignal,
   UiScale,
-} from "$lib/bindings";
-import { settingsStore } from "$lib/stores/settings.svelte";
+} from "#lib/bindings.ts";
+import { settingsStore } from "#lib/stores/settings.svelte.ts";
 import {
   blankEditorRoi,
   fromPreset,

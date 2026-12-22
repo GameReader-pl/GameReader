@@ -3,7 +3,7 @@
   // stored as a share (`pixel-share.ts`). Without a known size it falls back to
   // the percent field older editors used, so nothing is guessed. A value is
   // committed on Enter or when the field loses focus.
-  import { Input } from "$lib/components/ui/input/index.js";
+  import { Input } from "#lib/components/ui/input/index.ts";
   import { parsePercent, percentValue } from "./signal-detection-model";
   import {
     ceilingPxFromShare,

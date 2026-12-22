@@ -1,5 +1,5 @@
-import { commands } from "$lib/bindings";
-import { debounce } from "$lib/utils/debounce";
+import { commands } from "#lib/bindings.ts";
+import { debounce } from "#lib/utils/debounce.ts";
 import type {
   HookMatchStrategy,
   PackOcrOverrides,
@@ -9,7 +9,7 @@ import type {
   Preset,
   VoicePackId,
   VoicePackSettings,
-} from "$lib/bindings";
+} from "#lib/bindings.ts";
 
 const DEBOUNCE_MS = 500;
 

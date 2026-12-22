@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { platformStore } from "$lib/stores/platform.svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { cn } from "$lib/utils.js";
+  import { platformStore } from "#lib/stores/platform.svelte.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { cn } from "#lib/utils.ts";
 
   type Props = {
     class?: string;

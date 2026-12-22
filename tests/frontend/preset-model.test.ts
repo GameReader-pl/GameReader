@@ -6,21 +6,21 @@ import {
   copyMultiLine,
   fromPreset,
   toPreset,
-} from "$lib/components/preset-editor/editor-roi";
+} from "#lib/components/preset-editor/editor-roi.ts";
 import {
   moveItem,
   newPipelineStep,
   toSteps,
   wrapSteps,
-} from "$lib/components/preset-editor/pipeline-model";
-import { anchoredGeometry } from "$lib/components/preset-editor/roi-geometry";
-import { buildPreset, validateRois } from "$lib/components/preset-editor/preset-builder";
+} from "#lib/components/preset-editor/pipeline-model.ts";
+import { anchoredGeometry } from "#lib/components/preset-editor/roi-geometry.ts";
+import { buildPreset, validateRois } from "#lib/components/preset-editor/preset-builder.ts";
 import {
   copySpeakerLabel,
   customPatternError,
   legacySpeakerLabel,
-} from "$lib/components/preset-editor/speaker-label";
-import type { RoiPreset, PreprocessingStep } from "$lib/bindings";
+} from "#lib/components/preset-editor/speaker-label.ts";
+import type { RoiPreset, PreprocessingStep } from "#lib/bindings.ts";
 
 const roi = (overrides: Partial<RoiPreset> = {}): RoiPreset => ({
   name: "Subtitles",
@@ -231,7 +231,7 @@ import callOfDuty2 from "../../tweaks/call-of-duty-2/preset.json";
 import gta3de from "../../tweaks/gta3de/preset.json";
 import mafia2 from "../../tweaks/mafia-2/preset.json";
 import metroExodus from "../../tweaks/metro-exodus/preset.json";
-import type { Preset as WirePreset } from "$lib/bindings";
+import type { Preset as WirePreset } from "#lib/bindings.ts";
 
 test.each([
   ["broken-sword", brokenSword],

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import * as Select from "$lib/components/ui/select/index.js";
-  import { packOverridesStore } from "$lib/stores/pack-overrides.svelte";
+  import * as Select from "#lib/components/ui/select/index.ts";
+  import { packOverridesStore } from "#lib/stores/pack-overrides.svelte.ts";
   import PackOverrideField, {
     type OverrideSource,
-  } from "$lib/components/library/pack-override-field.svelte";
-  import type { MatchStrategy } from "$lib/bindings";
+  } from "#lib/components/library/pack-override-field.svelte";
+  import type { MatchStrategy } from "#lib/bindings.ts";
 
   const view = $derived(packOverridesStore.view);
 

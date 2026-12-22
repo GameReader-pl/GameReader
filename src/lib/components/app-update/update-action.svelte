@@ -1,7 +1,7 @@
 <script lang="ts">
   import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { appUpdateStore } from "$lib/stores/app-update.svelte";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { appUpdateStore } from "#lib/stores/app-update.svelte.ts";
   import type { UpdateActionKind, UpdateView } from "./describe-update";
 
   /** The button for the next update step, shared by every update surface. */

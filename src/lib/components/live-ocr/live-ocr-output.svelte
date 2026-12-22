@@ -8,7 +8,7 @@
   import LiveOcrFrameDiagnostics from "./live-ocr-frame-diagnostics.svelte";
   import LiveOcrHistoryPanel from "./live-ocr-history-panel.svelte";
   import type { OcrHistory } from "./live-ocr-history.svelte";
-  import type { PreviewLine, PreviewResult, SubtitleDetectionConfig } from "$lib/bindings";
+  import type { PreviewLine, PreviewResult, SubtitleDetectionConfig } from "#lib/bindings.ts";
 
   interface Props {
     result: PreviewResult | null;

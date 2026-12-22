@@ -1,9 +1,9 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
-import Overlay from "$lib/components/preset-editor/roi-overlay.svelte";
-import Compare from "$lib/components/preset-editor/before-after-slider.svelte";
-import { blankEditorRoi, toPreset } from "$lib/components/preset-editor/editor-roi";
-import { anchoredGeometry } from "$lib/components/preset-editor/roi-geometry";
+import Overlay from "#lib/components/preset-editor/roi-overlay.svelte";
+import Compare from "#lib/components/preset-editor/before-after-slider.svelte";
+import { blankEditorRoi, toPreset } from "#lib/components/preset-editor/editor-roi.ts";
+import { anchoredGeometry } from "#lib/components/preset-editor/roi-geometry.ts";
 const rect = { x: 0.2, y: 0.2, width: 0.4, height: 0.4 };
 const fit = { left: 0, top: 0, width: 1000, height: 500 };
 beforeEach(() => vi.useFakeTimers());

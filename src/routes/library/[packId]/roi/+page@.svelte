@@ -3,10 +3,10 @@
   import { page } from "$app/state";
   import { onMount } from "svelte";
   import ArrowLeft from "@lucide/svelte/icons/arrow-left";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import type { Preset, VoicePackId } from "$lib/bindings";
-  import { ROUTES } from "$lib/routes";
-  import { packOverridesStore } from "$lib/stores/pack-overrides.svelte";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import type { Preset, VoicePackId } from "#lib/bindings.ts";
+  import { ROUTES } from "#lib/routes.ts";
+  import { packOverridesStore } from "#lib/stores/pack-overrides.svelte.ts";
   import MinimalPresetEditor from "../../../developer/preset-editor/minimal-preset-editor.svelte";
 
   const packId = $derived(page.params.packId as VoicePackId);

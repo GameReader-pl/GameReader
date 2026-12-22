@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { onboardingStore } from "$lib/stores/onboarding.svelte";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { settingsStore } from "#lib/stores/settings.svelte.ts";
+  import { onboardingStore } from "#lib/stores/onboarding.svelte.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import Wrench from "@lucide/svelte/icons/wrench";
   import Info from "@lucide/svelte/icons/info";
   import Rocket from "@lucide/svelte/icons/rocket";

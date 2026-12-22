@@ -1,21 +1,21 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import type { DownloadProgress } from "$lib/stores/install-actions.svelte";
+  import type { DownloadProgress } from "#lib/stores/install-actions.svelte.ts";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import Download from "@lucide/svelte/icons/download";
   import FileText from "@lucide/svelte/icons/file-text";
   import Cpu from "@lucide/svelte/icons/cpu";
   import Globe from "@lucide/svelte/icons/globe";
-  import { ROUTES } from "$lib/routes";
-  import type { LibraryFeedStore } from "$lib/stores/library.svelte";
-  import { commands } from "$lib/bindings";
-  import { resolveCoverSrc } from "$lib/utils/cover-src";
-  import { ambientStyle, coverColor, type Rgb } from "$lib/utils/cover-color";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import DownloadProgressBar from "$lib/components/library/download-progress-bar.svelte";
+  import { ROUTES } from "#lib/routes.ts";
+  import type { LibraryFeedStore } from "#lib/stores/library.svelte.ts";
+  import { commands } from "#lib/bindings.ts";
+  import { resolveCoverSrc } from "#lib/utils/cover-src.ts";
+  import { ambientStyle, coverColor, type Rgb } from "#lib/utils/cover-color.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import DownloadProgressBar from "#lib/components/library/download-progress-bar.svelte";
 
   interface Props {
-    item: import("$lib/bindings").CatalogItemView;
+    item: import("#lib/bindings.ts").CatalogItemView;
     store: LibraryFeedStore;
   }
 

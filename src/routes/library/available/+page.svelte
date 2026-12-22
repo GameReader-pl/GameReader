@@ -1,12 +1,12 @@
 <script lang="ts">
-  import CatalogGrid from "$lib/components/library/catalog-grid.svelte";
-  import EmptyState from "$lib/components/shell/empty-state.svelte";
+  import CatalogGrid from "#lib/components/library/catalog-grid.svelte";
+  import EmptyState from "#lib/components/shell/empty-state.svelte";
   import PackageOpen from "@lucide/svelte/icons/package-open";
   import Search from "@lucide/svelte/icons/search";
   import CircleAlert from "@lucide/svelte/icons/circle-alert";
-  import { discoverStore } from "$lib/stores/library.svelte";
+  import { discoverStore } from "#lib/stores/library.svelte.ts";
   import { goto } from "$app/navigation";
-  import { ROUTES } from "$lib/routes";
+  import { ROUTES } from "#lib/routes.ts";
 
   const items = $derived(discoverStore.items);
   const search = $derived(discoverStore.search.trim());

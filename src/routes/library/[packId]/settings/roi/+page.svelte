@@ -1,10 +1,10 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { ROUTES } from "$lib/routes";
-  import { voicePackDetailsStore } from "$lib/stores/voice-pack-details.svelte";
-  import type { VoicePackId } from "$lib/bindings";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { ROUTES } from "#lib/routes.ts";
+  import { voicePackDetailsStore } from "#lib/stores/voice-pack-details.svelte.ts";
+  import type { VoicePackId } from "#lib/bindings.ts";
 
   const packId = $derived(page.params.packId as VoicePackId);
 </script>

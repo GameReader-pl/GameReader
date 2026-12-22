@@ -3,7 +3,7 @@ import type {
   ManifestRequirement,
   ManifestSummary,
   VoicePackEntry,
-} from "$lib/bindings";
+} from "#lib/bindings.ts";
 
 /**
  * Schema version stamped into every emitted index envelope. Mirrors

@@ -5,9 +5,9 @@
   import Copy from "@lucide/svelte/icons/copy";
   import Trash2 from "@lucide/svelte/icons/trash-2";
   import Eye from "@lucide/svelte/icons/eye";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import type { PreprocessingStep } from "$lib/bindings";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import type { PreprocessingStep } from "#lib/bindings.ts";
   import type { PipelineStep } from "./pipeline-model";
   import { catalogEntry } from "./preprocessing-catalog";
   import StepParamControl from "./step-param-control.svelte";

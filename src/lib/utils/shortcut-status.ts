@@ -1,4 +1,4 @@
-import type { ShortcutBackend, ShortcutBindingState } from "$lib/bindings";
+import type { ShortcutBackend, ShortcutBindingState } from "#lib/bindings.ts";
 
 const modifierAliases: Record<string, string> = {
   commandorcontrol: "ctrl",

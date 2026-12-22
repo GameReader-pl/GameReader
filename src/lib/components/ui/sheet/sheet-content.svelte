@@ -1,8 +1,8 @@
 <script lang="ts">
   import { getSheetContext } from "./sheet.svelte";
-  import { portal, lockBodyScroll } from "$lib/actions/portal.js";
-  import { trapFocus } from "$lib/actions/trap-focus.js";
-  import { cn, type WithElementRef } from "$lib/utils.js";
+  import { portal, lockBodyScroll } from "#lib/actions/portal.ts";
+  import { trapFocus } from "#lib/actions/trap-focus.ts";
+  import { cn, type WithElementRef } from "#lib/utils.ts";
   import type { HTMLAttributes } from "svelte/elements";
   import type { Snippet } from "svelte";
   import X from "@lucide/svelte/icons/x";

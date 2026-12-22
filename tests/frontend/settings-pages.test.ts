@@ -1,9 +1,9 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, within } from "@testing-library/svelte";
-import { commands, events } from "$lib/bindings";
-import { settingsStore } from "$lib/stores/settings.svelte";
-import { shortcutStatusStore } from "$lib/stores/shortcut-status.svelte";
-import { onboardingStore } from "$lib/stores/onboarding.svelte";
+import { commands, events } from "#lib/bindings.ts";
+import { settingsStore } from "#lib/stores/settings.svelte.ts";
+import { shortcutStatusStore } from "#lib/stores/shortcut-status.svelte.ts";
+import { onboardingStore } from "#lib/stores/onboarding.svelte.ts";
 import Sound from "../../src/routes/settings/sound/+page.svelte";
 import System from "../../src/routes/settings/system/+page.svelte";
 import Overlay from "../../src/routes/settings/overlay/+page.svelte";

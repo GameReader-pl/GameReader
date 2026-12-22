@@ -1,7 +1,7 @@
 <script lang="ts">
   import Trash2 from "@lucide/svelte/icons/trash-2";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import type { PreprocessingStep } from "$lib/bindings";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import type { PreprocessingStep } from "#lib/bindings.ts";
   import { catalogEntry, type StepKind } from "./preprocessing-catalog";
   import { toSteps, type PipelineStep } from "./pipeline-model";
   import { matchingTemplate, TEMPLATES } from "./pipeline-templates";

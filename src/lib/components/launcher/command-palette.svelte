@@ -3,13 +3,13 @@
   import { get } from "svelte/store";
   import { goto } from "$app/navigation";
   import { SvelteMap } from "svelte/reactivity";
-  import { commandPaletteOpen, modalOpenCount } from "$lib/stores/ui-overlay.svelte";
-  import { portal } from "$lib/actions/portal.js";
-  import { lockBodyScroll } from "$lib/actions/portal.js";
-  import { trapFocus } from "$lib/actions/trap-focus.js";
-  import { recent } from "$lib/stores/recent.svelte";
-  import { sessionStore } from "$lib/stores/session.svelte";
-  import { ROUTES } from "$lib/routes";
+  import { commandPaletteOpen, modalOpenCount } from "#lib/stores/ui-overlay.svelte.ts";
+  import { portal } from "#lib/actions/portal.ts";
+  import { lockBodyScroll } from "#lib/actions/portal.ts";
+  import { trapFocus } from "#lib/actions/trap-focus.ts";
+  import { recent } from "#lib/stores/recent.svelte.ts";
+  import { sessionStore } from "#lib/stores/session.svelte.ts";
+  import { ROUTES } from "#lib/routes.ts";
   import KbdHint from "./kbd-hint.svelte";
   import Library from "@lucide/svelte/icons/library";
   import FolderGit2 from "@lucide/svelte/icons/folder-git-2";
@@ -23,7 +23,7 @@
   import CircleDot from "@lucide/svelte/icons/circle-dot";
   import Search from "@lucide/svelte/icons/search";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
-  import { cn } from "$lib/utils.js";
+  import { cn } from "#lib/utils.ts";
 
   type Item = {
     id: string;

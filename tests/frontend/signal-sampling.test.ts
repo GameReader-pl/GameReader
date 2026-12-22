@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/svelte";
 import { tick } from "svelte";
-import Canvas from "$lib/components/preset-editor/roi-canvas.svelte";
-import { blankEditorRoi, toPreset } from "$lib/components/preset-editor/editor-roi";
-import type { SignalSamplingTarget } from "$lib/components/preset-editor/preset-editor-state.svelte";
-import { clearFrameBufferCache } from "$lib/components/preset-editor/frame-buffer";
+import Canvas from "#lib/components/preset-editor/roi-canvas.svelte";
+import { blankEditorRoi, toPreset } from "#lib/components/preset-editor/editor-roi.ts";
+import type { SignalSamplingTarget } from "#lib/components/preset-editor/preset-editor-state.svelte.ts";
+import { clearFrameBufferCache } from "#lib/components/preset-editor/frame-buffer.ts";
 
 let sourceWidth = 2000;
 let sourceHeight = 1000;

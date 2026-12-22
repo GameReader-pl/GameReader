@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { get } from "svelte/store";
-import type { LogLine, SessionState } from "$lib/bindings";
+import type { LogLine, SessionState } from "#lib/bindings.ts";
 import { deferred } from "./deferred";
 
 beforeEach(() => {
@@ -10,8 +10,8 @@ beforeEach(() => {
 });
 
 async function setup() {
-  const { commands, events } = await import("$lib/bindings");
-  const { sessionStore: store } = await import("$lib/stores/session.svelte");
+  const { commands, events } = await import("#lib/bindings.ts");
+  const { sessionStore: store } = await import("#lib/stores/session.svelte.ts");
   const stops = Object.fromEntries(
     Object.entries(events).map(([name, event]) => {
       const stop = vi.fn();
@@ -79,7 +79,7 @@ test("events update session state, coalesce log reads and ignore another session
 
 test("a failed refresh preserves captions, retry clears the error, and provider failures persist", async () => {
   const { store, events, read } = await setup();
-  const { toasts } = await import("$lib/stores/toast.svelte");
+  const { toasts } = await import("#lib/stores/toast.svelte.ts");
   await store.hydrate();
   const entry: LogLine = {
     ts: "2026-10-04T10:00:00Z",
@@ -181,7 +181,7 @@ test("a slow log read publishes its entries and queues just one refresh", async 
 
 test("portal releases keep every exact handle and report cleanup failures", async () => {
   const { store, events } = await setup();
-  const { toasts } = await import("$lib/stores/toast.svelte");
+  const { toasts } = await import("#lib/stores/toast.svelte.ts");
   await store.hydrate();
 
   vi.mocked(events.portalCaptureReleased.listen).mock.calls[0][0]({

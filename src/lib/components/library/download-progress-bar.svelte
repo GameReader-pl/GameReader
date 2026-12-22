@@ -5,7 +5,7 @@
     progressPercent,
     progressSpeed,
     type DownloadProgress,
-  } from "$lib/stores/install-actions.svelte";
+  } from "#lib/stores/install-actions.svelte.ts";
 
   interface Props {
     progress: DownloadProgress;

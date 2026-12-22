@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, within } from "@testing-library/svelte";
 import { renderInspector } from "./inspector-column";
-import TestPanel from "$lib/components/preset-editor/editor-test-panel.svelte";
-import { PresetEditorState } from "$lib/components/preset-editor/preset-editor-state.svelte";
-import { commands, type RoiPreviewResult } from "$lib/bindings";
+import TestPanel from "#lib/components/preset-editor/editor-test-panel.svelte";
+import { PresetEditorState } from "#lib/components/preset-editor/preset-editor-state.svelte.ts";
+import { commands, type RoiPreviewResult } from "#lib/bindings.ts";
 import { tick } from "svelte";
-import { ceilingShareFromPx, floorShareFromPx } from "$lib/components/preset-editor/pixel-share";
-import { ceilingPixels, floorPixels } from "$lib/components/preset-editor/signal-mask";
-import { mapSpecToFramePx } from "$lib/components/preset-editor/roi-geometry";
+import { ceilingShareFromPx, floorShareFromPx } from "#lib/components/preset-editor/pixel-share.ts";
+import { ceilingPixels, floorPixels } from "#lib/components/preset-editor/signal-mask.ts";
+import { mapSpecToFramePx } from "#lib/components/preset-editor/roi-geometry.ts";
 
 /** Types a value and commits it the way a person does: Enter or leaving the field. */
 async function typeIn(element: Element, init: { target: { value: string } }) {

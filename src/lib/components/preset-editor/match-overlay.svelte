@@ -2,7 +2,7 @@
   import { paintMatchMask, type FrameBuffer } from "./pixel-sampling";
   import { createPainter, imageContext, paintKey } from "./paint-schedule";
   import type { PixelRect } from "./roi-geometry";
-  import type { SubtitleSignal } from "$lib/bindings";
+  import type { SubtitleSignal } from "#lib/bindings.ts";
 
   type Props = {
     frame: FrameBuffer;

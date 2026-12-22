@@ -1,7 +1,7 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor } from "@testing-library/svelte";
-import Picker from "$lib/components/session-wizard/portal-source-picker.svelte";
-import { commands, type CaptureTarget, type CaptureTargetInfo } from "$lib/bindings";
+import Picker from "#lib/components/session-wizard/portal-source-picker.svelte";
+import { commands, type CaptureTarget, type CaptureTargetInfo } from "#lib/bindings.ts";
 import { deferred } from "./deferred";
 
 const portal = (id: string, name: string): CaptureTarget => ({ kind: "portal", id, name });

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { PresetEditorState } from "$lib/components/preset-editor/preset-editor-state.svelte";
-import { buildPreset } from "$lib/components/preset-editor/preset-builder";
-import { commands, type RoiPreviewResult } from "$lib/bindings";
+import { PresetEditorState } from "#lib/components/preset-editor/preset-editor-state.svelte.ts";
+import { buildPreset } from "#lib/components/preset-editor/preset-builder.ts";
+import { commands, type RoiPreviewResult } from "#lib/bindings.ts";
 import { deferred } from "./deferred";
 
 let state: PresetEditorState;

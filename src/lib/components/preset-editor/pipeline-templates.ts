@@ -1,7 +1,7 @@
 // Ready-made pipelines the image step offers. Each returns a fresh array of
 // steps so callers can mutate freely.
 
-import type { PreprocessingStep } from "$lib/bindings";
+import type { PreprocessingStep } from "#lib/bindings.ts";
 
 export type PipelineTemplate = {
   id: string;

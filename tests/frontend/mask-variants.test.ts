@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, test } from "vitest";
 
-import type { SignalDiagnostics, SubtitleDetectionConfig } from "$lib/bindings";
+import type { SignalDiagnostics, SubtitleDetectionConfig } from "#lib/bindings.ts";
 import {
   copyVariants,
   hasVariants,
@@ -9,11 +9,11 @@ import {
   seedVariants,
   variantsError,
   withVariantLegacyFloor,
-} from "$lib/components/preset-editor/mask-variants";
-import { suggestThresholds } from "$lib/components/preset-editor/mask-tuning";
-import { rejectReason, termSignalsLabel } from "$lib/components/preset-editor/signal-verdict";
-import { signalDetectionError } from "$lib/components/preset-editor/signal-detection-model";
-import type { VerifyResult } from "$lib/components/preset-editor/preset-editor-state.svelte";
+} from "#lib/components/preset-editor/mask-variants.ts";
+import { suggestThresholds } from "#lib/components/preset-editor/mask-tuning.ts";
+import { rejectReason, termSignalsLabel } from "#lib/components/preset-editor/signal-verdict.ts";
+import { signalDetectionError } from "#lib/components/preset-editor/signal-detection-model.ts";
+import type { VerifyResult } from "#lib/components/preset-editor/preset-editor-state.svelte.ts";
 
 const white = { color: [255, 255, 255] as [number, number, number], tolerance: 5 };
 const black = { color: [0, 0, 0] as [number, number, number], tolerance: 5 };

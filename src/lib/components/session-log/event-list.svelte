@@ -1,8 +1,8 @@
 <script lang="ts">
   import ChevronRight from "@lucide/svelte/icons/chevron-right";
   import { SvelteSet } from "svelte/reactivity";
-  import type { LogLine } from "$lib/bindings";
-  import { cn } from "$lib/utils.js";
+  import type { LogLine } from "#lib/bindings.ts";
+  import { cn } from "#lib/utils.ts";
   import { fieldEntries, levelTone, shortTarget, timeOnly } from "./log-format";
 
   type Row = { key: string; line: LogLine };

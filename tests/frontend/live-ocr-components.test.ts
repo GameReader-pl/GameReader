@@ -1,12 +1,12 @@
 import { expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
 import { tick } from "svelte";
-import Output from "$lib/components/live-ocr/live-ocr-output.svelte";
-import Actions from "$lib/components/live-ocr/live-ocr-action-bar.svelte";
-import Params from "$lib/components/live-ocr/live-ocr-param-controls.svelte";
-import Warning from "$lib/components/live-ocr/live-ocr-session-warning.svelte";
-import { LiveOcrState } from "$lib/components/live-ocr/live-ocr-state.svelte";
-import type { PreviewResult, Preset } from "$lib/bindings";
+import Output from "#lib/components/live-ocr/live-ocr-output.svelte";
+import Actions from "#lib/components/live-ocr/live-ocr-action-bar.svelte";
+import Params from "#lib/components/live-ocr/live-ocr-param-controls.svelte";
+import Warning from "#lib/components/live-ocr/live-ocr-session-warning.svelte";
+import { LiveOcrState } from "#lib/components/live-ocr/live-ocr-state.svelte.ts";
+import type { PreviewResult, Preset } from "#lib/bindings.ts";
 
 test("OCR output shows empty, rejected, recognized, and stale results with image stages", async () => {
   const base = { confidenceThreshold: 0.85, ready: false };

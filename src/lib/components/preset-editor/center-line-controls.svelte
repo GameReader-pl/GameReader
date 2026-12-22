@@ -1,12 +1,12 @@
 <script lang="ts">
   import Plus from "@lucide/svelte/icons/plus";
   import Trash2 from "@lucide/svelte/icons/trash-2";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Slider } from "$lib/components/ui/slider/index.js";
-  import { Switch } from "$lib/components/ui/switch/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Slider } from "#lib/components/ui/slider/index.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
   import SectionIntro from "./section-intro.svelte";
   import { CENTER_HELP } from "./section-help";
-  import type { CenterLineBand, RoiPreset } from "$lib/bindings";
+  import type { CenterLineBand, RoiPreset } from "#lib/bindings.ts";
 
   type Props = {
     roi: RoiPreset;

@@ -5,9 +5,9 @@
   import ImageIcon from "@lucide/svelte/icons/image";
   import X from "@lucide/svelte/icons/x";
   import Check from "@lucide/svelte/icons/check";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Slider } from "$lib/components/ui/slider/index.js";
-  import type { CoverCrop, CoverFormat } from "$lib/bindings";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Slider } from "#lib/components/ui/slider/index.ts";
+  import type { CoverCrop, CoverFormat } from "#lib/bindings.ts";
 
   type Props = {
     sourcePath: string;

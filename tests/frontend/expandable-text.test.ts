@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@testing-library/svelte";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import ExpandableText from "$lib/components/library/expandable-text.svelte";
+import ExpandableText from "#lib/components/library/expandable-text.svelte";
 
 const LINE_HEIGHT = 20;
 let lines = 1;

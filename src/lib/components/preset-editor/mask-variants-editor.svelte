@@ -1,7 +1,7 @@
 <script lang="ts">
   import { CircleAlert, CircleCheck, Plus, Trash2, X } from "@lucide/svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import * as Select from "$lib/components/ui/select/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import * as Select from "#lib/components/ui/select/index.ts";
   import { variantFloorsFromFrame } from "./mask-tuning";
   import { formatShare } from "./signal-detection-model";
   import PxRangeField from "./px-range-field.svelte";
@@ -27,7 +27,7 @@
     SignalDiagnostics,
     SubtitleDetectionConfig,
     TermDiagnostics,
-  } from "$lib/bindings";
+  } from "#lib/bindings.ts";
 
   type Props = {
     cfg: SubtitleDetectionConfig;

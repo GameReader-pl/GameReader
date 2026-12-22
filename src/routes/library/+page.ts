@@ -1,5 +1,5 @@
 import { redirect } from "@sveltejs/kit";
-import { ROUTES } from "$lib/routes";
+import { ROUTES } from "#lib/routes.ts";
 
 // The library is the catalog browser; installed packs live on the session screen.
 export const load = ({ url }: { url: URL }) => {

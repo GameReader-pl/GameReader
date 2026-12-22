@@ -1,5 +1,5 @@
-import type { PlatformCapabilities } from "$lib/bindings";
-import { platformStore } from "$lib/stores/platform.svelte";
+import type { PlatformCapabilities } from "#lib/bindings.ts";
+import { platformStore } from "#lib/stores/platform.svelte.ts";
 
 export const windowsCapabilities = (): PlatformCapabilities => ({
   hooks_supported: true,

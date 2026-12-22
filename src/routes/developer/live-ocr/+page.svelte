@@ -1,12 +1,12 @@
 <script lang="ts">
   import { onDestroy } from "svelte";
-  import { LiveOcrState } from "$lib/components/live-ocr/live-ocr-state.svelte";
-  import LiveOcrSessionWarning from "$lib/components/live-ocr/live-ocr-session-warning.svelte";
-  import LiveOcrActionBar from "$lib/components/live-ocr/live-ocr-action-bar.svelte";
-  import LiveOcrPresetSelector from "$lib/components/live-ocr/live-ocr-preset-selector.svelte";
-  import LiveOcrSourcePicker from "$lib/components/live-ocr/live-ocr-source-picker.svelte";
-  import LiveOcrParamControls from "$lib/components/live-ocr/live-ocr-param-controls.svelte";
-  import LiveOcrOutput from "$lib/components/live-ocr/live-ocr-output.svelte";
+  import { LiveOcrState } from "#lib/components/live-ocr/live-ocr-state.svelte.ts";
+  import LiveOcrSessionWarning from "#lib/components/live-ocr/live-ocr-session-warning.svelte";
+  import LiveOcrActionBar from "#lib/components/live-ocr/live-ocr-action-bar.svelte";
+  import LiveOcrPresetSelector from "#lib/components/live-ocr/live-ocr-preset-selector.svelte";
+  import LiveOcrSourcePicker from "#lib/components/live-ocr/live-ocr-source-picker.svelte";
+  import LiveOcrParamControls from "#lib/components/live-ocr/live-ocr-param-controls.svelte";
+  import LiveOcrOutput from "#lib/components/live-ocr/live-ocr-output.svelte";
 
   const ocrState = new LiveOcrState();
 

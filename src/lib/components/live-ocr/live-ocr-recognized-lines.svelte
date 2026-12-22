@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { PreviewLine, RejectReason } from "$lib/bindings";
+  import type { PreviewLine, RejectReason } from "#lib/bindings.ts";
 
   interface Props {
     /** Every line the recognizer read (pre-gate), carried over when stale. */

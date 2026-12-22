@@ -4,7 +4,7 @@
   // committed on Enter or when the field loses focus, never per keystroke, and
   // a range that does not make sense is explained instead of being swapped or
   // clamped behind the author's back.
-  import { Input } from "$lib/components/ui/input/index.js";
+  import { Input } from "#lib/components/ui/input/index.ts";
 
   type Props = {
     id: string;

@@ -8,8 +8,8 @@ import type {
   LineVerdict,
   SignalDiagnostics,
   SubtitleDetectionConfig,
-} from "$lib/bindings";
-import { rejectReason } from "$lib/components/preset-editor/signal-verdict";
+} from "#lib/bindings.ts";
+import { rejectReason } from "#lib/components/preset-editor/signal-verdict.ts";
 
 /** How a frame or line reads at a glance. */
 export type Tone = "ok" | "wait" | "drop";

@@ -1,10 +1,10 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, within } from "@testing-library/svelte";
 import { tick } from "svelte";
-import Wizard from "$lib/components/onboarding-wizard.svelte";
-import Palette from "$lib/components/launcher/command-palette.svelte";
-import { onboardingStore } from "$lib/stores/onboarding.svelte";
-import { commandPaletteOpen } from "$lib/stores/ui-overlay.svelte";
+import Wizard from "#lib/components/onboarding-wizard.svelte";
+import Palette from "#lib/components/launcher/command-palette.svelte";
+import { onboardingStore } from "#lib/stores/onboarding.svelte.ts";
+import { commandPaletteOpen } from "#lib/stores/ui-overlay.svelte.ts";
 
 vi.mock("$app/navigation", () => ({ goto: vi.fn() }));
 

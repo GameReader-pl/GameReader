@@ -17,9 +17,9 @@
   import TriangleAlert from "@lucide/svelte/icons/triangle-alert";
   import RefreshCcw from "@lucide/svelte/icons/refresh-ccw";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Progress } from "$lib/components/ui/progress/index.js";
-  import { VirtualList } from "$lib/components/ui/virtual-list";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Progress } from "#lib/components/ui/progress/index.ts";
+  import { VirtualList } from "#lib/components/ui/virtual-list/index.ts";
   import StepIntro from "./step-intro.svelte";
   import ConfirmDialog from "./confirm-dialog.svelte";
   import AudioImportOptions from "./audio-import-options.svelte";
@@ -27,9 +27,9 @@
   import JumpToLine from "./jump-to-line.svelte";
   import { type PackWizardState } from "./wizard-state.svelte";
   import { DEFAULT_LANGUAGE, SUBTITLE_LANGUAGES, subtitleTextKey } from "./subtitle-languages";
-  import { plural, countLabel } from "$lib/utils/format";
+  import { plural, countLabel } from "#lib/utils/format.ts";
   import { clipCoverage } from "./stage-status";
-  import type { UnmatchedClip } from "$lib/bindings";
+  import type { UnmatchedClip } from "#lib/bindings.ts";
 
   type Props = { wizard: PackWizardState };
   let { wizard }: Props = $props();

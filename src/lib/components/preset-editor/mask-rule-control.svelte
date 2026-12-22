@@ -1,13 +1,17 @@
 <script lang="ts">
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Label } from "$lib/components/ui/label/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Label } from "#lib/components/ui/label/index.ts";
   import MaskVariantsEditor from "./mask-variants-editor.svelte";
   import { floorFromFrame } from "./mask-tuning";
   import { hasVariants, seedVariants, withVariantLegacyFloor } from "./mask-variants";
   import PxShareField from "./px-share-field.svelte";
   import PxReferenceNote from "./px-reference-note.svelte";
   import { floorShareFromPx, type RoiPixelSize } from "./pixel-share";
-  import type { SignalCombinator, SignalDiagnostics, SubtitleDetectionConfig } from "$lib/bindings";
+  import type {
+    SignalCombinator,
+    SignalDiagnostics,
+    SubtitleDetectionConfig,
+  } from "#lib/bindings.ts";
 
   type Props = {
     cfg: SubtitleDetectionConfig;

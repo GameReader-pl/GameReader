@@ -3,6 +3,10 @@
   "version": "2.1.0",
   "description": "",
   "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*",
+    "#hooks/*": "./src/hooks/*"
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",

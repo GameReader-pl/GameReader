@@ -1,9 +1,9 @@
 <script lang="ts">
   import AdvancedSettings from "./advanced-settings.svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import { Label } from "$lib/components/ui/label/index.js";
-  import type { ReferenceFrame, RoiAnchor, RoiPreset, RoiRect, UiScale } from "$lib/bindings";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Label } from "#lib/components/ui/label/index.ts";
+  import type { ReferenceFrame, RoiAnchor, RoiPreset, RoiRect, UiScale } from "#lib/bindings.ts";
   import {
     ANCHOR_GRID,
     ANCHOR_LABEL,

@@ -1,7 +1,7 @@
 // What one screenshot's test result means for the author, and which section
 // fixes it. Shared by the single read under the screenshot and the final test.
 
-import type { RoiPreviewResult } from "$lib/bindings";
+import type { RoiPreviewResult } from "#lib/bindings.ts";
 import type { SectionId } from "./editor-sections";
 import type { FrameLabel, VerifyResult } from "./preset-editor-state.svelte";
 

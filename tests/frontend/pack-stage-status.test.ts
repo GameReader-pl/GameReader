@@ -2,7 +2,7 @@ import { expect, test, vi } from "vitest";
 import {
   PackWizardState,
   type PackWizardState as Wizard,
-} from "$lib/components/pack-builder/wizard-state.svelte";
+} from "#lib/components/pack-builder/wizard-state.svelte.ts";
 import {
   clipCoverage,
   missingClipCount,
@@ -19,8 +19,8 @@ import {
   stageSettled,
   stageSignal,
   subtitlesWithText,
-} from "$lib/components/pack-builder/stage-status";
-import { commands } from "$lib/bindings";
+} from "#lib/components/pack-builder/stage-status.ts";
+import { commands } from "#lib/bindings.ts";
 
 function wizardWithFolder(): PackWizardState {
   const wizard = new PackWizardState();

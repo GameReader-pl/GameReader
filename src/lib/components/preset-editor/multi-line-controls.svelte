@@ -1,11 +1,11 @@
 <script lang="ts">
   import HelpHint from "./help-hint.svelte";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import { Label } from "$lib/components/ui/label/index.js";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Label } from "#lib/components/ui/label/index.ts";
   import AdvancedSettings from "./advanced-settings.svelte";
   import SectionIntro from "./section-intro.svelte";
   import { MULTI_LINE_HELP } from "./section-help";
-  import type { MultiLineTracking, RoiPreset } from "$lib/bindings";
+  import type { MultiLineTracking, RoiPreset } from "#lib/bindings.ts";
   import {
     COALESCE_FRAMES_MAX,
     FORGET_FRAMES_MAX,

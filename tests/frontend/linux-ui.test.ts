@@ -7,10 +7,10 @@ import {
   type CaptureTarget,
   type PlatformCapabilities,
   type VoicePack_Serialize,
-} from "$lib/bindings";
-import { settingsStore } from "$lib/stores/settings.svelte";
-import { sessionStore } from "$lib/stores/session.svelte";
-import { overlayStatusStore } from "$lib/stores/overlay-status.svelte";
+} from "#lib/bindings.ts";
+import { settingsStore } from "#lib/stores/settings.svelte.ts";
+import { sessionStore } from "#lib/stores/session.svelte.ts";
+import { overlayStatusStore } from "#lib/stores/overlay-status.svelte.ts";
 import { page } from "$app/state";
 import { allSettings } from "./settings-fixture";
 import {
