@@ -904,7 +904,7 @@ validates the desktop/AppStream metadata; it does not drive the interactive
 ScreenCast picker. The interactive smoke test must be run on a desktop and
 recorded by the reviewer.
 
-[CI](development.md#ci) runs Linux and Windows quality checks for every PR.
+[CI](development.md#ci) runs Linux and Windows quality checks for native and full PRs.
 Linux tests `gr-os` and `gr-os-linux` inside a private D-Bus session, including
 the tray test. Both package rehearsals and [Release](releasing.md) use thin LTO.
 Tagged builds start with a clean Cargo target. Standalone manual builds disable

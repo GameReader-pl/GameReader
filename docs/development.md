@@ -146,18 +146,17 @@ Use **PR checks** as the only required GitHub Actions status on `main`. Every PR
 gets a result. The final job checks the expected outcome of each job against the
 [build plan](../bin/ci-plan.py), including skipped and cancelled builds.
 
-Jobs run in three stages, from cheap to expensive. Workflow validation (with the
-release inputs check when packages are built), the frontend checks and Rust fmt,
-audit and deny run first. The Linux and Windows Rust suites start only when all
-of them pass, and the package rehearsal only when both platform suites pass. A
-failure that must be fixed anyway does not spend an hour of native builds.
+The planner checks added and deleted paths, including both sides of renames.
+Markdown files are ignored when selecting builds. Changes to `CHANGELOG.md`
+also run the release preflight. Manual CI runs every suite and rehearses packages.
 
 | When | Checks |
 | --- | --- |
-| Every PR | Workflow validation, frontend format, lint, type checks, tests with coverage and production build, Flatpak inputs, release fixtures, Rust fmt, audit and deny |
-| Every PR on Linux | Clippy, rustdoc, tests for supported crates, OS adapter and tray on D-Bus, MNN and Xvfb integration |
-| Every PR on Windows | Workspace Clippy, rustdoc (covers Windows-only code Linux cannot document) and tests, including the OS adapter and preview timeouts, plus binding regeneration |
-| Workflow, version, dependency, resource, packaging or updater inputs change | Also build EXE, MSIX and Flatpak with a disposable updater key, verify the signature, Store version, Linux installation, update manifest and checksums |
+| Markdown only | Planner tests and required status, no builds |
+| Only UI files, static assets, frontend configs, npm and Bun manifests or `flatpak/node-sources.json` | Offline source validation, frontend format, lint, type checks, coverage, production build and release fixtures |
+| Only Rust files under `crates/` | Rust fmt, audit, deny, Linux and Windows Clippy, rustdoc, tests and binding regeneration |
+| Mixed or unknown paths, generated bindings or packaging inputs | Workflow validation and Flatpak input checks before both suites |
+| Native packaging, workflow, Rust dependency, resource or updater inputs change | Also build EXE, MSIX and Flatpak with a disposable updater key, verify the signature, Store version, Linux installation, update manifest and checksums |
 | Monday or manual **Dependency audit** | Rust checks and high or critical advisories in both Bun and npm lockfiles |
 | New stable `vX.Y.Z` tag in GameReader-pl/GameReader | Rerun quality checks on the tagged commit and [publish a verified release](releasing.md) |
 

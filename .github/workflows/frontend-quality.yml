@@ -36,11 +36,6 @@ jobs:
 
       # Separate steps keep the failing check readable. `bun run check` runs
       # `svelte-kit sync` itself, so the static job needs no shared sync step.
-      - name: Check Flatpak inputs
-        run: |
-          python3 bin/check-flatpak-sources.py
-          python3 bin/check-flatpak-cache.py
-
       - name: Rehearse release packaging with a throwaway key
         run: |
           sudo apt-get update && sudo apt-get install -y minisign
