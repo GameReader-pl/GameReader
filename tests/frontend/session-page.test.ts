@@ -15,7 +15,7 @@ import { catalogItem } from "./catalog-fixture";
 import { afterNavigate, goto, replaceState } from "$app/navigation";
 import { open as openFileDialog } from "@tauri-apps/plugin-dialog";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import type { AfterNavigate } from "@sveltejs/kit";
+import type { AfterNavigate } from "$app/navigation";
 vi.mock("$app/state", () => ({ page: { state: {} } }));
 vi.mock("$app/navigation", () => ({
   afterNavigate: vi.fn(),

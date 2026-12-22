@@ -219,7 +219,7 @@ Microsoft Store packaging uses `crates/gr-tauri/tauri.microsoftstore.conf.json` 
 
 ## Frontend overview
 
-SvelteKit SPA (`adapter-static`) + Svelte 5 runes + Tailwind 4, UI language Polish. Source layout under `src/`:
+SvelteKit 3 SPA (`adapter-static`) + Svelte 5 runes + Tailwind 4 on Vite 8, UI language Polish. There is no `svelte.config.js`: `kitConfig` in `vite.config.js` holds the SvelteKit options (including the `$lib` alias) and `vitest.config.ts` reuses it. Source layout under `src/`:
 
 - `routes/` — `session`, `library` (`available`, `[packId]/settings/*`, `[packId]/roi`; `installed` only redirects to `/session`), `settings/*` (including `settings/repositories`; the old `/repositories` route only redirects there, keeping its query), `developer/*`, `info`. `routes/+page.svelte` only redirects to `/session`.
 - `lib/components/` — feature folders (`library`, `session-wizard`, `session-log`, `pack-builder`, `preset-editor`, `live-ocr`, `launcher`, `settings`, `shell`) plus root-level chrome; `ui/` holds the primitives. Folders with an `AGENTS.md` (`pack-builder`, `preset-editor`, `session-wizard`, `ui/menu`) have contracts to read before editing.
