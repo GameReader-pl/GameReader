@@ -50,7 +50,7 @@ Also:
 ## What CI checks
 
 Every PR reports **PR checks**. Markdown-only edits skip builds. Changelog
-edits still validate release notes. UI-only and Rust-only changes run their
+edits still validate release notes. Frontend-only changes (including npm, Bun and the Flatpak npm cache) and Rust-only changes run their
 respective suites. Shared inputs run both, and packaging changes also build
 all three packages.
 See the [CI guide](docs/development.md#ci). Wait for **PR checks** to pass.
