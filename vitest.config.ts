@@ -1,9 +1,10 @@
 import { defineConfig } from "vitest/config";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { svelteTesting } from "@testing-library/svelte/vite";
+import { kitConfig } from "./vite.config.js";
 
 export default defineConfig({
-  plugins: [sveltekit(), svelteTesting()],
+  plugins: [sveltekit(kitConfig), svelteTesting()],
   test: {
     fsModuleCache: true,
     environment: "jsdom",
