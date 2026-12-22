@@ -25,7 +25,7 @@ same-thread free lets glibc trim itself and would not test the call site.
 drives this function with a cross-thread glibc arena; it fails when the trim is
 removed (0 vs 63.8 MiB returned).
 
-Before completing Rust edits, run `cargo fmt --all` and `cargo fmt --all --check` from the repository root using the pinned toolchain. All PRs run formatting, audit, deny, Linux and Windows Clippy and tests, Linux rustdoc and Windows binding regeneration. Every Cargo command in those workflows is `--locked`. Run the full local gate (`bun run quality:rust`) before merging risky Rust changes.
+Before completing Rust edits, run `cargo fmt --all` and `cargo fmt --all --check` from the repository root using the pinned toolchain. Native and full PRs run formatting, audit, deny, Linux and Windows Clippy and tests, Linux rustdoc and Windows binding regeneration. Every Cargo command in those workflows is `--locked`. Run the full local gate (`bun run quality:rust`) before merging risky Rust changes.
 
 Startup window configuration: `tauri.conf.json` opens `session` directly, avoiding a second client-side navigation through `/`. Its `backgroundColor` (`#110f15`) must match the pre-CSS fallback in `src/app.html`. `MainWindowController` inherits both settings when recreating the window. There is no visual splash; the legacy `consume_splash` command / `SplashConsumed` state were removed with it — startup is silent and the window is simply revealed after mount.
 

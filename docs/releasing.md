@@ -93,8 +93,8 @@ Continue development from the public history. To build locally in the exported
 checkout, run `git submodule update --init --recursive` and follow the
 [development guide](development.md). Once CI has run successfully, add **PR checks**
 from GitHub Actions as the required status check in the `main` ruleset. Configure
-this separately in each repository. Every PR must pass both platform test suites.
-Only the package rehearsal depends on the changed paths.
+this separately in each repository. PRs run the [checks selected by changed paths](development.md#ci).
+Stable tags always run both platform suites.
 
 ## Publish a version
 
