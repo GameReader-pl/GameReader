@@ -153,10 +153,10 @@ also run the release preflight. Manual CI runs every suite and rehearses package
 | When | Checks |
 | --- | --- |
 | Markdown only | Planner tests and required status, no builds |
-| Only `src/` or `tests/frontend/` | Frontend format, lint, type checks, coverage, production build and release fixtures |
+| Only UI files, static assets, frontend configs, npm and Bun manifests or `flatpak/node-sources.json` | Offline source validation, frontend format, lint, type checks, coverage, production build and release fixtures |
 | Only Rust files under `crates/` | Rust fmt, audit, deny, Linux and Windows Clippy, rustdoc, tests and binding regeneration |
 | Mixed or unknown paths, generated bindings or packaging inputs | Workflow validation and Flatpak input checks before both suites |
-| Workflow, version, dependency, resource, packaging or updater inputs change | Also build EXE, MSIX and Flatpak with a disposable updater key, verify the signature, Store version, Linux installation, update manifest and checksums |
+| Native packaging, workflow, Rust dependency, resource or updater inputs change | Also build EXE, MSIX and Flatpak with a disposable updater key, verify the signature, Store version, Linux installation, update manifest and checksums |
 | Monday or manual **Dependency audit** | Rust checks and high or critical advisories in both Bun and npm lockfiles |
 | New stable `vX.Y.Z` tag in GameReader-pl/GameReader | Rerun quality checks on the tagged commit and [publish a verified release](releasing.md) |
 

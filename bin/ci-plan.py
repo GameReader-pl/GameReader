@@ -4,6 +4,19 @@ import os
 import subprocess
 
 
+JS_DEPENDENCIES = {"package.json", "package-lock.json", "bun.lock", "flatpak/node-sources.json"}
+FRONTEND_FILES = JS_DEPENDENCIES | {
+    ".prettierignore", ".prettierrc", "components.json", "eslint.config.js",
+    "svelte.config.js", "tsconfig.json", "vite.config.js", "vitest.config.ts",
+}
+
+
+def is_frontend(path: str) -> bool:
+    if path == "src/lib/bindings.ts":
+        return False
+    return path in FRONTEND_FILES or path.startswith(("src/", "tests/frontend/", "static/"))
+
+
 PACKAGE_FILES = {
     ".gitmodules", "LICENSE", "Cargo.lock", "Cargo.toml",
     "package.json", "package-lock.json", "bun.lock", "rust-toolchain.toml",
@@ -41,11 +54,12 @@ def plan(event, ref="", paths=()):
     notes = "CHANGELOG.md" in paths
     if not code and paths:
         return "docs", False, notes
+    # The npm cache is generated from package-lock.json. Updating it alongside
+    # JS dependencies does not require either native platform or installer.
+    if code and all(map(is_frontend, code)):
+        return "frontend", False, notes or bool(JS_DEPENDENCIES.intersection(code))
     if any(needs_packages(p) for p in code):
         return "full", True, True
-    if code and all(p.startswith(("src/", "tests/frontend/")) and
-                    p != "src/lib/bindings.ts" for p in code):
-        return "frontend", False, notes
     if code and all(p.startswith("crates/") and p.endswith(".rs") for p in code):
         return "native", False, notes
     return "full", False, notes
