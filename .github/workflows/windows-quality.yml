@@ -14,7 +14,16 @@ env:
 
 jobs:
   quality:
-    name: Rust tests, Clippy and docs (Windows)
+    name: ${{ matrix.name }} (Windows)
+    # Lint and tests produce different artifacts, so they run side by side.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - task: lint
+            name: Clippy and docs
+          - task: test
+            name: Rust tests and bindings
     runs-on: windows-latest
     timeout-minutes: 120
     steps:
@@ -38,7 +47,8 @@ jobs:
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
-          shared-key: windows-quality
+          shared-key: windows-${{ matrix.task }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
 
       # `gr-tauri`'s build script validates the platform config's
       # `bundle.resources`; `tauri.windows.conf.json` points at
@@ -51,27 +61,33 @@ jobs:
         run: cargo run -p xtask --locked -- build-hook
 
       - name: Lint (whole-workspace clippy)
+        if: matrix.task == 'lint'
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
       - name: Documentation (rustdoc)
+        if: matrix.task == 'lint'
         env:
           RUSTDOCFLAGS: -D warnings
         run: cargo doc --workspace --no-deps --locked
 
       # The ignored preview expiry test waits for both real cache deadlines.
       - name: Windows OS facade and adapter
+        if: matrix.task == 'test'
         run: cargo test --locked -p gr-os -p gr-os-windows -- --include-ignored
 
       # Parallel execution of this suite can crash the Windows test process.
       - name: Windows runtime tests (serial)
+        if: matrix.task == 'test'
         run: cargo test --locked -p gr-hook-runtime-core -- --test-threads=1
 
       - name: Test the remaining Windows workspace
+        if: matrix.task == 'test'
         run: >-
           cargo test --workspace --locked --no-fail-fast
           --exclude gr-os --exclude gr-os-windows --exclude gr-hook-runtime-core
 
       - name: Check committed TypeScript bindings
+        if: matrix.task == 'test'
         run: |
           cargo run --locked -p gr-tauri --example export-bindings
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

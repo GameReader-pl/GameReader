@@ -533,32 +533,28 @@ platform signal the frontend uses — no OS sniffing.
   `target/flatpak/GameReader-<version>-x86_64.flatpak` plus checksum and tester
   instructions. See `flatpak/docker/AGENTS.md` and
   `docs/linux.md`.
-- `.github/workflows/linux-quality.yml` runs one job for native and full PRs, manual CI run and stable release
-  with sequential lint, docs and test steps over one checkout, toolchain and
-  `target/` directory: Linux-supported clippy `--all-targets -D warnings`,
+- `.github/workflows/linux-quality.yml` runs two parallel jobs (a `lint`/`test` matrix) for native and full PRs, manual CI runs and stable releases.
+  Lint covers Linux-supported clippy `--all-targets -D warnings`,
   warning-free rustdoc (`cargo doc --workspace --no-deps` with
-  `RUSTDOCFLAGS=-D warnings`), the app test (`cargo test -p gr-tauri`), the
+  `RUSTDOCFLAGS=-D warnings`). Test covers the OS adapter, the app (`cargo test -p gr-tauri`), the
   remaining workspace crates, the OCR crates with `mnn`, and the Xvfb overlay
-  lifecycle test. The former separate app/crates/OCR test jobs are now
-  sequential commands in that one job, preserving every package, flag and
-  exclusion. Every Cargo command passes `--locked`. Clippy, rustdoc and test
-  linking remain distinct compiler products (check metadata, doc artifacts and
-  test-profile codegen), so this is not one interchangeable compile; the shared
-  target reuses build-script/native output, proc macros and common dependency
-  artifacts instead of paying for a cold setup per check. Windows hook crates
+  lifecycle test. Every Cargo command passes `--locked`. Clippy and test
+  builds produce different artifacts, so splitting them duplicates only the
+  setup and native build scripts. Keep the test groups in one job: they share
+  test-profile artifacts. Windows hook crates
   are excluded by package name; `gr-hook` itself compiles to its cross-platform
   stub. The job reclaims the runner's unused Android/.NET/GHC/CodeQL trees and
   disables debuginfo (`CARGO_PROFILE_*_DEBUG=0`); the full workspace test build
   otherwise exhausts the runner disk mid-suite, not the timeout.
-- `.github/workflows/windows-quality.yml` shares one target across workspace
-  Clippy, rustdoc (`-D warnings`; the only place Windows-only `cfg` code is
-  documented), tests and binding regeneration. Test `gr-os` and the platform adapter
+- `.github/workflows/windows-quality.yml` uses the same split: workspace
+  Clippy and rustdoc (`-D warnings`; the only place Windows-only `cfg` code is
+  documented) in one job, tests and binding regeneration in the other. Test `gr-os` and the platform adapter
   explicitly with `--include-ignored` on both platforms. This covers the real
   Windows expiry deadlines and the Linux tray under `dbus-run-session`. Run
   `gr-hook-runtime-core` with `--test-threads=1` on Windows to prevent parallel
   test crashes. Run the remaining workspace packages with `--no-fail-fast`. The local
   `bin/rust-quality-gate.ps1 -Only test` covers a smaller set of logic crates.
-  The job stages the debug hook runtime/injector payload
+  Each job stages the debug hook runtime/injector payload
   with `cargo run -p xtask --locked -- build-hook` before compiling, because
   `tauri.windows.conf.json` requires `target/hook-resources/hook/` and a bare
   clippy/test job fails without it. No NASM install is needed: `aws-lc-rs`
@@ -640,10 +636,10 @@ MNN and libopus are the slow part of a cold build and change only when a submodu
 
 ## Quality gates and CI
 
-- `.github/workflows/ci.yml` runs for every PR. Require only `PR checks` on main. Keep the workflow unfiltered, check all expected results including cancellations, and pin external actions to reviewed SHAs. Manual CI runs the full suite. No workflow triggers on a branch push or a published release.
+- `.github/workflows/ci.yml` runs for every PR. Require only `PR checks` on main. Keep the workflow unfiltered, check all expected results including cancellations, and pin external actions to reviewed SHAs. Manual CI runs the full suite. Only `rust-cache.yml` triggers on a push to main; no workflow triggers on a published release. `rust-cache.yml` runs both platform suites when Rust dependencies change and weekly, because PRs can restore caches only from main. PR runs never save Rust caches.
 - Jobs are staged cheap → expensive: `plan` first, then the selected `frontend` and `rust` checks. Full plans validate Flatpak inputs before starting either suite. Both platforms wait for the selected checks; `packages` `needs` both platform suites. Keep that order when adding a job: a cheap failure must stop the hour-long native builds. Release's Windows and Flatpak builds likewise wait for `quality`.
 - `flatpak/node-sources.json` must contain POSIX paths only. `flatpak-node-generator` run on Windows writes backslashes into its shell commands, which bash then strips (`flatpak-nodesetup_sdk_node_headers.sh: No such file or directory`); `bin/check-flatpak-sources.py` rejects them. Regenerate on Linux or WSL.
-- `bin/ci-plan.py` compares the PR merge commit to its base, including deleted paths. Markdown alone skips builds. Validate changelog edits with the release preflight. UI-only PRs skip Rust, Rust-only PRs skip frontend, and shared or unknown inputs run both. JS dependencies and `flatpak/node-sources.json` together select only frontend, including offline source and version checks. Native packaging inputs force both suites. Keep `bin/test-ci-plan.py` current. Windows regenerates `src/lib/bindings.ts` and fails on drift. Stable tag builds call CI for the exact tagged commit and skip the disposable package rehearsal.
+- `bin/ci-plan.py` compares the PR merge commit to its base, including deleted paths. Markdown alone skips builds. Validate changelog edits with the release preflight. UI-only PRs skip Rust, Rust-only PRs skip frontend, and shared or unknown inputs run both. JS dependencies and `flatpak/node-sources.json` together select only frontend, including offline source and version checks. Only inputs of the installers themselves (Tauri configs, NSIS/MSIX, the Flatpak manifest, native modules, the toolchain, release scripts and packaging workflows) force both suites and a package rehearsal. Dependency and source changes do not. Keep `bin/test-ci-plan.py` current. Windows regenerates `src/lib/bindings.ts` and fails on drift. Stable tag builds call CI for the exact tagged commit and skip the disposable package rehearsal.
 - `.github/workflows/frontend-quality.yml` runs static checks (including release fixtures), coverage and build independently on frontend and full PRs. The single test job restores Vitest's content-addressed transform cache and saves a fresh revision-scoped cache each run, runs pure-TS files in the `node` environment without changing the coverage denominator, enforces the global 80% statements/branches/functions/lines gate over the unchanged production include/exclude set, uploads `frontend-coverage`, and keeps isolation and jsdom for DOM tests. `vmThreads` creates a fresh VM context and window per test file, so module-mock and DOM state stay isolated; the jsdom module is loaded once per worker, but each test file creates and closes its own JSDOM instance.
 - `rust-quality.yml` runs `bin/rust-quality-gate.ps1 -Only fmt,audit,deny` on native and full PRs and in the weekly/manual `dependency-audit.yml` alongside Bun and npm audits.
 - `package-check.yml` exercises the newest version in CHANGELOG.md for packaging changes and manual CI. Share `.github/actions/build-windows` and the thin-LTO `flatpak-build.yml` recipe with Release. Standalone manual Flatpak builds use faster linking. Use disposable updater keys in rehearsals, read-only permissions and no release secrets. Verify the installer, update manifest and checksums without `-Publish`.

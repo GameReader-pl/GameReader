@@ -1,0 +1,32 @@
+name: Rust cache
+
+# GitHub lets a PR restore caches only from its own runs and from main. Fill
+# them on main when dependencies change, and weekly because unused entries
+# expire after seven days.
+on:
+  push:
+    branches: [main]
+    paths:
+      - Cargo.lock
+      - rust-toolchain.toml
+      - .cargo/**
+      - .github/workflows/rust-cache.yml
+      - .github/workflows/linux-quality.yml
+      - .github/workflows/windows-quality.yml
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-cache
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    uses: ./.github/workflows/linux-quality.yml
+
+  windows:
+    uses: ./.github/workflows/windows-quality.yml
