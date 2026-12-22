@@ -1364,13 +1364,6 @@
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz",
-        "sha512": "fd36ff25c8cad75d67352706a1be4c36db27b4d3356823540e2a41fd39306458720ebac4e3b48ec7fd7cc05d9b6e381cdd9cc248a5b54f99ede446c5a00cff56",
-        "dest-filename": "ff25c8cad75d67352706a1be4c36db27b4d3356823540e2a41fd39306458720ebac4e3b48ec7fd7cc05d9b6e381cdd9cc248a5b54f99ede446c5a00cff56",
-        "dest": "flatpak-node/npm-cache/_cacache/content-v2/sha512/fd/36"
-    },
-    {
-        "type": "file",
         "url": "https://registry.npmjs.org/data-urls/-/data-urls-8.0.0.tgz",
         "sha512": "25050208afbf08019b186c7ad7c3e51593171fcd49b63eedef7087bfd75dff3556bf18064f6ccb1518e729bf8d838e86230732f9fedff3ca9de1dbaa9652be59",
         "dest-filename": "0208afbf08019b186c7ad7c3e51593171fcd49b63eedef7087bfd75dff3556bf18064f6ccb1518e729bf8d838e86230732f9fedff3ca9de1dbaa9652be59",
@@ -2169,10 +2162,10 @@
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.4.tgz",
-        "sha512": "1de3fb0f6c3286447e5da2babf85bca1117ad83b33e1f972b9ccc02c9a7ad467241a6e36bb5b1a49227fd1abaf701ab1b378cc44511c3cadf802dff424129d3a",
-        "dest-filename": "fb0f6c3286447e5da2babf85bca1117ad83b33e1f972b9ccc02c9a7ad467241a6e36bb5b1a49227fd1abaf701ab1b378cc44511c3cadf802dff424129d3a",
-        "dest": "flatpak-node/npm-cache/_cacache/content-v2/sha512/1d/e3"
+        "url": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
+        "sha512": "1b0c653204d35f02289be79b0bb6a7de4e916890f09254504277e25ec2cf1a272ef05615fe4ffed7ff58636394dbeafddfc1f6b785f44c3c6889ff873f6ae3cd",
+        "dest-filename": "653204d35f02289be79b0bb6a7de4e916890f09254504277e25ec2cf1a272ef05615fe4ffed7ff58636394dbeafddfc1f6b785f44c3c6889ff873f6ae3cd",
+        "dest": "flatpak-node/npm-cache/_cacache/content-v2/sha512/1b/0c"
     },
     {
         "type": "file",
@@ -3247,6 +3240,12 @@
     },
     {
         "type": "inline",
+        "contents": "4b395a99385dacb82dd855ffd3113a85ddc9a02d\t{\"key\": \"make-fetch-happen:request-cache:https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz\", \"integrity\": \"sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==\", \"time\": 0, \"size\": 57761, \"metadata\": {\"url\": \"https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz\", \"reqHeaders\": {}, \"resHeaders\": {}}}",
+        "dest-filename": "cf188771469d97bc22c76e7f321783dda6fedba9cdabfc5d6b8304386bdb",
+        "dest": "flatpak-node/npm-cache/_cacache/index-v5/95/a2"
+    },
+    {
+        "type": "inline",
         "contents": "4cdeba4e187294539187319b57dba6cf748211f6\t{\"key\": \"make-fetch-happen:request-cache:https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.21.6.tgz\", \"integrity\": \"sha512-aNnGCvbJ/RIyWo1IuhNdVjnNF+EjH9wpzpNHt+ci/m9He9LJvUN8wrCcXjp9cWsGNAuvSpVFTx/vraAFQ8qGjQ==\", \"time\": 0, \"size\": 84106, \"metadata\": {\"url\": \"https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.21.6.tgz\", \"reqHeaders\": {}, \"resHeaders\": {}}}",
         "dest-filename": "ccd309f16523a7ac42b72c8b25e59cbcfd27dffa88ab5f166e1aade37b3b",
         "dest": "flatpak-node/npm-cache/_cacache/index-v5/2a/14"
@@ -3553,12 +3552,6 @@
     },
     {
         "type": "inline",
-        "contents": "6d59684f2045d6d209fe93ffc2fb7ec662adf4cc\t{\"key\": \"make-fetch-happen:request-cache:https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz\", \"integrity\": \"sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==\", \"time\": 0, \"size\": 6495, \"metadata\": {\"url\": \"https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz\", \"reqHeaders\": {}, \"resHeaders\": {}}}",
-        "dest-filename": "d9d201a5b440cf5e3d9fe4fd277d173efc5975b1a84bfc4f5eec4cb9da6f",
-        "dest": "flatpak-node/npm-cache/_cacache/index-v5/d9/12"
-    },
-    {
-        "type": "inline",
         "contents": "6dd74ba36cad0b4c4397bcf3e07fffb0477ef93c\t{\"key\": \"make-fetch-happen:request-cache:https://registry.npmjs.org/@types/trusted-types/-/trusted-types-2.0.7.tgz\", \"integrity\": \"sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==\", \"time\": 0, \"size\": 2997, \"metadata\": {\"url\": \"https://registry.npmjs.org/@types/trusted-types/-/trusted-types-2.0.7.tgz\", \"reqHeaders\": {}, \"resHeaders\": {}}}",
         "dest-filename": "89a405526d28296d8f1f0e7bbafdd0c515a367d6169d6f70671a2bdf662e",
         "dest": "flatpak-node/npm-cache/_cacache/index-v5/91/53"
@@ -3838,12 +3831,6 @@
         "contents": "907025204096909eaf0b4b3b5ab9655abcdb4d31\t{\"key\": \"make-fetch-happen:request-cache:https://registry.npmjs.org/@tauri-apps/cli-linux-riscv64-gnu/-/cli-linux-riscv64-gnu-2.12.6.tgz\", \"integrity\": \"sha512-sb58RsNHex9QVqHdN1cf9MMlamUWAtk1NzuxTZalUnBUHfblIbe71hfmdI6whDZ84MufgOdeg/bzvhrbZS1r0w==\", \"time\": 0, \"size\": 9424655, \"metadata\": {\"url\": \"https://registry.npmjs.org/@tauri-apps/cli-linux-riscv64-gnu/-/cli-linux-riscv64-gnu-2.12.6.tgz\", \"reqHeaders\": {}, \"resHeaders\": {}}}",
         "dest-filename": "1a65298197f6a763042ce9037c15e326f0ef400d7c65cdca9b17ad0ec4d3",
         "dest": "flatpak-node/npm-cache/_cacache/index-v5/56/1e"
-    },
-    {
-        "type": "inline",
-        "contents": "90be0ed9f8059e6a126e4b90ed5877485133b758\t{\"key\": \"make-fetch-happen:request-cache:https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.4.tgz\", \"integrity\": \"sha512-HeP7D2wyhkR+XaK6v4W8oRF62Dsz4flyuczALJp61GckGm42u1saSSJ/0auvcBqxs3jMRFEcPK34At/0JBKdOg==\", \"time\": 0, \"size\": 45767, \"metadata\": {\"url\": \"https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.4.tgz\", \"reqHeaders\": {}, \"resHeaders\": {}}}",
-        "dest-filename": "3f42fa3dccf27765553a6cb5d3110bee1ec3fb76fd4c21f6a87c99c9a2b5",
-        "dest": "flatpak-node/npm-cache/_cacache/index-v5/ef/4f"
     },
     {
         "type": "inline",
