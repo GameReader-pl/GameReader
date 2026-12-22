@@ -84,7 +84,7 @@ presenter port. It owns the winit event loop, an OpenGL context (via
 - Regression: `crates/gr-overlay-external/tests/overlay_lifecycle.rs` runs three
   production `prepare → show → close` cycles plus a final `prepare`/`close`. It
   is opt-in locally (`GR_OVERLAY_LIFECYCLE_TEST=1`) because it needs an X11
-  display. Linux CI runs it under `xvfb-run` on every PR.
+  display. Linux CI runs it under `xvfb-run` on native and full PRs.
   This is the test that distinguishes "we hid the panic" from "the event loop
   survives teardown".
 
