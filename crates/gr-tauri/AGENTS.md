@@ -31,7 +31,7 @@ Startup window configuration: `tauri.conf.json` opens `session` directly, avoidi
 
 The window is created with `visible: false`, including recreation from the shared config when a platform path destroys it. The root Svelte layout calls `show()` and `setFocus()` after mounting and flushing the route DOM with `tick()`. `capabilities/default.json` grants those operations only to `main`. No animation-frame wait or fixed startup delay is involved; the existing tray show action remains available if frontend initialization fails.
 
-Keep the app version aligned in `tauri.conf.json`, this crate's `Cargo.toml`, the root `package.json`, and the `gr-tauri` entry in `Cargo.lock`. Repository compatibility checks use `CARGO_PKG_VERSION`, while the title bar reads the Tauri version.
+Keep the app version aligned in `tauri.conf.json`, this crate's `Cargo.toml`, the root `package.json`, and the `gr-tauri` entry in `Cargo.lock`. The release tag must match the committed version. Repository compatibility checks use `CARGO_PKG_VERSION`, while the title bar reads the Tauri version.
 
 Pack settings commands reload the author preset/settings from the installed ZIP before reading or changing user overrides. Reset fails before clearing overrides if the archive cannot be read. Session start and overlay ROI edits use the same reader. Saving a preset identical to the ZIP clears the redundant user preset. Overrides remain keyed by manifest identity, but gr-db clears them on pack insertion/deletion, so local imports, repository updates, and reinstalls start from package defaults.
 

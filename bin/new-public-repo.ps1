@@ -24,9 +24,7 @@ if ((git -C $source branch --show-current) -cne 'main') { throw 'Switch to the m
 if (git -C $source status --porcelain --untracked-files=normal --ignore-submodules=untracked) {
     throw 'The source checkout must be clean. Only committed files can be exported.'
 }
-$heading = Select-String -Path "$source/CHANGELOG.md" -Pattern '^## \[([0-9]+\.[0-9]+\.[0-9]+)\]' | Select-Object -First 1
-if (!$heading) { throw 'No release version in CHANGELOG.md.' }
-$version = & "$PSScriptRoot/check-release.ps1" -Tag "v$($heading.Matches[0].Groups[1].Value)"
+$version = & "$PSScriptRoot/check-release.ps1"
 $tree = git -C $source rev-parse 'HEAD^{tree}'
 $sensitive = git -C $source ls-tree -r --name-only $tree |
     Where-Object { $_ -match '\.(key|pfx|p12|pem)$|(^|/)\.env($|\.(?!example$))' }

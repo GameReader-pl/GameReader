@@ -19,7 +19,6 @@ export default [
       "src/lib/bindings.ts",
       "modules/",
       "tweaks/",
-      ".sonar/",
     ],
   },
   js.configs.recommended,

@@ -171,7 +171,7 @@ TypeScript bindings for Tauri commands live in `src/lib/bindings.ts` and are gen
 
 ## Building the installer
 
-Keep the development version synchronized in `package.json`, both root entries in `package-lock.json`, `crates/gr-tauri/Cargo.toml`, `crates/gr-tauri/tauri.conf.json`, the root `Cargo.lock` entry for `gr-tauri`, and `sonar.projectVersion` in both Sonar properties files. The pushed stable tag supplies the release version. Only disposable build checkouts use `bin/check-release.ps1 -Tag vX.Y.Z -Stamp`.
+Keep the app version synchronized in `package.json`, both root entries in `package-lock.json`, `crates/gr-tauri/Cargo.toml`, `crates/gr-tauri/tauri.conf.json` and the `gr-tauri` entry in `Cargo.lock`. After adding the newest numbered changelog entry, run `bin/check-release.ps1 -Tag vX.Y.Z -UpdateVersion` locally and commit the changes. CI must only verify that the tag, changelog and checked-in versions agree.
 
 Pushing a new stable `vX.Y.Z` tag in `GameReader-pl/GameReader` publishes automatically using the tag-restricted `Production` environment for Windows signing. See `docs/releasing.md`. Keep a unique `## [X.Y.Z] - YYYY-MM-DD` section in `CHANGELOG.md` on the selected commit (see [Changelog](#changelog)). `bin/release-notes.ps1` supplies Markdown for GitHub and plain text for NSIS. Use `bin/test-release.ps1` with Minisign to rehearse without publishing.
 
@@ -663,17 +663,6 @@ For frontend-only verification (component logic, stores, layout, styling) withou
 See `tests/AGENTS.md` for the testing contract. Run `bun run test:coverage` before completing frontend changes. Vitest compiles the actual Svelte components and rune stores; the global gate requires 80% statements, branches, functions and lines across all production frontend source, excluding generated bindings and declarations. Every frontend or full pull request runs coverage in `frontend-quality.yml` and uploads its reports. `bun run quality:ui` runs format, lint, type checking and coverage locally.
 
 Regression tests cover startup/window controls, navigation, session setup, repositories/library, settings persistence, pack authoring and the preset editor. Component effects that call parent callbacks must not accidentally subscribe to state those callbacks mutate (the cover cropper uses `untrack`). Derived computations must not mutate reactive inputs (command-palette indexing copies items; frozen distribution timestamps are memoized outside reactive state). Select triggers register and clear their DOM element for positioning and focus restoration.
-
-## Local SonarQube analysis
-
-- `gr2-backend` scans Rust under `crates/`; its settings are in `sonar-backend.properties`.
-- `gr2-frontend` scans Svelte/TypeScript under `src/`; its settings are in `sonar-project.properties`.
-- Run `bin/sonar-scan.ps1` in PowerShell 7 with `SONAR_TOKEN` set. `-Project backend` or `-Project frontend` selects one project; the default scans both. `-UseExistingReports` explicitly reuses prepared reports.
-- Frontend coverage comes from `bun run test:coverage`. `bin/sonar-coverage.ps1` converts LCOV to Sonar generic coverage so `.svelte` component coverage is included along with TypeScript. Svelte-aware ESLint and SonarJS findings are imported separately.
-- Backend coverage uses the `$LogicPackages` list and boundary exclusions of `bin/rust-quality-gate.ps1` (mirrored in `sonar.coverage.exclusions`); the remaining platform/native/dev-tool crates are analyzed for issues but excluded from the coverage denominator. When that list changes, update `sonar-backend.properties` (its comment states a package count that has drifted from the script). Generate native Windows Clippy and `cargo llvm-cov` reports before scanning in Linux.
-- Keep credentials in the environment and reports in ignored `.sonar/` or `coverage/` directories. Default scans generate fresh coverage; do not silently reuse stale reports.
-- Scans use an ignored LF-normalized snapshot to avoid Rust analyzer CRLF highlighting errors. The application checkout keeps its original line endings. Container scratch files stay in `/tmp` for fast report generation.
-- The generic frontend report preserves Vitest line/branch totals; branch-only LCOV entries are attached to the nearest measured line because the generic format requires a line-hit entry.
 
 ## Dependency security maintenance
 

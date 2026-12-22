@@ -17,6 +17,7 @@ mod multiline_replay;
 mod replay_suppression;
 mod skip;
 mod startup_failure;
+mod truncated_entries;
 
 // --- fakes ---------------------------------------------------------------
 

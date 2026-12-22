@@ -11,11 +11,11 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Apply the release version
+    - name: Verify the checked-in release version
       shell: pwsh
       env:
         TAG: ${{ inputs.tag }}
-      run: ./bin/check-release.ps1 -Tag $env:TAG -Stamp
+      run: ./bin/check-release.ps1 -Tag $env:TAG
 
     - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       with:

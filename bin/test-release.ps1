@@ -16,7 +16,7 @@ Push-Location $fixture
 try {
     New-Item -ItemType Directory -Path bin, crates/gr-tauri, packages/nsis, packages/msi | Out-Null
     Copy-Item "$root/bin/*release*.ps1", "$root/bin/make-update-manifest.ps1", "$root/bin/set-test-updater-key.ps1" bin
-    Copy-Item "$root/package*.json", "$root/Cargo.lock", "$root/sonar*.properties" .
+    Copy-Item "$root/package*.json", "$root/Cargo.lock" .
     Copy-Item "$root/crates/gr-tauri/tauri*.json", "$root/crates/gr-tauri/Cargo.toml" crates/gr-tauri
     $version = '3.12.45'
     $tag = "v$version"
@@ -33,7 +33,20 @@ try {
     foreach ($bad in 'v03.12.45', 'v3.12.45-rc1', 'V3.12.45', 'v256.1.1', 'v3.256.1', 'v3.12.65536') {
         Assert-Rejected { ./bin/check-release.ps1 -Tag $bad } 'stable'
     }
-    Assert-Rejected { ./bin/check-release.ps1 -Tag v3.12.5 } 'Polish bullet'
+    Assert-Rejected { ./bin/release-notes.ps1 -Version 3.12.5 } 'Polish bullet'
+    Assert-Rejected { ./bin/check-release.ps1 -Tag $tag } 'checked-in app version'
+    Assert-Rejected { ./bin/check-release.ps1 } 'newest numbered'
+    if ((Get-Content package.json -Raw | ConvertFrom-Json).version -ne $base) { throw 'Preflight changed package.json.' }
+    ./bin/check-release.ps1 -Tag $tag -UpdateVersion | Out-Null
+    if ((./bin/check-release.ps1) -ne $version) { throw 'Version update failed.' }
+    Assert-Rejected { ./bin/check-release.ps1 -Tag v3.12.4 } 'checked-in app version'
+    $cargo = Get-Content crates/gr-tauri/Cargo.toml -Raw
+    try {
+        $cargo.Replace('version = "3.12.45"', 'version = "3.12.44"') | Set-Content crates/gr-tauri/Cargo.toml
+        Assert-Rejected { ./bin/check-release.ps1 -Tag $tag } 'crates/gr-tauri/Cargo.toml'
+    } finally {
+        Set-Content crates/gr-tauri/Cargo.toml -Value $cargo -NoNewline
+    }
     $config = 'crates/gr-tauri/tauri.windows.conf.json'
     $windows = Get-Content $config -Raw | ConvertFrom-Json
     $windows.plugins.updater.pubkey = 'REPLACE_WITH_TEST_KEY'
@@ -60,10 +73,6 @@ try {
     $windows.plugins.updater.endpoints[0] = $endpoint
     $windows | ConvertTo-Json -Depth 10 | Set-Content $config
     if ((./bin/check-release.ps1 -Tag $tag) -ne $version) { throw 'Incorrect release version.' }
-    if ((Get-Content package.json -Raw | ConvertFrom-Json).version -ne $base) { throw 'Preflight changed package.json.' }
-    ./bin/check-release.ps1 -Tag $tag -Stamp | Out-Null
-    if ((./bin/check-release.ps1) -ne $version) { throw 'Version stamping failed.' }
-
     # Exercise remote checks offline with the same TSV shape returned by gh.
     function gh {
         if ($args[0] -ne 'api') { throw 'Unexpected GitHub command.' }
