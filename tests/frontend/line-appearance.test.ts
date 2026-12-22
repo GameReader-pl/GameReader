@@ -1,26 +1,26 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
 import { renderInspector } from "./inspector-column";
-import OcrReview from "$lib/components/preset-editor/editor-ocr-review.svelte";
-import OcrReadPanel from "$lib/components/preset-editor/ocr-read-panel.svelte";
-import { PresetEditorState } from "$lib/components/preset-editor/preset-editor-state.svelte";
-import { buildPreset, validateRois } from "$lib/components/preset-editor/preset-builder";
-import { fromPreset, toPreset } from "$lib/components/preset-editor/editor-roi";
+import OcrReview from "#lib/components/preset-editor/editor-ocr-review.svelte";
+import OcrReadPanel from "#lib/components/preset-editor/ocr-read-panel.svelte";
+import { PresetEditorState } from "#lib/components/preset-editor/preset-editor-state.svelte.ts";
+import { buildPreset, validateRois } from "#lib/components/preset-editor/preset-builder.ts";
+import { fromPreset, toPreset } from "#lib/components/preset-editor/editor-roi.ts";
 import {
   activeConditionCount,
   copyLineAppearance,
   learnFromLine,
   lineAppearanceError,
   MAX_APPEARANCE_COLORS,
-} from "$lib/components/preset-editor/line-appearance";
+} from "#lib/components/preset-editor/line-appearance.ts";
 import {
   commands,
   type LineAppearance,
   type LineMeasurement,
   type RoiPreviewResult,
-} from "$lib/bindings";
+} from "#lib/bindings.ts";
 import { tick } from "svelte";
-import { ceilingShareFromPx, floorShareFromPx } from "$lib/components/preset-editor/pixel-share";
+import { ceilingShareFromPx, floorShareFromPx } from "#lib/components/preset-editor/pixel-share.ts";
 
 /** Types a value and commits it the way a person does: Enter or leaving the field. */
 async function typeIn(element: Element, init: { target: { value: string } }) {

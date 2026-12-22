@@ -20,7 +20,7 @@ import Grid2x2 from "@lucide/svelte/icons/grid-2x2";
 import Scaling from "@lucide/svelte/icons/scaling";
 import RotateCw from "@lucide/svelte/icons/rotate-cw";
 import Spline from "@lucide/svelte/icons/spline";
-import type { Interpolation, PreprocessingStep } from "$lib/bindings";
+import type { Interpolation, PreprocessingStep } from "#lib/bindings.ts";
 
 export type StepKind = PreprocessingStep["kind"];
 

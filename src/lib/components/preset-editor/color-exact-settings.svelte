@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { Label } from "$lib/components/ui/label/index.js";
+  import { Label } from "#lib/components/ui/label/index.ts";
   import HelpHint from "./help-hint.svelte";
   import SignalModelControl from "./signal-model-control.svelte";
   import PxShareField from "./px-share-field.svelte";
-  import type { SubtitleSignal } from "$lib/bindings";
+  import type { SubtitleSignal } from "#lib/bindings.ts";
 
   type Props = {
     color: SubtitleSignal;

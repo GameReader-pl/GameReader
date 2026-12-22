@@ -1,6 +1,6 @@
 <script lang="ts" module>
   import { computePosition, autoUpdate, flip, shift, offset, arrow } from "@floating-ui/dom";
-  import { cn } from "$lib/utils.js";
+  import { cn } from "#lib/utils.ts";
 
   export type PopoverPlacement =
     | "top"
@@ -21,7 +21,7 @@
   import type { Snippet } from "svelte";
   import { onMount } from "svelte";
   import { fromAction } from "svelte/attachments";
-  import { portal } from "$lib/actions/portal";
+  import { portal } from "#lib/actions/portal.ts";
 
   type Props = {
     open?: boolean;

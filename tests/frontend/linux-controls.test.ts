@@ -1,13 +1,13 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor } from "@testing-library/svelte";
-import Details from "$lib/components/library/game-detail-panel.svelte";
+import Details from "#lib/components/library/game-detail-panel.svelte";
 import Sound from "../../src/routes/settings/sound/+page.svelte";
 import Overlay from "../../src/routes/settings/overlay/+page.svelte";
-import { commands, type PlatformCapabilities } from "$lib/bindings";
-import { settingsStore } from "$lib/stores/settings.svelte";
-import { myLibraryStore } from "$lib/stores/library.svelte";
+import { commands, type PlatformCapabilities } from "#lib/bindings.ts";
+import { settingsStore } from "#lib/stores/settings.svelte.ts";
+import { myLibraryStore } from "#lib/stores/library.svelte.ts";
 import { goto } from "$app/navigation";
-import { ROUTES } from "$lib/routes";
+import { ROUTES } from "#lib/routes.ts";
 import { allSettings } from "./settings-fixture";
 import { catalogItem } from "./catalog-fixture";
 import {

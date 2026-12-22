@@ -1,11 +1,11 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { deferred } from "./deferred";
-import type { Repository } from "$lib/bindings";
+import type { Repository } from "#lib/bindings.ts";
 
 async function setup() {
-  const { commands, events } = await import("$lib/bindings");
+  const { commands, events } = await import("#lib/bindings.ts");
   const { repositoriesStore: store, describeRepoError } = await import(
-    "$lib/stores/repositories.svelte"
+    "#lib/stores/repositories.svelte.ts"
   );
   vi.spyOn(commands, "listRepositories").mockResolvedValue([]);
   vi.spyOn(commands, "refreshRepository").mockResolvedValue(null);

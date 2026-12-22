@@ -1,4 +1,4 @@
-import { commands, type LogLevel } from "$lib/bindings";
+import { commands, type LogLevel } from "#lib/bindings.ts";
 
 /**
  * Forwards frontend log events to the Rust backend so they land in the same

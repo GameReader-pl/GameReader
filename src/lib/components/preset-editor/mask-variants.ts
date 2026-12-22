@@ -1,7 +1,7 @@
 // Editor-side model of `SubtitleDetectionConfig.variants`: seeding, keeping
 // term signal indices valid when signals are removed, validation that mirrors gr-core's `validate_variants`, and the legacy floor
 // an app that predates variants falls back to.
-import type { MaskTerm, MaskVariant, SubtitleDetectionConfig } from "$lib/bindings";
+import type { MaskTerm, MaskVariant, SubtitleDetectionConfig } from "#lib/bindings.ts";
 
 /** Mirrors `gr_core::MAX_MASK_VARIANTS` / `MAX_MASK_TERMS` / `MAX_VARIANT_SIGNALS`. */
 export const MAX_MASK_VARIANTS = 8;

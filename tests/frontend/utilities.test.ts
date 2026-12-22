@@ -1,23 +1,23 @@
 // @vitest-environment node
 import { expect, test, vi } from "vitest";
-import { debounce } from "$lib/utils/debounce";
-import { fmtMs, round2 } from "$lib/utils/format";
-import { columnsForWidth, gridColumnsClass } from "$lib/utils/card-grid";
+import { debounce } from "#lib/utils/debounce.ts";
+import { fmtMs, round2 } from "#lib/utils/format.ts";
+import { columnsForWidth, gridColumnsClass } from "#lib/utils/card-grid.ts";
 import {
   cardGradientFor,
   heroGradientFor,
   gradientStyle,
   radialGradientStyle,
-} from "$lib/utils/card-gradient";
-import { windowLabel } from "$lib/utils/window-label";
-import { cn } from "$lib/utils";
+} from "#lib/utils/card-gradient.ts";
+import { windowLabel } from "#lib/utils/window-label.ts";
+import { cn } from "#lib/utils.ts";
 import {
   buildEntry,
   emptyDistributionForm,
   previewEntryJson,
   validateDistribution,
-} from "$lib/utils/index-entry";
-import type { ManifestSummary } from "$lib/bindings";
+} from "#lib/utils/index-entry.ts";
+import type { ManifestSummary } from "#lib/bindings.ts";
 
 test("debounce replaces pending arguments, flushes once, and cancels", () => {
   vi.useFakeTimers();

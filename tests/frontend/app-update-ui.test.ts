@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import { get } from "svelte/store";
-import { commands } from "$lib/bindings";
-import type { UpdateChannel } from "$lib/bindings";
-import UpdateButton from "$lib/components/app-update/update-button.svelte";
-import AppUpdateRow from "$lib/components/settings/app-update-row.svelte";
-import { appUpdateStore } from "$lib/stores/app-update.svelte";
-import { sessionStore } from "$lib/stores/session.svelte";
-import { toasts } from "$lib/stores/toast.svelte";
-import { unsavedWork } from "$lib/stores/unsaved-work.svelte";
+import { commands } from "#lib/bindings.ts";
+import type { UpdateChannel } from "#lib/bindings.ts";
+import UpdateButton from "#lib/components/app-update/update-button.svelte";
+import AppUpdateRow from "#lib/components/settings/app-update-row.svelte";
+import { appUpdateStore } from "#lib/stores/app-update.svelte.ts";
+import { sessionStore } from "#lib/stores/session.svelte.ts";
+import { toasts } from "#lib/stores/toast.svelte.ts";
+import { unsavedWork } from "#lib/stores/unsaved-work.svelte.ts";
 import { appUpdateStatus } from "./app-update-fixture";
 
 const update = { version: "2.2.0", notes: "Nowości\n<b>bez HTML</b>" };

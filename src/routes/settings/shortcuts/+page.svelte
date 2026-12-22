@@ -1,13 +1,13 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { resolve } from "$app/paths";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { platformStore } from "$lib/stores/platform.svelte";
-  import { shortcutStatusStore } from "$lib/stores/shortcut-status.svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Badge, type BadgeVariant } from "$lib/components/ui/badge/index.js";
-  import PlatformCapabilityNotice from "$lib/components/platform-capability-notice.svelte";
-  import ShortcutRegistrationStatus from "$lib/components/settings/shortcut-registration-status.svelte";
+  import { settingsStore } from "#lib/stores/settings.svelte.ts";
+  import { platformStore } from "#lib/stores/platform.svelte.ts";
+  import { shortcutStatusStore } from "#lib/stores/shortcut-status.svelte.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Badge, type BadgeVariant } from "#lib/components/ui/badge/index.ts";
+  import PlatformCapabilityNotice from "#lib/components/platform-capability-notice.svelte";
+  import ShortcutRegistrationStatus from "#lib/components/settings/shortcut-registration-status.svelte";
   import Volume2 from "@lucide/svelte/icons/volume-2";
   import Volume1 from "@lucide/svelte/icons/volume-1";
   import Layers from "@lucide/svelte/icons/layers";
@@ -16,21 +16,21 @@
   import ScanEye from "@lucide/svelte/icons/scan-eye";
   import House from "@lucide/svelte/icons/house";
   import SkipForward from "@lucide/svelte/icons/skip-forward";
-  import { success, warning } from "$lib/stores/toast.svelte";
-  import { ROUTES } from "$lib/routes";
+  import { success, warning } from "#lib/stores/toast.svelte.ts";
+  import { ROUTES } from "#lib/routes.ts";
   import type {
     ShortcutAction,
     ShortcutBinding,
     ShortcutBindingState,
     ShortcutBindingStatus,
-  } from "$lib/bindings";
+  } from "#lib/bindings.ts";
   import {
     comparePortalTrigger,
     shortcutBindingStateLabel,
     shortcutScopeNote,
     translateOverlayReason,
     translateShortcutReason,
-  } from "$lib/utils/shortcut-status";
+  } from "#lib/utils/shortcut-status.ts";
 
   $effect(() => {
     if (!settingsStore.loaded && !settingsStore.loading) {

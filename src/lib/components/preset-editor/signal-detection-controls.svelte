@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Switch } from "$lib/components/ui/switch/index.js";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
   import AdvancedSettings from "./advanced-settings.svelte";
   import ColorExactSettings from "./color-exact-settings.svelte";
   import ColorList, { type ColorFigure } from "./color-list.svelte";
@@ -18,7 +18,7 @@
     SignalDiagnostics,
     SubtitleDetectionConfig,
     SubtitleSignal,
-  } from "$lib/bindings";
+  } from "#lib/bindings.ts";
 
   type MaskList = "signal" | "signal_exclude";
 

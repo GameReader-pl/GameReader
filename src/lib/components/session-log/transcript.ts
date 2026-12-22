@@ -1,4 +1,4 @@
-import type { LogLine } from "$lib/bindings";
+import type { LogLine } from "#lib/bindings.ts";
 import { stableKeys } from "./log-format";
 
 /** `tracing` target of transcript events — `gr_logging::TRANSCRIPT_TARGET`. */

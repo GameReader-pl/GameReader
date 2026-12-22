@@ -1,6 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { ROUTES } from "$lib/routes";
+  import { ROUTES } from "#lib/routes.ts";
 
   $effect(() => {
     goto(ROUTES.session, { replaceState: true });

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, test } from "vitest";
-import type { CatalogItemView } from "$lib/bindings";
-import { updatableVersions } from "$lib/utils/catalog-feed";
+import type { CatalogItemView } from "#lib/bindings.ts";
+import { updatableVersions } from "#lib/utils/catalog-feed.ts";
 
 function item(overrides: Partial<CatalogItemView> = {}): CatalogItemView {
   return {

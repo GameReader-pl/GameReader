@@ -9,9 +9,9 @@
   import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
   import StepIntro from "./step-intro.svelte";
   import ConfirmDialog from "./confirm-dialog.svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Progress } from "$lib/components/ui/progress/index.js";
-  import { copyWithFeedback } from "$lib/utils/clipboard";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Progress } from "#lib/components/ui/progress/index.ts";
+  import { copyWithFeedback } from "#lib/utils/clipboard.ts";
   import type { PackWizardState } from "./wizard-state.svelte";
 
   type Props = {

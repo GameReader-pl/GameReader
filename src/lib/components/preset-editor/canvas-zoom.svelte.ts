@@ -2,7 +2,7 @@
 // `FitRect`, so moving that rectangle moves the picture, the areas, the colour
 // sampler and the mask together.
 
-import type { RoiRect } from "$lib/bindings";
+import type { RoiRect } from "#lib/bindings.ts";
 import { clamp01, type FitRect } from "./roi-geometry";
 
 export const MAX_ZOOM = 8;

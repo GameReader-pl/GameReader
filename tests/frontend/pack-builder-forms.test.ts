@@ -2,14 +2,14 @@ import { beforeEach, afterEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor } from "@testing-library/svelte";
 import { tick } from "svelte";
 import { open, save } from "@tauri-apps/plugin-dialog";
-import Manifest from "$lib/components/pack-builder/step-manifest.svelte";
-import Settings from "$lib/components/pack-builder/step-settings.svelte";
-import Folder from "$lib/components/pack-builder/step-folder.svelte";
-import Build from "$lib/components/pack-builder/step-build.svelte";
-import Validation from "$lib/components/pack-builder/step-validation.svelte";
-import Subtitles from "$lib/components/pack-builder/step-subtitles.svelte";
-import { PackWizardState } from "$lib/components/pack-builder/wizard-state.svelte";
-import { commands } from "$lib/bindings";
+import Manifest from "#lib/components/pack-builder/step-manifest.svelte";
+import Settings from "#lib/components/pack-builder/step-settings.svelte";
+import Folder from "#lib/components/pack-builder/step-folder.svelte";
+import Build from "#lib/components/pack-builder/step-build.svelte";
+import Validation from "#lib/components/pack-builder/step-validation.svelte";
+import Subtitles from "#lib/components/pack-builder/step-subtitles.svelte";
+import { PackWizardState } from "#lib/components/pack-builder/wizard-state.svelte.ts";
+import { commands } from "#lib/bindings.ts";
 vi.mock("@tauri-apps/plugin-dialog");
 beforeEach(() => {
   vi.stubGlobal(

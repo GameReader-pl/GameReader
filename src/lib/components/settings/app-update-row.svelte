@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { currentUpdateView } from "$lib/components/app-update/current-update-view";
-  import UpdateAction from "$lib/components/app-update/update-action.svelte";
-  import UpdateError from "$lib/components/app-update/update-error.svelte";
-  import UpdateProgress from "$lib/components/app-update/update-progress.svelte";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { settingsStore } from "$lib/stores/settings.svelte";
+  import { currentUpdateView } from "#lib/components/app-update/current-update-view.ts";
+  import UpdateAction from "#lib/components/app-update/update-action.svelte";
+  import UpdateError from "#lib/components/app-update/update-error.svelte";
+  import UpdateProgress from "#lib/components/app-update/update-progress.svelte";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { settingsStore } from "#lib/stores/settings.svelte.ts";
 
   const uid = $props.id();
 

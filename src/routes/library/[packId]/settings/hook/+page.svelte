@@ -1,12 +1,12 @@
 <script lang="ts">
-  import * as Select from "$lib/components/ui/select/index.js";
-  import { packOverridesStore } from "$lib/stores/pack-overrides.svelte";
-  import { platformStore } from "$lib/stores/platform.svelte";
+  import * as Select from "#lib/components/ui/select/index.ts";
+  import { packOverridesStore } from "#lib/stores/pack-overrides.svelte.ts";
+  import { platformStore } from "#lib/stores/platform.svelte.ts";
   import PackOverrideField, {
     type OverrideSource,
-  } from "$lib/components/library/pack-override-field.svelte";
-  import PlatformCapabilityNotice from "$lib/components/platform-capability-notice.svelte";
-  import type { HookMatchStrategy } from "$lib/bindings";
+  } from "#lib/components/library/pack-override-field.svelte";
+  import PlatformCapabilityNotice from "#lib/components/platform-capability-notice.svelte";
+  import type { HookMatchStrategy } from "#lib/bindings.ts";
 
   const view = $derived(packOverridesStore.view);
   const hookAvailable = $derived(platformStore.hooks);

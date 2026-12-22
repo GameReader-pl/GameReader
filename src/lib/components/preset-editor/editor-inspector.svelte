@@ -14,7 +14,7 @@
   import type { PresetEditorState, SamplingList } from "./preset-editor-state.svelte";
   import { roiReferenceArea } from "./signal-detection-model";
   import { roiPixelSize } from "./pixel-share";
-  import type { RoiPreset, SubtitleSignal } from "$lib/bindings";
+  import type { RoiPreset, SubtitleSignal } from "#lib/bindings.ts";
 
   type Props = {
     editor: PresetEditorState;

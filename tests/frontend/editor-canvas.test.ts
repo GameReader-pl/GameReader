@@ -1,8 +1,8 @@
 import { beforeEach, afterEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor } from "@testing-library/svelte";
-import Canvas from "$lib/components/preset-editor/roi-canvas.svelte";
-import { CanvasZoom, MAX_ZOOM } from "$lib/components/preset-editor/canvas-zoom.svelte";
-import { blankEditorRoi, toPreset } from "$lib/components/preset-editor/editor-roi";
+import Canvas from "#lib/components/preset-editor/roi-canvas.svelte";
+import { CanvasZoom, MAX_ZOOM } from "#lib/components/preset-editor/canvas-zoom.svelte.ts";
+import { blankEditorRoi, toPreset } from "#lib/components/preset-editor/editor-roi.ts";
 // The canvas keeps 10 px around the image for corner handles, so this box puts
 // the image at exactly 0,0 with 1000×500 px.
 beforeEach(() => {

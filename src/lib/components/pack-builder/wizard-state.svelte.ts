@@ -21,8 +21,8 @@ import {
   type RoiPreset,
   type SubtitleEntryDto,
   type VoicePackSettings,
-} from "$lib/bindings";
-import { validateRois } from "$lib/components/preset-editor/preset-builder";
+} from "#lib/bindings.ts";
+import { validateRois } from "#lib/components/preset-editor/preset-builder.ts";
 import {
   buildEntry,
   emptyDistributionForm,
@@ -30,7 +30,7 @@ import {
   SEMVER_RE,
   validateDistribution,
   type DistributionForm,
-} from "$lib/utils/index-entry";
+} from "#lib/utils/index-entry.ts";
 
 export type StepId =
   | "workspace"

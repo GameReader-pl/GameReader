@@ -1,6 +1,6 @@
 <script lang="ts">
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import OcrReadPanel from "./ocr-read-panel.svelte";
   import type { SectionId } from "./editor-sections";
   import { repairFor } from "./frame-outcome";

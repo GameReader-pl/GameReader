@@ -1,25 +1,25 @@
 <script lang="ts">
-  import "$lib/components/pack-builder/pack-studio.css";
+  import "#lib/components/pack-builder/pack-studio.css";
   import { onDestroy } from "svelte";
   import ArrowLeft from "@lucide/svelte/icons/arrow-left";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import CircleAlert from "@lucide/svelte/icons/circle-alert";
   import CircleCheck from "@lucide/svelte/icons/circle-check";
   import Info from "@lucide/svelte/icons/info";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import StepHeader from "$lib/components/pack-builder/step-header.svelte";
-  import StepFolder from "$lib/components/pack-builder/step-folder.svelte";
-  import StepPreset from "$lib/components/pack-builder/step-preset.svelte";
-  import StepSubtitles from "$lib/components/pack-builder/step-subtitles.svelte";
-  import StepAudio from "$lib/components/pack-builder/step-audio.svelte";
-  import StepManifest from "$lib/components/pack-builder/step-manifest.svelte";
-  import StepCover from "$lib/components/pack-builder/step-cover.svelte";
-  import StepSettings from "$lib/components/pack-builder/step-settings.svelte";
-  import StepValidation from "$lib/components/pack-builder/step-validation.svelte";
-  import StepBuild from "$lib/components/pack-builder/step-build.svelte";
-  import DistributionSheet from "$lib/components/pack-builder/distribution-sheet.svelte";
-  import { unsavedWork } from "$lib/stores/unsaved-work.svelte";
-  import { PackWizardState, STEPS } from "$lib/components/pack-builder/wizard-state.svelte";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import StepHeader from "#lib/components/pack-builder/step-header.svelte";
+  import StepFolder from "#lib/components/pack-builder/step-folder.svelte";
+  import StepPreset from "#lib/components/pack-builder/step-preset.svelte";
+  import StepSubtitles from "#lib/components/pack-builder/step-subtitles.svelte";
+  import StepAudio from "#lib/components/pack-builder/step-audio.svelte";
+  import StepManifest from "#lib/components/pack-builder/step-manifest.svelte";
+  import StepCover from "#lib/components/pack-builder/step-cover.svelte";
+  import StepSettings from "#lib/components/pack-builder/step-settings.svelte";
+  import StepValidation from "#lib/components/pack-builder/step-validation.svelte";
+  import StepBuild from "#lib/components/pack-builder/step-build.svelte";
+  import DistributionSheet from "#lib/components/pack-builder/distribution-sheet.svelte";
+  import { unsavedWork } from "#lib/stores/unsaved-work.svelte.ts";
+  import { PackWizardState, STEPS } from "#lib/components/pack-builder/wizard-state.svelte.ts";
   import {
     stageBlockReason,
     stageCanAdvance,
@@ -27,7 +27,7 @@
     stageNeedsAttention,
     stageOutstanding,
     stageSettled,
-  } from "$lib/components/pack-builder/stage-status";
+  } from "#lib/components/pack-builder/stage-status.ts";
 
   const wizard = new PackWizardState();
   wizard.attachListeners();

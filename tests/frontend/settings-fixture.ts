@@ -1,4 +1,4 @@
-import type { AllSettings_Serialize } from "$lib/bindings";
+import type { AllSettings_Serialize } from "#lib/bindings.ts";
 
 export const allSettings = (): AllSettings_Serialize => ({
   system: {

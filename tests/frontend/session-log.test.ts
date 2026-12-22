@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { fireEvent, render, within } from "@testing-library/svelte";
 import { tick } from "svelte";
-import LogViewer from "$lib/components/session-log/log-viewer.svelte";
+import LogViewer from "#lib/components/session-log/log-viewer.svelte";
 import {
   buildTranscript,
   matchesQuery,
   readingDiffers,
   TRANSCRIPT_TARGET,
-} from "$lib/components/session-log/transcript";
-import { levelTone, stableKeys, timeOnly } from "$lib/components/session-log/log-format";
-import { commands, type LogLine } from "$lib/bindings";
+} from "#lib/components/session-log/transcript.ts";
+import { levelTone, stableKeys, timeOnly } from "#lib/components/session-log/log-format.ts";
+import { commands, type LogLine } from "#lib/bindings.ts";
 
 afterEach(() => {
   vi.unstubAllGlobals();

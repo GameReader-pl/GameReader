@@ -1,4 +1,4 @@
-import { commands, type PlatformCapabilities } from "$lib/bindings";
+import { commands, type PlatformCapabilities } from "#lib/bindings.ts";
 
 /**
  * Capabilities of the running platform adapter, loaded once from the backend.

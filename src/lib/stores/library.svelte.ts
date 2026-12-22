@@ -4,11 +4,11 @@ import {
   type CatalogItemView,
   type CatalogQuery,
   type RepositoryId,
-} from "$lib/bindings";
-import { type DownloadProgress, itemKey, progressFor } from "$lib/stores/install-actions.svelte";
-import { success, info, destructive as destructiveToast } from "$lib/stores/toast.svelte";
+} from "#lib/bindings.ts";
+import { type DownloadProgress, itemKey, progressFor } from "#lib/stores/install-actions.svelte.ts";
+import { success, info, destructive as destructiveToast } from "#lib/stores/toast.svelte.ts";
 import { SvelteSet } from "svelte/reactivity";
-import { ROUTES } from "$lib/routes";
+import { ROUTES } from "#lib/routes.ts";
 
 export type { DownloadProgress };
 

@@ -1,5 +1,5 @@
 // Names the options of one mask colour that its folded row does not show.
-import type { SubtitleSignal } from "$lib/bindings";
+import type { SubtitleSignal } from "#lib/bindings.ts";
 import { colorModelOf } from "./color-model";
 
 export function colorOptionsInUse(color: SubtitleSignal): string[] {

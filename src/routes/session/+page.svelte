@@ -15,12 +15,12 @@
   import SettingsIcon from "@lucide/svelte/icons/settings";
   import Trash2 from "@lucide/svelte/icons/trash-2";
   import Upload from "@lucide/svelte/icons/upload";
-  import * as Select from "$lib/components/ui/select/index.js";
-  import * as Menu from "$lib/components/ui/menu/index.js";
+  import * as Select from "#lib/components/ui/select/index.ts";
+  import * as Menu from "#lib/components/ui/menu/index.ts";
   import Ellipsis from "@lucide/svelte/icons/ellipsis";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { ROUTES } from "$lib/routes";
-  import { log } from "$lib/logger";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { ROUTES } from "#lib/routes.ts";
+  import { log } from "#lib/logger.ts";
   import {
     commands,
     events,
@@ -29,32 +29,32 @@
     type SubtitleSource,
     type VoicePack,
     type WindowInfo,
-  } from "$lib/bindings";
-  import { sessionStore } from "$lib/stores/session.svelte";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { formatBytes, myLibraryStore } from "$lib/stores/library.svelte";
-  import ConfirmRemoveDialog from "$lib/components/library/confirm-remove-dialog.svelte";
-  import ExpandableText from "$lib/components/library/expandable-text.svelte";
-  import ImportDialog from "$lib/components/library/import-dialog.svelte";
-  import RequirementsNotice from "$lib/components/library/requirements-notice.svelte";
-  import PackFacts from "$lib/components/library/pack-facts.svelte";
-  import { platformStore } from "$lib/stores/platform.svelte";
-  import { overlayStatusStore } from "$lib/stores/overlay-status.svelte";
-  import { cn } from "$lib/utils.js";
-  import { updatableVersions } from "$lib/utils/catalog-feed";
-  import { resolveCoverSrc } from "$lib/utils/cover-src";
-  import { ambientStyle, coverColor, type Rgb } from "$lib/utils/cover-color";
-  import { translateOverlayReason } from "$lib/utils/shortcut-status";
-  import CaptureTargetPicker from "$lib/components/session-wizard/capture-target-picker.svelte";
-  import PortalSourcePicker from "$lib/components/session-wizard/portal-source-picker.svelte";
+  } from "#lib/bindings.ts";
+  import { sessionStore } from "#lib/stores/session.svelte.ts";
+  import { settingsStore } from "#lib/stores/settings.svelte.ts";
+  import { formatBytes, myLibraryStore } from "#lib/stores/library.svelte.ts";
+  import ConfirmRemoveDialog from "#lib/components/library/confirm-remove-dialog.svelte";
+  import ExpandableText from "#lib/components/library/expandable-text.svelte";
+  import ImportDialog from "#lib/components/library/import-dialog.svelte";
+  import RequirementsNotice from "#lib/components/library/requirements-notice.svelte";
+  import PackFacts from "#lib/components/library/pack-facts.svelte";
+  import { platformStore } from "#lib/stores/platform.svelte.ts";
+  import { overlayStatusStore } from "#lib/stores/overlay-status.svelte.ts";
+  import { cn } from "#lib/utils.ts";
+  import { updatableVersions } from "#lib/utils/catalog-feed.ts";
+  import { resolveCoverSrc } from "#lib/utils/cover-src.ts";
+  import { ambientStyle, coverColor, type Rgb } from "#lib/utils/cover-color.ts";
+  import { translateOverlayReason } from "#lib/utils/shortcut-status.ts";
+  import CaptureTargetPicker from "#lib/components/session-wizard/capture-target-picker.svelte";
+  import PortalSourcePicker from "#lib/components/session-wizard/portal-source-picker.svelte";
   import {
     isPortalTarget,
     releasePortalTarget,
     type PortalTarget,
-  } from "$lib/components/session-wizard/portal-capture";
-  import SessionMonitor from "$lib/components/session-wizard/session-monitor.svelte";
-  import OverlayRuntimeNotice from "$lib/components/session-wizard/overlay-runtime-notice.svelte";
-  import PlatformCapabilityNotice from "$lib/components/platform-capability-notice.svelte";
+  } from "#lib/components/session-wizard/portal-capture.ts";
+  import SessionMonitor from "#lib/components/session-wizard/session-monitor.svelte";
+  import OverlayRuntimeNotice from "#lib/components/session-wizard/overlay-runtime-notice.svelte";
+  import PlatformCapabilityNotice from "#lib/components/platform-capability-notice.svelte";
 
   let packs = $state<VoicePack[]>([]);
   let packSort = $state<string | undefined>("alphabetical");

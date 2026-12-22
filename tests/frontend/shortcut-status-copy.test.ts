@@ -8,7 +8,7 @@ import {
   shortcutScopeNote,
   translateOverlayReason,
   translateShortcutReason,
-} from "$lib/utils/shortcut-status";
+} from "#lib/utils/shortcut-status.ts";
 
 test("normalizes Tauri accelerators and portal trigger descriptions", () => {
   expect(normalizeAccelerator("CommandOrControl+Shift+KeyK")).toBe(

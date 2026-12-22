@@ -6,8 +6,8 @@
   import Check from "@lucide/svelte/icons/check";
   import Minimize2 from "@lucide/svelte/icons/minimize-2";
   import Video from "@lucide/svelte/icons/video";
-  import * as Dialog from "$lib/components/ui/dialog/index.js";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import * as Dialog from "#lib/components/ui/dialog/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import { SvelteMap, SvelteSet } from "svelte/reactivity";
   import {
     commands,
@@ -15,9 +15,9 @@
     type CaptureTarget,
     type MonitorInfo,
     type WindowInfo,
-  } from "$lib/bindings";
-  import { bumpModal } from "$lib/stores/ui-overlay.svelte";
-  import { windowLabel } from "$lib/utils/window-label";
+  } from "#lib/bindings.ts";
+  import { bumpModal } from "#lib/stores/ui-overlay.svelte.ts";
+  import { windowLabel } from "#lib/utils/window-label.ts";
 
   type Props = {
     open: boolean;

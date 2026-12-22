@@ -3,10 +3,10 @@
   import TriangleAlert from "@lucide/svelte/icons/triangle-alert";
   import ExternalLink from "@lucide/svelte/icons/external-link";
   import ChevronDown from "@lucide/svelte/icons/chevron-down";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { cn } from "$lib/utils.js";
-  import { destructive as destructiveToast } from "$lib/stores/toast.svelte";
-  import type { ManifestRequirement } from "$lib/bindings";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { cn } from "#lib/utils.ts";
+  import { destructive as destructiveToast } from "#lib/stores/toast.svelte.ts";
+  import type { ManifestRequirement } from "#lib/bindings.ts";
 
   type Props = { requirements: ManifestRequirement[] };
   let { requirements }: Props = $props();

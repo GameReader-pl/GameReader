@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { waitFor } from "@testing-library/svelte";
-import { DEFAULT_MODE, MODE_STORAGE_KEY, ensureDefaultMode } from "$lib/theme/default-mode";
+import { DEFAULT_MODE, MODE_STORAGE_KEY, ensureDefaultMode } from "#lib/theme/default-mode.ts";
 
 function memoryStorage(initial: Record<string, string> = {}) {
   const items = new Map(Object.entries(initial));
@@ -48,7 +48,7 @@ async function mountModeWatcher() {
   // which is what overwrites the default on a real first launch. The renderer
   // comes from the same graph so both share one Svelte runtime.
   vi.resetModules();
-  await import("$lib/theme/default-mode");
+  await import("#lib/theme/default-mode.ts");
   const { ModeWatcher } = await import("mode-watcher");
   const { render } = await import("@testing-library/svelte");
   return render(ModeWatcher, { props: { defaultMode: "dark" } });

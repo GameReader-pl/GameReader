@@ -1,5 +1,5 @@
 import { beforeEach, expect, test, vi } from "vitest";
-import type { ShortcutStatus } from "$lib/bindings";
+import type { ShortcutStatus } from "#lib/bindings.ts";
 import { deferred } from "./deferred";
 import {
   allRegisteredShortcutStatus,
@@ -12,8 +12,8 @@ beforeEach(() => {
 });
 
 async function setup() {
-  const { commands, events } = await import("$lib/bindings");
-  const { shortcutStatusStore: store } = await import("$lib/stores/shortcut-status.svelte");
+  const { commands, events } = await import("#lib/bindings.ts");
+  const { shortcutStatusStore: store } = await import("#lib/stores/shortcut-status.svelte.ts");
   const unlisten = vi.fn();
   const listen = vi.spyOn(events.shortcutsStatusChanged, "listen").mockResolvedValue(unlisten);
   const get = vi

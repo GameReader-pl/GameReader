@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { commands } from "$lib/bindings";
+import { commands } from "#lib/bindings.ts";
 import {
   installItem,
   uninstallItem,
@@ -10,7 +10,7 @@ import {
   progressSpeed,
   progressFor,
   type InstallActions,
-} from "$lib/stores/install-actions.svelte";
+} from "#lib/stores/install-actions.svelte.ts";
 import { catalogItem } from "./catalog-fixture";
 const actions = (): InstallActions => ({
   items: [],

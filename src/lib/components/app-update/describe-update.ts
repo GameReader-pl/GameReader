@@ -1,4 +1,4 @@
-import type { AppUpdateStatus, UpdateChannel, UpdateErrorKind, UpdateInfo } from "$lib/bindings";
+import type { AppUpdateStatus, UpdateChannel, UpdateErrorKind, UpdateInfo } from "#lib/bindings.ts";
 
 export type UpdateActionKind = "check" | "download" | "install";
 

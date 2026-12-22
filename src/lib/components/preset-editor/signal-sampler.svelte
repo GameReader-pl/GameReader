@@ -15,7 +15,7 @@
   import MatchOverlay from "./match-overlay.svelte";
   import { clientToImagePixel, type FitRect, type PixelRect } from "./roi-geometry";
   import { formatRgb, rgbCss, type Rgb } from "./signal-color";
-  import type { SubtitleSignal } from "$lib/bindings";
+  import type { SubtitleSignal } from "#lib/bindings.ts";
   import { colorModelOf, describeTolerance } from "./color-model";
   import { fitPoints, withSample, type SignalFit } from "./signal-fit";
   import {

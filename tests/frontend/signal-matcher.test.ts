@@ -1,14 +1,14 @@
 // @vitest-environment node
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import type { SubtitleSignal } from "$lib/bindings";
-import { isOutline, signalMatches } from "$lib/components/preset-editor/color-model";
+import type { SubtitleSignal } from "#lib/bindings.ts";
+import { isOutline, signalMatches } from "#lib/components/preset-editor/color-model.ts";
 import {
   compileColorTest,
   compileOutlineTest,
   compileSignal,
-} from "$lib/components/preset-editor/signal-matcher";
-import { createPainter, paintKey } from "$lib/components/preset-editor/paint-schedule";
+} from "#lib/components/preset-editor/signal-matcher.ts";
+import { createPainter, paintKey } from "#lib/components/preset-editor/paint-schedule.ts";
 import vectorFile from "../../crates/gr-ocr/tests/fixtures/signal_mask_vectors.json";
 
 type VectorCase = {

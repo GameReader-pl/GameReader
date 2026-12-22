@@ -1,7 +1,7 @@
 <script lang="ts">
   import Trash2 from "@lucide/svelte/icons/trash-2";
   import Undo2 from "@lucide/svelte/icons/undo-2";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import FrameLabelControl from "./frame-label-control.svelte";
   import { MAX_FRAMES, type PresetEditorState } from "./preset-editor-state.svelte";
 

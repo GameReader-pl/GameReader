@@ -1,4 +1,4 @@
-import { commands, events } from "$lib/bindings";
+import { commands, events } from "#lib/bindings.ts";
 import type {
   CaptureTarget,
   LogLine,
@@ -8,8 +8,8 @@ import type {
   SubtitleSource,
   VoicePack,
   VoicePackId,
-} from "$lib/bindings";
-import { destructive } from "$lib/stores/toast.svelte";
+} from "#lib/bindings.ts";
+import { destructive } from "#lib/stores/toast.svelte.ts";
 import {
   captureTargetLabel,
   readSessionLogReference,

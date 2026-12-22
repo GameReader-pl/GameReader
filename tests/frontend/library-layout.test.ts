@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
 import Layout from "../../src/routes/library/+layout.svelte";
-import { discoverStore as library, myLibraryStore as mine } from "$lib/stores/library.svelte";
-import { repositoriesStore as repositories } from "$lib/stores/repositories.svelte";
-import { commands } from "$lib/bindings";
+import { discoverStore as library, myLibraryStore as mine } from "#lib/stores/library.svelte.ts";
+import { repositoriesStore as repositories } from "#lib/stores/repositories.svelte.ts";
+import { commands } from "#lib/bindings.ts";
 const pageState = vi.hoisted(() => ({ url: new URL("https://app.test/library/available") }));
 vi.mock("$app/state", () => ({ page: pageState }));
 beforeEach(() => {

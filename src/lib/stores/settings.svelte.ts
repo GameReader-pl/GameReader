@@ -1,5 +1,5 @@
-import { commands, events } from "$lib/bindings";
-import { debounce } from "$lib/utils/debounce";
+import { commands, events } from "#lib/bindings.ts";
+import { debounce } from "#lib/utils/debounce.ts";
 import type {
   AllSettings_Serialize,
   DeveloperSettings,
@@ -7,7 +7,7 @@ import type {
   ShortcutBinding,
   SoundSettings,
   SystemSettings,
-} from "$lib/bindings";
+} from "#lib/bindings.ts";
 
 const DEBOUNCE_MS = 500;
 

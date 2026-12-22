@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import { cn, type WithElementRef } from "$lib/utils.js";
+  import { cn, type WithElementRef } from "#lib/utils.ts";
   import type { HTMLInputAttributes } from "svelte/elements";
 
   export type InputSize = "sm" | "md" | "lg";

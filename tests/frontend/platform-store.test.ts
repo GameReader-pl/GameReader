@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi } from "vitest";
-import { commands, type PlatformCapabilities } from "$lib/bindings";
-import { platformStore } from "$lib/stores/platform.svelte";
+import { commands, type PlatformCapabilities } from "#lib/bindings.ts";
+import { platformStore } from "#lib/stores/platform.svelte.ts";
 import { clearPlatform, linuxCapabilities, windowsCapabilities } from "./platform-fixture";
 import { deferred } from "./deferred";
 

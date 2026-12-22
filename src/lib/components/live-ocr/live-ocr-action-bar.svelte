@@ -2,7 +2,7 @@
   import Play from "@lucide/svelte/icons/play";
   import Square from "@lucide/svelte/icons/square";
   import ScanLine from "@lucide/svelte/icons/scan-line";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import type { LiveOcrState } from "./live-ocr-state.svelte";
 
   interface Props {

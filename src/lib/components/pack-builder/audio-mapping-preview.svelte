@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { AudioScanSummary } from "$lib/bindings";
+  import type { AudioScanSummary } from "#lib/bindings.ts";
   import ListChecks from "@lucide/svelte/icons/list-checks";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
   let { scan }: { scan: AudioScanSummary } = $props();

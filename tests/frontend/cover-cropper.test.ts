@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor } from "@testing-library/svelte";
-import CoverCropper from "$lib/components/pack-builder/cover-cropper.svelte";
-import StepCover from "$lib/components/pack-builder/step-cover.svelte";
-import { PackWizardState } from "$lib/components/pack-builder/wizard-state.svelte";
-import { commands } from "$lib/bindings";
+import CoverCropper from "#lib/components/pack-builder/cover-cropper.svelte";
+import StepCover from "#lib/components/pack-builder/step-cover.svelte";
+import { PackWizardState } from "#lib/components/pack-builder/wizard-state.svelte.ts";
+import { commands } from "#lib/bindings.ts";
 import * as dialog from "@tauri-apps/plugin-dialog";
 
 vi.mock("@tauri-apps/plugin-dialog");

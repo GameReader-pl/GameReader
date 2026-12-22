@@ -2,12 +2,12 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor } from "@testing-library/svelte";
 import { tick } from "svelte";
 import Page from "../../src/routes/developer/pack-builder/+page.svelte";
-import { PackWizardState } from "$lib/components/pack-builder/wizard-state.svelte";
-import { commands, events, type PackValidationReport } from "$lib/bindings";
+import { PackWizardState } from "#lib/components/pack-builder/wizard-state.svelte.ts";
+import { commands, events, type PackValidationReport } from "#lib/bindings.ts";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import { deferred } from "./deferred";
-import { settingsStore } from "$lib/stores/settings.svelte";
-import { unsavedWork } from "$lib/stores/unsaved-work.svelte";
+import { settingsStore } from "#lib/stores/settings.svelte.ts";
+import { unsavedWork } from "#lib/stores/unsaved-work.svelte.ts";
 import { allSettings } from "./settings-fixture";
 vi.mock("@tauri-apps/plugin-dialog");
 vi.mock("@tauri-apps/api/webview", () => ({

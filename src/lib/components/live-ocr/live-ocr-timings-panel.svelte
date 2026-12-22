@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { fmtMs } from "$lib/utils/format";
-  import type { PreviewTimings } from "$lib/bindings";
+  import { fmtMs } from "#lib/utils/format.ts";
+  import type { PreviewTimings } from "#lib/bindings.ts";
 
   interface Props {
     timings: PreviewTimings;

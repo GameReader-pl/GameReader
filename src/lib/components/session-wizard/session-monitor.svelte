@@ -6,13 +6,13 @@
   import Send from "@lucide/svelte/icons/send";
   import Square from "@lucide/svelte/icons/square";
   import TriangleAlert from "@lucide/svelte/icons/triangle-alert";
-  import { commands, type SessionStatus } from "$lib/bindings";
-  import LogViewer, { type SessionLogFilters } from "$lib/components/session-log/log-viewer.svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import { Popover } from "$lib/components/ui/popover";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { sessionStore } from "$lib/stores/session.svelte";
+  import { commands, type SessionStatus } from "#lib/bindings.ts";
+  import LogViewer, { type SessionLogFilters } from "#lib/components/session-log/log-viewer.svelte";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Popover } from "#lib/components/ui/popover/index.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { sessionStore } from "#lib/stores/session.svelte.ts";
   import { tick } from "svelte";
   import OverlayRuntimeNotice from "./overlay-runtime-notice.svelte";
 

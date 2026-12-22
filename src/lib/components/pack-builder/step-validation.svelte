@@ -9,10 +9,10 @@
   import CircleSlash from "@lucide/svelte/icons/circle-slash";
   import Circle from "@lucide/svelte/icons/circle";
   import StepIntro from "./step-intro.svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Progress } from "$lib/components/ui/progress/index.js";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { plural } from "$lib/utils/format";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Progress } from "#lib/components/ui/progress/index.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { plural } from "#lib/utils/format.ts";
   import { packChecklist } from "./stage-status";
   import type { PackWizardState } from "./wizard-state.svelte";
 

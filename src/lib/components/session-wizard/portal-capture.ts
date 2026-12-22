@@ -1,5 +1,5 @@
-import { commands, type CaptureTarget } from "$lib/bindings";
-import { log } from "$lib/logger";
+import { commands, type CaptureTarget } from "#lib/bindings.ts";
+import { log } from "#lib/logger.ts";
 
 /** An authorized desktop-portal source handle returned by the system picker. */
 export type PortalTarget = Extract<CaptureTarget, { kind: "portal" }>;

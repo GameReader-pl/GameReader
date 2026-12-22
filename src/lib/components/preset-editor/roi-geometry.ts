@@ -1,4 +1,4 @@
-import type { ReferenceFrame, RoiAnchor, RoiGeometry, RoiRect, UiScale } from "$lib/bindings";
+import type { ReferenceFrame, RoiAnchor, RoiGeometry, RoiRect, UiScale } from "#lib/bindings.ts";
 
 export type FitRect = {
   left: number;

@@ -1,7 +1,7 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor, within } from "@testing-library/svelte";
 import Page from "../../src/routes/developer/live-ocr/+page.svelte";
-import { commands, type PreviewResult } from "$lib/bindings";
+import { commands, type PreviewResult } from "#lib/bindings.ts";
 import { open } from "@tauri-apps/plugin-dialog";
 vi.mock("@tauri-apps/plugin-dialog");
 beforeEach(() => {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Switch } from "$lib/components/ui/switch/index.js";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
   import HelpHint from "./help-hint.svelte";
   import type { SectionHelp } from "./section-help";
 

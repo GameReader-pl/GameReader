@@ -12,7 +12,7 @@
   import Save from "@lucide/svelte/icons/save";
   import Undo2 from "@lucide/svelte/icons/undo-2";
   import Upload from "@lucide/svelte/icons/upload";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import ActiveFrameBar from "./active-frame-bar.svelte";
   import SectionPages from "./section-pages.svelte";
   import MonitorCaptureButton from "./monitor-capture-button.svelte";

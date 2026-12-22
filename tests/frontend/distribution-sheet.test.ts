@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
-import Sheet from "$lib/components/pack-builder/distribution-sheet.svelte";
-import { PackWizardState } from "$lib/components/pack-builder/wizard-state.svelte";
+import Sheet from "#lib/components/pack-builder/distribution-sheet.svelte";
+import { PackWizardState } from "#lib/components/pack-builder/wizard-state.svelte.ts";
 test("distribution sheet validates fields, freezes the generated timestamp and copies the entry", async () => {
   const wizard = new PackWizardState();
   wizard.buildResult = { outPath: "pack.zip", fileSizeBytes: 1024, checksum: "checksum" };

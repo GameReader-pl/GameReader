@@ -10,13 +10,13 @@
   import ScanEye from "@lucide/svelte/icons/scan-eye";
   import ListRestart from "@lucide/svelte/icons/list-restart";
   import CircleDot from "@lucide/svelte/icons/circle-dot";
-  import SectionSideNav from "$lib/components/shell/section-side-nav.svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { ROUTES } from "$lib/routes";
-  import { packOverridesStore } from "$lib/stores/pack-overrides.svelte";
-  import { voicePackDetailsStore } from "$lib/stores/voice-pack-details.svelte";
-  import { platformStore } from "$lib/stores/platform.svelte";
-  import type { VoicePackId } from "$lib/bindings";
+  import SectionSideNav from "#lib/components/shell/section-side-nav.svelte";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { ROUTES } from "#lib/routes.ts";
+  import { packOverridesStore } from "#lib/stores/pack-overrides.svelte.ts";
+  import { voicePackDetailsStore } from "#lib/stores/voice-pack-details.svelte.ts";
+  import { platformStore } from "#lib/stores/platform.svelte.ts";
+  import type { VoicePackId } from "#lib/bindings.ts";
 
   let { children } = $props();
 

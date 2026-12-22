@@ -1,9 +1,9 @@
 <script lang="ts">
   import { getDialogContext } from "./dialog.svelte";
-  import { portal } from "$lib/actions/portal.js";
-  import { lockBodyScroll } from "$lib/actions/portal.js";
-  import { trapFocus } from "$lib/actions/trap-focus.js";
-  import { cn, type WithElementRef } from "$lib/utils.js";
+  import { portal } from "#lib/actions/portal.ts";
+  import { lockBodyScroll } from "#lib/actions/portal.ts";
+  import { trapFocus } from "#lib/actions/trap-focus.ts";
+  import { cn, type WithElementRef } from "#lib/utils.ts";
   import type { HTMLAttributes } from "svelte/elements";
   import type { Snippet } from "svelte";
   import X from "@lucide/svelte/icons/x";

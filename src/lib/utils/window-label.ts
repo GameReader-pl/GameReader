@@ -1,4 +1,4 @@
-import type { WindowInfo } from "$lib/bindings";
+import type { WindowInfo } from "#lib/bindings.ts";
 
 /**
  * What an enumerated window should *display* as in a picker.

@@ -5,13 +5,13 @@
   import HardDrive from "@lucide/svelte/icons/hard-drive";
   import LoaderCircle from "@lucide/svelte/icons/loader-circle";
   import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { sessionStore } from "$lib/stores/session.svelte";
-  import { info, success, destructive as destructiveToast } from "$lib/stores/toast.svelte";
-  import { commands, events, type LibraryMovePreview } from "$lib/bindings";
-  import MoveLibraryDialog from "$lib/components/settings/move-library-dialog.svelte";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { settingsStore } from "#lib/stores/settings.svelte.ts";
+  import { sessionStore } from "#lib/stores/session.svelte.ts";
+  import { info, success, destructive as destructiveToast } from "#lib/stores/toast.svelte.ts";
+  import { commands, events, type LibraryMovePreview } from "#lib/bindings.ts";
+  import MoveLibraryDialog from "#lib/components/settings/move-library-dialog.svelte";
 
   $effect(() => {
     if (!settingsStore.loaded && !settingsStore.loading) {

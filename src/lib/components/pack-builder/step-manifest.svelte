@@ -5,11 +5,11 @@
   import CircleCheck from "@lucide/svelte/icons/circle-check";
   import Copy from "@lucide/svelte/icons/copy";
   import StepIntro from "./step-intro.svelte";
-  import { Label } from "$lib/components/ui/label/index.js";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { countLabel } from "$lib/utils/format";
-  import { copyWithFeedback } from "$lib/utils/clipboard";
-  import type { ManifestRequirement } from "$lib/bindings";
+  import { Label } from "#lib/components/ui/label/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { countLabel } from "#lib/utils/format.ts";
+  import { copyWithFeedback } from "#lib/utils/clipboard.ts";
+  import type { ManifestRequirement } from "#lib/bindings.ts";
   import type { PackWizardState } from "./wizard-state.svelte";
 
   type Props = { wizard: PackWizardState };

@@ -5,10 +5,10 @@
   import ScanText from "@lucide/svelte/icons/scan-text";
   import Webhook from "@lucide/svelte/icons/webhook";
   import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Slider } from "$lib/components/ui/slider/index.js";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { round2 } from "$lib/utils/format";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Slider } from "#lib/components/ui/slider/index.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { round2 } from "#lib/utils/format.ts";
   import type { PackWizardState } from "./wizard-state.svelte";
 
   type Props = { wizard: PackWizardState };

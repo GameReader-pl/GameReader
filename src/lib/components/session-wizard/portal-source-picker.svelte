@@ -3,8 +3,8 @@
   import Cast from "@lucide/svelte/icons/cast";
   import Monitor from "@lucide/svelte/icons/monitor";
   import RefreshCw from "@lucide/svelte/icons/refresh-cw";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { commands, type CaptureTarget, type CaptureTargetInfo } from "$lib/bindings";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { commands, type CaptureTarget, type CaptureTargetInfo } from "#lib/bindings.ts";
   import { releasePortalTarget, type PortalTarget } from "./portal-capture";
 
   type Props = {

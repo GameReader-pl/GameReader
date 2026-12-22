@@ -1,6 +1,6 @@
 <script lang="ts">
   import ArrowDownToLine from "@lucide/svelte/icons/arrow-down-to-line";
-  import { Popover } from "$lib/components/ui/popover/index.js";
+  import { Popover } from "#lib/components/ui/popover/index.ts";
   import { currentUpdateView } from "./current-update-view";
   import UpdatePanel from "./update-panel.svelte";
 

@@ -1,4 +1,4 @@
-import type { CatalogItemView } from "$lib/bindings";
+import type { CatalogItemView } from "#lib/bindings.ts";
 
 /**
  * Reduces a list of installed packs to `voice_pack_id -> the newer version

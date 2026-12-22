@@ -219,7 +219,7 @@ Microsoft Store packaging uses `crates/gr-tauri/tauri.microsoftstore.conf.json` 
 
 ## Frontend overview
 
-SvelteKit 3 SPA (`adapter-static`) + Svelte 5 runes + Tailwind 4 on Vite 8, UI language Polish. There is no `svelte.config.js`: `kitConfig` in `vite.config.js` holds the SvelteKit options (including the `$lib` alias) and `vitest.config.ts` reuses it. Source layout under `src/`:
+SvelteKit 3 SPA (`adapter-static`) + Svelte 5 runes + Tailwind 4 on Vite 8, UI language Polish. There is no `svelte.config.js`: `kitConfig` in `vite.config.js` holds the SvelteKit options and `vitest.config.ts` reuses it. `src/lib` is imported through the `#lib/*` subpath import in `package.json`, always with the real file name: `#lib/routes.ts`, `#lib/stores/settings.svelte.ts`, `#lib/components/ui/button/index.ts`. Source layout under `src/`:
 
 - `routes/` — `session`, `library` (`available`, `[packId]/settings/*`, `[packId]/roi`; `installed` only redirects to `/session`), `settings/*` (including `settings/repositories`; the old `/repositories` route only redirects there, keeping its query), `developer/*`, `info`. `routes/+page.svelte` only redirects to `/session`.
 - `lib/components/` — feature folders (`library`, `session-wizard`, `session-log`, `pack-builder`, `preset-editor`, `live-ocr`, `launcher`, `settings`, `shell`) plus root-level chrome; `ui/` holds the primitives. Folders with an `AGENTS.md` (`pack-builder`, `preset-editor`, `session-wizard`, `ui/menu`) have contracts to read before editing.
@@ -309,7 +309,7 @@ Both index generators use `src/lib/utils/index-entry.ts` and always emit
 `published_at`. A blank field defaults to current UTC time (`YYYY-MM-DDTHH:mm:ssZ`);
 explicit timestamps are preserved after trimming.
 
-All SvelteKit route paths used by the frontend live in `src/lib/routes.ts` as a single `ROUTES` const. Components import it via `import { ROUTES } from "$lib/routes"` and use the entries for every `goto(...)`, `href`, and `pathname.startsWith(...)` check. No magic-string route literals are permitted in `src/`. Static entries (e.g. `ROUTES.session = "/session"`) cover fixed paths; query-string variants (e.g. `ROUTES.repositoriesAdd = "/repositories?add=1"`) cover navigation with intent signals; per-pack entries are functions (`ROUTES.libraryPackSettings(id)`). Add a new entry to `routes.ts` (and run `bun run check`) before referencing it from a component.
+All SvelteKit route paths used by the frontend live in `src/lib/routes.ts` as a single `ROUTES` const. Components import it via `import { ROUTES } from "#lib/routes.ts"` and use the entries for every `goto(...)`, `href`, and `pathname.startsWith(...)` check. No magic-string route literals are permitted in `src/`. Static entries (e.g. `ROUTES.session = "/session"`) cover fixed paths; query-string variants (e.g. `ROUTES.repositoriesAdd = "/repositories?add=1"`) cover navigation with intent signals; per-pack entries are functions (`ROUTES.libraryPackSettings(id)`). Add a new entry to `routes.ts` (and run `bun run check`) before referencing it from a component.
 
 ### Global chrome
 

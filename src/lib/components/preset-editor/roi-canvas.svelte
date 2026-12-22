@@ -20,7 +20,7 @@
   import type { MaskEvaluation } from "./signal-mask";
   import { loadFrameBuffer } from "./frame-buffer";
   import { clampPixelRect, type FrameBuffer } from "./pixel-sampling";
-  import type { RoiPreset, RoiRect, SubtitleDetectionConfig } from "$lib/bindings";
+  import type { RoiPreset, RoiRect, SubtitleDetectionConfig } from "#lib/bindings.ts";
   import type { MatchPreview, SignalSamplingTarget } from "./preset-editor-state.svelte";
   import type { Rgb } from "./signal-color";
 

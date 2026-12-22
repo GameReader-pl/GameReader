@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi } from "vitest";
-import { commands, events, type VoicePack_Serialize } from "$lib/bindings";
-import { voicePackDetailsStore as store, parseKey } from "$lib/stores/voice-pack-details.svelte";
+import { commands, events, type VoicePack_Serialize } from "#lib/bindings.ts";
+import { voicePackDetailsStore as store, parseKey } from "#lib/stores/voice-pack-details.svelte.ts";
 import { catalogItem } from "./catalog-fixture";
 beforeEach(() => {
   store.item = null;

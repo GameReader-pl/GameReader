@@ -2,9 +2,9 @@ import { expect, test } from "vitest";
 import {
   diagnoseScaling,
   type ScalingSample,
-} from "$lib/components/preset-editor/resolution-scaling";
-import { anchoredGeometry, stretchGeometry } from "$lib/components/preset-editor/roi-geometry";
-import type { RoiGeometry, RoiPreset, UiScale } from "$lib/bindings";
+} from "#lib/components/preset-editor/resolution-scaling.ts";
+import { anchoredGeometry, stretchGeometry } from "#lib/components/preset-editor/roi-geometry.ts";
+import type { RoiGeometry, RoiPreset, UiScale } from "#lib/bindings.ts";
 
 // The area is authored on 1920×1080: 960×108 px, bottom centre. Anchored and
 // growing with the screen it is 1280×144 px on 2560×1440; with a fixed-size

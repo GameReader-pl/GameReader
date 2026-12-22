@@ -1,8 +1,8 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor } from "@testing-library/svelte";
 import Page from "../../src/routes/settings/repositories/+page.svelte";
-import { commands, events } from "$lib/bindings";
-import { repositoriesStore as store } from "$lib/stores/repositories.svelte";
+import { commands, events } from "#lib/bindings.ts";
+import { repositoriesStore as store } from "#lib/stores/repositories.svelte.ts";
 beforeEach(() => {
   store.items = [];
   store.error = null;

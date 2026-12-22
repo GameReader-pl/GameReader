@@ -1,4 +1,4 @@
-import type { AppUpdatePhase, AppUpdateStatus } from "$lib/bindings";
+import type { AppUpdatePhase, AppUpdateStatus } from "#lib/bindings.ts";
 
 /** Status of an installer build at `phase`; `rest` overrides the other fields. */
 export const appUpdateStatus = (

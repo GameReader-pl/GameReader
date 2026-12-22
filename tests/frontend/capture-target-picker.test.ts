@@ -1,7 +1,7 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor } from "@testing-library/svelte";
-import Picker from "$lib/components/session-wizard/capture-target-picker.svelte";
-import { commands, type WindowInfo } from "$lib/bindings";
+import Picker from "#lib/components/session-wizard/capture-target-picker.svelte";
+import { commands, type WindowInfo } from "#lib/bindings.ts";
 import { deferred } from "./deferred";
 
 const game: WindowInfo = {

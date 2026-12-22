@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Progress } from "$lib/components/ui/progress/index.js";
-  import { formatBytes } from "$lib/stores/install-actions.svelte";
+  import { Progress } from "#lib/components/ui/progress/index.ts";
+  import { formatBytes } from "#lib/stores/install-actions.svelte.ts";
   import type { UpdateView } from "./describe-update";
 
   let { progress }: { progress: NonNullable<UpdateView["progress"]> } = $props();

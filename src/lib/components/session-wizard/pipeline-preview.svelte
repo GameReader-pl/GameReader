@@ -3,7 +3,7 @@
   import ScanText from "@lucide/svelte/icons/scan-text";
   import AudioLines from "@lucide/svelte/icons/audio-lines";
   import Check from "@lucide/svelte/icons/check";
-  import { cn } from "$lib/utils.js";
+  import { cn } from "#lib/utils.ts";
 
   type StepState = "pending" | "active" | "done";
 

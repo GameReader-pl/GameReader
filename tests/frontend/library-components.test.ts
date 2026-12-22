@@ -2,16 +2,16 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor } from "@testing-library/svelte";
 import { tick } from "svelte";
 import { get } from "svelte/store";
-import Card from "$lib/components/library/voice-pack-card.svelte";
-import Details from "$lib/components/library/game-detail-panel.svelte";
+import Card from "#lib/components/library/voice-pack-card.svelte";
+import Details from "#lib/components/library/game-detail-panel.svelte";
 import Available from "../../src/routes/library/available/+page.svelte";
-import { discoverStore, myLibraryStore } from "$lib/stores/library.svelte";
-import { recent } from "$lib/stores/recent.svelte";
+import { discoverStore, myLibraryStore } from "#lib/stores/library.svelte.ts";
+import { recent } from "#lib/stores/recent.svelte.ts";
 import { goto } from "$app/navigation";
 import { catalogItem } from "./catalog-fixture";
 import { usePlatform } from "./platform-fixture";
-import { ROUTES } from "$lib/routes";
-import { commands } from "$lib/bindings";
+import { ROUTES } from "#lib/routes.ts";
+import { commands } from "#lib/bindings.ts";
 
 vi.mock("$app/navigation", () => ({ goto: vi.fn() }));
 

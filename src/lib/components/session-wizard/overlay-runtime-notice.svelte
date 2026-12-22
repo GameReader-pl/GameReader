@@ -3,11 +3,11 @@
   import LoaderCircle from "@lucide/svelte/icons/loader-circle";
   import Monitor from "@lucide/svelte/icons/monitor";
   import RefreshCw from "@lucide/svelte/icons/refresh-cw";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { overlayStatusStore } from "$lib/stores/overlay-status.svelte";
-  import { platformStore } from "$lib/stores/platform.svelte";
-  import { translateOverlayReason } from "$lib/utils/shortcut-status";
-  import { cn } from "$lib/utils.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { overlayStatusStore } from "#lib/stores/overlay-status.svelte.ts";
+  import { platformStore } from "#lib/stores/platform.svelte.ts";
+  import { translateOverlayReason } from "#lib/utils/shortcut-status.ts";
+  import { cn } from "#lib/utils.ts";
 
   type Props = {
     /** True while the monitor view is showing an active session. */

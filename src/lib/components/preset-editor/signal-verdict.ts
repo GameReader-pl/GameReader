@@ -1,6 +1,6 @@
 // Polish wording for the signal mask's verdict, shared by the OCR read panel,
 // the verify results and the inspector.
-import type { MaskTerm, SignalDiagnostics, SubtitleDetectionConfig } from "$lib/bindings";
+import type { MaskTerm, SignalDiagnostics, SubtitleDetectionConfig } from "#lib/bindings.ts";
 import { formatShare } from "./signal-detection-model";
 import { termHolds } from "./signal-mask";
 

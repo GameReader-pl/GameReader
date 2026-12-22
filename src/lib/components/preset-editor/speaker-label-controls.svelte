@@ -1,9 +1,9 @@
 <script lang="ts">
   import { Pipette, Plus, Trash2, X } from "@lucide/svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import { Label } from "$lib/components/ui/label/index.js";
-  import { Switch } from "$lib/components/ui/switch/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Label } from "#lib/components/ui/label/index.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
   import SignalColorPicker from "./signal-color-picker.svelte";
   import SignalModelControl from "./signal-model-control.svelte";
   import AdvancedSettings from "./advanced-settings.svelte";
@@ -16,7 +16,7 @@
     SpeakerLabelPattern,
     SpeakerLineColor,
     SubtitleSignal,
-  } from "$lib/bindings";
+  } from "#lib/bindings.ts";
   import {
     customPatternError,
     DEFAULT_LINE_COLOR_MIN_RATIO,

@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
-import Slider from "$lib/components/ui/slider/slider.svelte";
+import Slider from "#lib/components/ui/slider/slider.svelte";
 
 test("release mode renders previews and persists exactly once on release", async () => {
   const onValueInput = vi.fn();

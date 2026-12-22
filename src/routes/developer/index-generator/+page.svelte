@@ -4,20 +4,20 @@
   import Copy from "@lucide/svelte/icons/copy";
   import FileUp from "@lucide/svelte/icons/file-up";
   import RefreshCw from "@lucide/svelte/icons/refresh-cw";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import { Label } from "$lib/components/ui/label/index.js";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { commands } from "$lib/bindings";
-  import type { PackZipSummary } from "$lib/bindings";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Label } from "#lib/components/ui/label/index.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { commands } from "#lib/bindings.ts";
+  import type { PackZipSummary } from "#lib/bindings.ts";
   import {
     buildEntry,
     emptyDistributionForm,
     previewEntryJson,
     validateDistribution,
     type DistributionForm,
-  } from "$lib/utils/index-entry";
-  import { destructive, success } from "$lib/stores/toast.svelte";
+  } from "#lib/utils/index-entry.ts";
+  import { destructive, success } from "#lib/stores/toast.svelte.ts";
 
   let zipPath = $state<string | null>(null);
   let summary = $state<PackZipSummary | null>(null);

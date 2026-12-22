@@ -2,7 +2,7 @@
 // whether the game's subtitles grow with the screen or keep their pixel size,
 // whether the area's `ui_scale` agrees, and whether the preset only works at
 // some resolutions. Pure, so it is tested without the backend.
-import type { RoiPreset, UiScale } from "$lib/bindings";
+import type { RoiPreset, UiScale } from "#lib/bindings.ts";
 import type { Repair } from "./frame-outcome";
 import { UI_SCALE, isAnchored, mapSpecToFramePx, stretchGeometry, uiScaleOf } from "./roi-geometry";
 

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { dominantColor } from "$lib/utils/cover-color";
+import { dominantColor } from "#lib/utils/cover-color.ts";
 
 function pixels(...colors: [number, number, number, number][]): Uint8ClampedArray {
   return new Uint8ClampedArray(colors.flat());

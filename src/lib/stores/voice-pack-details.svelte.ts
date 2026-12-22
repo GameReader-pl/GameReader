@@ -1,6 +1,6 @@
-import { commands, events, type CatalogItemView } from "$lib/bindings";
-import { type DownloadProgress, itemKey, progressFor } from "$lib/stores/install-actions.svelte";
-import { describeLibraryError } from "$lib/stores/library.svelte";
+import { commands, events, type CatalogItemView } from "#lib/bindings.ts";
+import { type DownloadProgress, itemKey, progressFor } from "#lib/stores/install-actions.svelte.ts";
+import { describeLibraryError } from "#lib/stores/library.svelte.ts";
 
 export type { DownloadProgress };
 

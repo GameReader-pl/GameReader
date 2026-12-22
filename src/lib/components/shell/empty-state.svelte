@@ -2,7 +2,7 @@
   import type { Component } from "svelte";
   import type { Snippet } from "svelte";
   import Inbox from "@lucide/svelte/icons/inbox";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
 
   type Props = {
     icon?: Component;

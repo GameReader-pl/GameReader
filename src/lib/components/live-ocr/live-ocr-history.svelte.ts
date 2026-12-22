@@ -9,7 +9,7 @@ import type {
   OcrSettings,
   PreviewResult,
   SignalDiagnostics,
-} from "$lib/bindings";
+} from "#lib/bindings.ts";
 
 export const HISTORY_LIMIT = 100;
 

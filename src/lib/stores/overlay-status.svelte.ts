@@ -1,5 +1,5 @@
-import { commands, events } from "$lib/bindings";
-import type { OverlayOperationalStatus } from "$lib/bindings";
+import { commands, events } from "#lib/bindings.ts";
+import type { OverlayOperationalStatus } from "#lib/bindings.ts";
 
 /**
  * Live operational state of the external overlay.

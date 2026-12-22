@@ -1,7 +1,7 @@
 import { render, within } from "@testing-library/svelte";
-import Inspector from "$lib/components/preset-editor/editor-inspector.svelte";
-import type { SectionId } from "$lib/components/preset-editor/editor-sections";
-import type { PresetEditorState } from "$lib/components/preset-editor/preset-editor-state.svelte";
+import Inspector from "#lib/components/preset-editor/editor-inspector.svelte";
+import type { SectionId } from "#lib/components/preset-editor/editor-sections.ts";
+import type { PresetEditorState } from "#lib/components/preset-editor/preset-editor-state.svelte.ts";
 
 type Props = {
   editor: PresetEditorState;

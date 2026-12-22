@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import { cn, type WithElementRef } from "$lib/utils.js";
+  import { cn, type WithElementRef } from "#lib/utils.ts";
   import type { HTMLAttributes } from "svelte/elements";
 
   export type CardProps = WithElementRef<HTMLAttributes<HTMLDivElement>> & {

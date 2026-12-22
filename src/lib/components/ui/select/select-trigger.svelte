@@ -1,6 +1,6 @@
 <script lang="ts">
   import { getSelectContext } from "./select.svelte";
-  import { cn, type WithElementRef } from "$lib/utils.js";
+  import { cn, type WithElementRef } from "#lib/utils.ts";
   import type { HTMLButtonAttributes } from "svelte/elements";
   import type { Snippet } from "svelte";
   import ChevronDown from "@lucide/svelte/icons/chevron-down";

@@ -7,9 +7,9 @@
   import Info from "@lucide/svelte/icons/info";
   import ChevronLeft from "@lucide/svelte/icons/chevron-left";
   import ChevronRight from "@lucide/svelte/icons/chevron-right";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { cn } from "$lib/utils.js";
-  import { ROUTES } from "$lib/routes";
+  import { settingsStore } from "#lib/stores/settings.svelte.ts";
+  import { cn } from "#lib/utils.ts";
+  import { ROUTES } from "#lib/routes.ts";
 
   const pathname = $derived(page.url?.pathname ?? "");
 

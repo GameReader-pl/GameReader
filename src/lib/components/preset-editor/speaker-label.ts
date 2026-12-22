@@ -6,7 +6,7 @@ import type {
   SpeakerLabelPattern,
   SpeakerLineColor,
   SubtitleSignal,
-} from "$lib/bindings";
+} from "#lib/bindings.ts";
 import { copySignal, signalModelError } from "./signal-detection-model";
 
 /** Mirrors `gr_core::NAME_PLACEHOLDER`. */

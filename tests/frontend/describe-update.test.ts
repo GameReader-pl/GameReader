@@ -5,8 +5,8 @@ import type {
   AppUpdateStatus,
   UpdateChannel,
   UpdateErrorKind,
-} from "$lib/bindings";
-import { describeUpdate } from "$lib/components/app-update/describe-update";
+} from "#lib/bindings.ts";
+import { describeUpdate } from "#lib/components/app-update/describe-update.ts";
 import { appUpdateStatus } from "./app-update-fixture";
 
 const free = { sessionActive: false, unsavedWork: false };

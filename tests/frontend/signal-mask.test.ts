@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, test } from "vitest";
 
-import type { SignalGateVerdict, SubtitleDetectionConfig } from "$lib/bindings";
+import type { SignalGateVerdict, SubtitleDetectionConfig } from "#lib/bindings.ts";
 import {
   ceilingPixels,
   EXCLUDED_MASK_COLOR,
@@ -9,8 +9,8 @@ import {
   floorPixels,
   paintSignalMask,
   SIGNAL_MASK_PALETTE,
-} from "$lib/components/preset-editor/signal-mask";
-import type { FrameBuffer } from "$lib/components/preset-editor/pixel-sampling";
+} from "#lib/components/preset-editor/signal-mask.ts";
+import type { FrameBuffer } from "#lib/components/preset-editor/pixel-sampling.ts";
 import vectorFile from "../../crates/gr-ocr/tests/fixtures/signal_mask_vectors.json";
 
 type VectorCase = {

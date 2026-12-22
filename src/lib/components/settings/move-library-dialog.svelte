@@ -3,10 +3,10 @@
   import FolderInput from "@lucide/svelte/icons/folder-input";
   import LoaderCircle from "@lucide/svelte/icons/loader-circle";
   import TriangleAlert from "@lucide/svelte/icons/triangle-alert";
-  import * as Dialog from "$lib/components/ui/dialog/index.js";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { formatBytes } from "$lib/stores/install-actions.svelte";
-  import type { LibraryMovePreview } from "$lib/bindings";
+  import * as Dialog from "#lib/components/ui/dialog/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { formatBytes } from "#lib/stores/install-actions.svelte.ts";
+  import type { LibraryMovePreview } from "#lib/bindings.ts";
 
   interface Props {
     open: boolean;

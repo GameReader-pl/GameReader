@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, test } from "vitest";
 
-import type { RoiPreset, SignalDiagnostics, SubtitleDetectionConfig } from "$lib/bindings";
+import type { RoiPreset, SignalDiagnostics, SubtitleDetectionConfig } from "#lib/bindings.ts";
 import {
   copySignalDetection,
   formatShare,
@@ -9,9 +9,9 @@ import {
   roiReferenceArea,
   signalDetectionError,
   withLegacyFloor,
-} from "$lib/components/preset-editor/signal-detection-model";
-import { countWithShare, rejectReason } from "$lib/components/preset-editor/signal-verdict";
-import { anchoredGeometry, stretchGeometry } from "$lib/components/preset-editor/roi-geometry";
+} from "#lib/components/preset-editor/signal-detection-model.ts";
+import { countWithShare, rejectReason } from "#lib/components/preset-editor/signal-verdict.ts";
+import { anchoredGeometry, stretchGeometry } from "#lib/components/preset-editor/roi-geometry.ts";
 
 const legacy: SubtitleDetectionConfig = {
   signals: [{ color: [255, 255, 255], tolerance: 5 }],

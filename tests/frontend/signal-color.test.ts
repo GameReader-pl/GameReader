@@ -6,7 +6,7 @@ import {
   rgbCss,
   sameRgb,
   SIGNAL_SWATCHES,
-} from "$lib/components/preset-editor/signal-color";
+} from "#lib/components/preset-editor/signal-color.ts";
 
 test("RGB helpers format as r/g/b and clamp out-of-range channels", () => {
   expect(formatRgb([255, 212, 0])).toBe("255/212/0");

@@ -6,7 +6,7 @@
   import ImagePlus from "@lucide/svelte/icons/image-plus";
   import Loader2 from "@lucide/svelte/icons/loader-2";
   import ShieldCheck from "@lucide/svelte/icons/shield-check";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import FrameLabelControl from "./frame-label-control.svelte";
   import MaskTuningSummary from "./mask-tuning-summary.svelte";
   import type { SectionId } from "./editor-sections";
@@ -15,7 +15,7 @@
   import type { TuningSuggestion } from "./mask-tuning";
   import { rejectReason } from "./signal-verdict";
   import type { FrameLabel, VerifyResult } from "./preset-editor-state.svelte";
-  import type { RoiPreset, SubtitleDetectionConfig, UiScale } from "$lib/bindings";
+  import type { RoiPreset, SubtitleDetectionConfig, UiScale } from "#lib/bindings.ts";
   import { diagnoseScaling, type ScalingSample } from "./resolution-scaling";
 
   type Props = {

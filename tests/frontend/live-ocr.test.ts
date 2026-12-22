@@ -3,8 +3,8 @@ import {
   LiveOcrState,
   formatCommandError,
   DEFAULT_SETTINGS,
-} from "$lib/components/live-ocr/live-ocr-state.svelte";
-import { commands, type Preset, type PreviewResult, type SessionState } from "$lib/bindings";
+} from "#lib/components/live-ocr/live-ocr-state.svelte.ts";
+import { commands, type Preset, type PreviewResult, type SessionState } from "#lib/bindings.ts";
 import { open } from "@tauri-apps/plugin-dialog";
 import { deferred } from "./deferred";
 

@@ -1,4 +1,4 @@
-import type { SubtitleSignal } from "$lib/bindings";
+import type { SubtitleSignal } from "#lib/bindings.ts";
 import type { Rgb } from "./signal-color";
 import { compileSignal } from "./signal-matcher";
 import type { PixelRect } from "./roi-geometry";

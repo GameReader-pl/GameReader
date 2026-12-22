@@ -6,7 +6,7 @@
   import ScanSearch from "@lucide/svelte/icons/scan-search";
   import ZoomIn from "@lucide/svelte/icons/zoom-in";
   import ZoomOut from "@lucide/svelte/icons/zoom-out";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import { MAX_ZOOM, type CanvasZoom } from "./canvas-zoom.svelte";
 
   type Props = {

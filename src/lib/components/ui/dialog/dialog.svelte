@@ -26,8 +26,8 @@
 
 <script lang="ts">
   import { untrack } from "svelte";
-  import { bumpModal } from "$lib/stores/ui-overlay.svelte";
-  import { commands } from "$lib/bindings";
+  import { bumpModal } from "#lib/stores/ui-overlay.svelte.ts";
+  import { commands } from "#lib/bindings.ts";
 
   let { open = $bindable(false), onOpenChange, sound = true, children }: RootProps = $props();
 

@@ -1,7 +1,7 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { catalogItem } from "./catalog-fixture";
 import { deferred } from "./deferred";
-import type { CatalogItemView, CatalogPage } from "$lib/bindings";
+import type { CatalogItemView, CatalogPage } from "#lib/bindings.ts";
 
 beforeEach(() => {
   vi.resetModules();
@@ -9,8 +9,8 @@ beforeEach(() => {
 });
 
 async function setup() {
-  const stores = await import("$lib/stores/library.svelte");
-  const { commands, events } = await import("$lib/bindings");
+  const stores = await import("#lib/stores/library.svelte.ts");
+  const { commands, events } = await import("#lib/bindings.ts");
   vi.spyOn(commands, "queryDiscover").mockResolvedValue({ items: [catalogItem()], total: 1 });
   vi.spyOn(commands, "listLibrary").mockResolvedValue([
     catalogItem({ installed: true, installed_version: "2.0.0" }),
@@ -294,7 +294,7 @@ test("download listener ignores unrelated progress and preserves the start time"
 });
 
 test("library errors provide actionable translations without hiding unknown diagnostics", async () => {
-  const { describeLibraryError, formatBytes } = await import("$lib/stores/library.svelte");
+  const { describeLibraryError, formatBytes } = await import("#lib/stores/library.svelte.ts");
   for (const message of [
     "cannot remove a voice pack while its session is active",
     "voice pack with the same content is already imported",

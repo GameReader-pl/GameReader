@@ -1,6 +1,6 @@
-import { appUpdateStore } from "$lib/stores/app-update.svelte";
-import { sessionStore } from "$lib/stores/session.svelte";
-import { unsavedWork } from "$lib/stores/unsaved-work.svelte";
+import { appUpdateStore } from "#lib/stores/app-update.svelte.ts";
+import { sessionStore } from "#lib/stores/session.svelte.ts";
+import { unsavedWork } from "#lib/stores/unsaved-work.svelte.ts";
 import { describeUpdate, type UpdateView } from "./describe-update";
 
 /** What every update surface shows now; null until the status is loaded. Reactive in `$derived`. */

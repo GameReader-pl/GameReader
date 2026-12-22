@@ -1,9 +1,9 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor, within } from "@testing-library/svelte";
 import Shortcuts from "../../src/routes/settings/shortcuts/+page.svelte";
-import { commands, events, type ShortcutStatus } from "$lib/bindings";
-import { settingsStore } from "$lib/stores/settings.svelte";
-import { shortcutStatusStore } from "$lib/stores/shortcut-status.svelte";
+import { commands, events, type ShortcutStatus } from "#lib/bindings.ts";
+import { settingsStore } from "#lib/stores/settings.svelte.ts";
+import { shortcutStatusStore } from "#lib/stores/shortcut-status.svelte.ts";
 import { allSettings } from "./settings-fixture";
 import {
   clearPlatform,

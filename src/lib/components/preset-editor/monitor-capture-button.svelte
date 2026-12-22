@@ -1,8 +1,8 @@
 <script lang="ts">
   import Monitor from "@lucide/svelte/icons/monitor";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { commands, type MonitorInfo } from "$lib/bindings";
-  import { platformStore } from "$lib/stores/platform.svelte";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { commands, type MonitorInfo } from "#lib/bindings.ts";
+  import { platformStore } from "#lib/stores/platform.svelte.ts";
   import { MAX_FRAMES, type PresetEditorState } from "./preset-editor-state.svelte";
 
   type Props = {

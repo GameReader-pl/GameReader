@@ -1,7 +1,7 @@
 <script lang="ts">
   import { getMenuContext } from "./menu.svelte";
-  import { cn, type WithElementRef } from "$lib/utils.js";
-  import { portal } from "$lib/actions/portal";
+  import { cn, type WithElementRef } from "#lib/utils.ts";
+  import { portal } from "#lib/actions/portal.ts";
   import type { HTMLAttributes } from "svelte/elements";
   import type { Snippet } from "svelte";
 

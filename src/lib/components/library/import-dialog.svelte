@@ -5,11 +5,11 @@
   import Package from "@lucide/svelte/icons/package";
   import Upload from "@lucide/svelte/icons/upload";
   import X from "@lucide/svelte/icons/x";
-  import * as Dialog from "$lib/components/ui/dialog/index.js";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { commands } from "$lib/bindings";
-  import { describeLibraryError } from "$lib/stores/library.svelte";
-  import { success } from "$lib/stores/toast.svelte";
+  import * as Dialog from "#lib/components/ui/dialog/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { commands } from "#lib/bindings.ts";
+  import { describeLibraryError } from "#lib/stores/library.svelte.ts";
+  import { success } from "#lib/stores/toast.svelte.ts";
 
   type ImportKind = "voicePack";
 

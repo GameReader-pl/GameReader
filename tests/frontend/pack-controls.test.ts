@@ -1,8 +1,8 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
 import { tick } from "svelte";
-import { commands, type PackSettingsView_Serialize } from "$lib/bindings";
-import { packOverridesStore } from "$lib/stores/pack-overrides.svelte";
+import { commands, type PackSettingsView_Serialize } from "#lib/bindings.ts";
+import { packOverridesStore } from "#lib/stores/pack-overrides.svelte.ts";
 import PerformancePage from "../../src/routes/library/[packId]/settings/ocr-performance/+page.svelte";
 
 const initial = () =>

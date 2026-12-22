@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { LineDiagnostic } from "$lib/bindings";
+  import type { LineDiagnostic } from "#lib/bindings.ts";
   import { explainLine, fixed, lineText, TONE_CLASS } from "./live-ocr-diagnostics";
 
   interface Props {

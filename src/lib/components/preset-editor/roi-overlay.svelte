@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy } from "svelte";
   import Move from "@lucide/svelte/icons/move";
-  import type { RoiPreset, RoiRect } from "$lib/bindings";
+  import type { RoiPreset, RoiRect } from "#lib/bindings.ts";
   import {
     canvasClientToImagePx,
     clamp01,

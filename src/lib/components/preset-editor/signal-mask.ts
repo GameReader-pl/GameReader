@@ -9,7 +9,7 @@ import type {
   SubtitleDetectionConfig,
   SubtitleSignal,
   TermDiagnostics,
-} from "$lib/bindings";
+} from "#lib/bindings.ts";
 import type { FrameBuffer } from "./pixel-sampling";
 import type { PixelRect } from "./roi-geometry";
 import { signalMatches } from "./color-model";

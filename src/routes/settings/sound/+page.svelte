@@ -8,14 +8,14 @@
     { value: 3, label: "3" },
     { value: null, label: "Bez limitu" },
   ];
-  import { commands, type AudioOutputDevice } from "$lib/bindings";
-  import { settingsStore } from "$lib/stores/settings.svelte";
-  import { platformStore } from "$lib/stores/platform.svelte";
-  import { Switch } from "$lib/components/ui/switch/index.js";
-  import { Slider } from "$lib/components/ui/slider/index.js";
-  import * as Select from "$lib/components/ui/select/index.js";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import PlatformCapabilityNotice from "$lib/components/platform-capability-notice.svelte";
+  import { commands, type AudioOutputDevice } from "#lib/bindings.ts";
+  import { settingsStore } from "#lib/stores/settings.svelte.ts";
+  import { platformStore } from "#lib/stores/platform.svelte.ts";
+  import { Switch } from "#lib/components/ui/switch/index.ts";
+  import { Slider } from "#lib/components/ui/slider/index.ts";
+  import * as Select from "#lib/components/ui/select/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import PlatformCapabilityNotice from "#lib/components/platform-capability-notice.svelte";
   import Volume2 from "@lucide/svelte/icons/volume-2";
   import Mic from "@lucide/svelte/icons/mic";
   import Bell from "@lucide/svelte/icons/bell";

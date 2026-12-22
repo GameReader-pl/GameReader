@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { settingsStore } from "$lib/stores/settings.svelte";
-import { commands, events, type AllSettings_Serialize } from "$lib/bindings";
+import { settingsStore } from "#lib/stores/settings.svelte.ts";
+import { commands, events, type AllSettings_Serialize } from "#lib/bindings.ts";
 import { allSettings } from "./settings-fixture";
 import { deferred } from "./deferred";
 beforeEach(() => {

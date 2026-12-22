@@ -1,8 +1,8 @@
 <script lang="ts">
   import Info from "@lucide/svelte/icons/info";
   import Volume2 from "@lucide/svelte/icons/volume-2";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { cn } from "$lib/utils.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { cn } from "#lib/utils.ts";
   import { timeOnly } from "./log-format";
   import { readingDiffers, type TranscriptEntry } from "./transcript";
 

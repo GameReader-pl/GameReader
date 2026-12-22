@@ -15,11 +15,6 @@ const host = process.env.TAURI_DEV_HOST;
 export const kitConfig = {
   preprocess: vitePreprocess(),
   adapter: adapter({ fallback: "index.html" }),
-  alias: {
-    // SvelteKit 3 no longer declares $lib itself.
-    $lib: "src/lib",
-    $hooks: "src/hooks",
-  },
   // The bundle ships inside the app and changes only with an app update.
   version: { pollInterval: 0 },
 };

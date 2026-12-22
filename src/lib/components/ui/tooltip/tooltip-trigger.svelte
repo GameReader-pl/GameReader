@@ -1,8 +1,8 @@
 <script lang="ts">
   import { getTooltipContext } from "./tooltip.svelte";
-  import { portal } from "$lib/actions/portal.js";
+  import { portal } from "#lib/actions/portal.ts";
   import { computePosition, autoUpdate, flip, offset } from "@floating-ui/dom";
-  import { cn, type WithElementRef } from "$lib/utils.js";
+  import { cn, type WithElementRef } from "#lib/utils.ts";
   import type { HTMLAttributes } from "svelte/elements";
   import type { Snippet } from "svelte";
   import { onMount } from "svelte";

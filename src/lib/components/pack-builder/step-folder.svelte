@@ -2,7 +2,7 @@
   import StepIntro from "./step-intro.svelte";
   import { open as openFolderDialog } from "@tauri-apps/plugin-dialog";
   import FolderOpen from "@lucide/svelte/icons/folder-open";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import type { PackWizardState } from "./wizard-state.svelte";
 
   type Props = { wizard: PackWizardState };

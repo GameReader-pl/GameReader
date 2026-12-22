@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, waitFor } from "@testing-library/svelte";
 import Page from "../../src/routes/session/+page.svelte";
-import { commands, events } from "$lib/bindings";
-import { overlayStatusStore } from "$lib/stores/overlay-status.svelte";
-import { sessionStore } from "$lib/stores/session.svelte";
-import { settingsStore } from "$lib/stores/settings.svelte";
+import { commands, events } from "#lib/bindings.ts";
+import { overlayStatusStore } from "#lib/stores/overlay-status.svelte.ts";
+import { sessionStore } from "#lib/stores/session.svelte.ts";
+import { settingsStore } from "#lib/stores/settings.svelte.ts";
 import { page } from "$app/state";
 import { allSettings } from "./settings-fixture";
 import { linuxOverlayCapabilities, usePlatform } from "./platform-fixture";

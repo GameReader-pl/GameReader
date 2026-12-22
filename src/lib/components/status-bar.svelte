@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { sessionStore } from "$lib/stores/session.svelte";
-  import { discoverStore, myLibraryStore } from "$lib/stores/library.svelte";
-  import { voicePackDetailsStore } from "$lib/stores/voice-pack-details.svelte";
+  import { sessionStore } from "#lib/stores/session.svelte.ts";
+  import { discoverStore, myLibraryStore } from "#lib/stores/library.svelte.ts";
+  import { voicePackDetailsStore } from "#lib/stores/voice-pack-details.svelte.ts";
   import CircleDot from "@lucide/svelte/icons/circle-dot";
   import Package from "@lucide/svelte/icons/package";
   import Download from "@lucide/svelte/icons/download";
@@ -11,7 +11,7 @@
     progressPercent,
     progressSpeed,
     type DownloadProgress,
-  } from "$lib/stores/install-actions.svelte";
+  } from "#lib/stores/install-actions.svelte.ts";
 
   function statusLabel(status: typeof sessionStore.status): string {
     if (typeof status === "object" && "Failed" in status) return `Błąd: ${status.Failed.reason}`;

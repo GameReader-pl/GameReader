@@ -5,7 +5,7 @@ import type {
   ShortcutBindingStatus,
   ShortcutRuntimeState,
   ShortcutStatus,
-} from "$lib/bindings";
+} from "#lib/bindings.ts";
 
 export const defaultShortcutBindings: ReadonlyArray<{
   action: ShortcutAction;

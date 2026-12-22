@@ -1,8 +1,8 @@
 <script lang="ts">
   import { tick } from "svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import { Popover } from "$lib/components/ui/popover/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Input } from "#lib/components/ui/input/index.ts";
+  import { Popover } from "#lib/components/ui/popover/index.ts";
   import {
     SIGNAL_SWATCHES,
     formatRgb,

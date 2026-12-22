@@ -1,7 +1,7 @@
 <script lang="ts">
   import { CircleHelp } from "@lucide/svelte";
   import { autoUpdate, computePosition, flip, offset, shift } from "@floating-ui/dom";
-  import { portal } from "$lib/actions/portal.js";
+  import { portal } from "#lib/actions/portal.ts";
 
   type Props = {
     /** What the help is about, e.g. `Maska kolorów napisów`. */

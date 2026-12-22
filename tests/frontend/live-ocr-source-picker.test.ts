@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { render } from "@testing-library/svelte";
-import SourcePicker from "$lib/components/live-ocr/live-ocr-source-picker.svelte";
-import { commands } from "$lib/bindings";
+import SourcePicker from "#lib/components/live-ocr/live-ocr-source-picker.svelte";
+import { commands } from "#lib/bindings.ts";
 
 test("the monitor source starts on the system's main display, not the first listed", async () => {
   vi.spyOn(commands, "listWindows").mockResolvedValue([]);

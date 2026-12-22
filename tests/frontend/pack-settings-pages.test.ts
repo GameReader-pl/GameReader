@@ -1,8 +1,8 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/svelte";
 import { tick } from "svelte";
-import { commands, type PackSettingsView_Serialize } from "$lib/bindings";
-import { packOverridesStore as store } from "$lib/stores/pack-overrides.svelte";
+import { commands, type PackSettingsView_Serialize } from "#lib/bindings.ts";
+import { packOverridesStore as store } from "#lib/stores/pack-overrides.svelte.ts";
 import Sound from "../../src/routes/library/[packId]/settings/sound/+page.svelte";
 import Quality from "../../src/routes/library/[packId]/settings/ocr-quality/+page.svelte";
 import Match from "../../src/routes/library/[packId]/settings/ocr-match/+page.svelte";

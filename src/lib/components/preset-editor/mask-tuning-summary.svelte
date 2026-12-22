@@ -1,10 +1,10 @@
 <script lang="ts">
   import WandSparkles from "@lucide/svelte/icons/wand-sparkles";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import { formatShare } from "./signal-detection-model";
   import { floorPixels } from "./signal-mask";
   import type { LabelScore, TuningSuggestion } from "./mask-tuning";
-  import type { SubtitleDetectionConfig } from "$lib/bindings";
+  import type { SubtitleDetectionConfig } from "#lib/bindings.ts";
 
   type Props = {
     score: LabelScore;

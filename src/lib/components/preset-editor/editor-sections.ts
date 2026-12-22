@@ -1,7 +1,7 @@
 // The settings of one area, grouped by what the author wants to change. The
 // groups have no order: any of them can be opened, or left alone, at any time.
 
-import { countLabel } from "$lib/utils/format";
+import { countLabel } from "#lib/utils/format.ts";
 import { activeConditionCount } from "./line-appearance";
 import type { PresetEditorState } from "./preset-editor-state.svelte";
 

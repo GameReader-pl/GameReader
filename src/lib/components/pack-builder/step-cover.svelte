@@ -4,11 +4,11 @@
   import Info from "@lucide/svelte/icons/info";
   import Wand2 from "@lucide/svelte/icons/wand-2";
   import { open as openFileDialog } from "@tauri-apps/plugin-dialog";
-  import { Button } from "$lib/components/ui/button/index.js";
+  import { Button } from "#lib/components/ui/button/index.ts";
   import StepIntro from "./step-intro.svelte";
   import ConfirmDialog from "./confirm-dialog.svelte";
-  import CoverCropper from "$lib/components/pack-builder/cover-cropper.svelte";
-  import { commands, type CoverCrop, type CoverFormat } from "$lib/bindings";
+  import CoverCropper from "#lib/components/pack-builder/cover-cropper.svelte";
+  import { commands, type CoverCrop, type CoverFormat } from "#lib/bindings.ts";
   import type { PackWizardState } from "./wizard-state.svelte";
 
   type Props = { wizard: PackWizardState; onSkip: () => void };

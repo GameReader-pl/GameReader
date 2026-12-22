@@ -2,9 +2,9 @@
   import Clipboard from "@lucide/svelte/icons/clipboard";
   import FileText from "@lucide/svelte/icons/file-text";
   import SquareArrowOutUpRight from "@lucide/svelte/icons/square-arrow-out-up-right";
-  import { commands } from "$lib/bindings";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import { Popover } from "$lib/components/ui/popover";
+  import { commands } from "#lib/bindings.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
+  import { Popover } from "#lib/components/ui/popover/index.ts";
 
   let { sessionId, logPath }: { sessionId: string; logPath: string | null } = $props();
   let anchor = $state<HTMLButtonElement | null>(null);
