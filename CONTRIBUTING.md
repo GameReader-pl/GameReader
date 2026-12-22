@@ -49,12 +49,10 @@ Also:
 
 ## What CI checks
 
-Every PR runs frontend tests with coverage, Rust tests, Clippy and rustdoc on
-Linux and Windows, Windows binding verification, formatting and dependency
-checks, workflow validation, Flatpak input checks and release fixtures.
-Changes to packaging inputs also trigger a test build for all three packages.
-The quick checks run first; the platform suites and package builds start only
-after them, so fix a formatting or frontend failure before expecting Rust results.
+Every PR reports **PR checks**. Markdown-only edits skip builds. Changelog
+edits still validate release notes. Frontend-only changes (including npm, Bun and the Flatpak npm cache) and Rust-only changes run their
+respective suites. Shared inputs run both, and packaging changes also build
+all three packages.
 See the [CI guide](docs/development.md#ci). Wait for **PR checks** to pass.
 
 ## Testing the app
