@@ -1,0 +1,100 @@
+[workspace]
+members = ["crates/gr-audio","crates/gr-core", "crates/gr-db", "crates/gr-devtools", "crates/gr-opus","crates/gr-hook", "crates/gr-hook-abi", "crates/gr-hook-ipc", "crates/gr-hook-runtime-core", "crates/gr-hook-runtime-x64", "crates/gr-hook-runtime-x86", "crates/gr-hook-injector-core", "crates/gr-hook-injector-x64", "crates/gr-hook-injector-x86", "crates/gr-hook-plugins-core", "crates/gr-hook-plugins-x64/red-dead-redemption-2", "crates/gr-hook-plugins-x64/hogwarts-legacy", "crates/gr-hook-plugins-x64/well-dweller", "crates/gr-hook-plugins-x64/forever-ago", "crates/gr-hook-plugins-x64/dispatch", "crates/gr-hook-plugins-x86/leisure-suit-larry-wet-dreams-dry-twice", "crates/gr-hook-plugins-x86/leisure-suit-larry-wet-dreams-dont-dry", "crates/gr-hook-plugins-x86/truberbrook", "crates/gr-hook-plugins-x86/a-new-beginning-final-cut", "crates/xtask", "crates/gr-library", "crates/gr-logging", "crates/gr-ocr", "crates/gr-ocr-engine", "crates/gr-ocr-mnn", "crates/gr-os", "crates/gr-os-linux", "crates/gr-os-windows", "crates/gr-overlay", "crates/gr-overlay-external", "crates/gr-rapidfuzz", "crates/gr-repository", "crates/gr-session", "crates/gr-tauri", "crates/gr-update"]
+resolver = "2"
+
+[workspace.dependencies]
+async-trait = "0.1.89"
+tracing = "0.1"
+
+[workspace.lints.clippy]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "deny", priority = -1 }
+style = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+# Cargo's release defaults (opt-level=3, codegen-units=16, no LTO, unwind,
+# unstripped) leave code-size/unwind-table RSS on the table. `panic = "abort"`
+# is deliberately NOT set here: the OCR/capture/db command handlers rely on
+# `spawn_blocking(...).await` turning a panic into a `JoinError` instead of
+# killing the process (see e.g. crates/gr-tauri/src/commands/session.rs and
+# dev_preview/*.rs) — aborting on panic would trade a recoverable per-command
+# failure for a full backend crash.
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+# Full debug info (the default) emits a separate multi-hundred-MB PDB per
+# test/bin binary, ballooning target/ into tens of GB across the workspace's
+# integration binaries. Line tables alone still give accurate panic/backtrace
+# locations without the variable/type debug data driving that size.
+[profile.dev]
+debug = "line-tables-only"
+
+# OCR / picker-thumbnail hot paths — Cargo ignores a dependency's own
+# `[profile.dev]`, so without these overrides `tauri dev` compiles the
+# compute crates at `opt-level = 0` and per-stage OCR times (det/rec,
+# preprocess, frame-diff) as well as picker thumbnail JPEG encode/resize are
+# 5–20x inflated vs a release build. Optimize only the compute crates; leave
+# the app crates debuggable.
+[profile.dev.package]
+image = { opt-level = 3 }
+# `image` delegates PNG work to these; at `opt-level = 0` the preset editor's
+# preview (decode the submitted frame, encode the composed one) cost seconds of
+# CPU per edit under `tauri dev`.
+png = { opt-level = 3 }
+fdeflate = { opt-level = 3 }
+miniz_oxide = { opt-level = 3 }
+flate2 = { opt-level = 3 }
+crc32fast = { opt-level = 3 }
+adler2 = { opt-level = 3 }
+simd-adler32 = { opt-level = 3 }
+base64 = { opt-level = 3 }
+imageproc = { opt-level = 3 }
+fast_image_resize = { opt-level = 3 }
+gr-ocr = { opt-level = 3 }
+# `cc`/CMake honour Cargo's OPT_LEVEL, so without these the MNN C++ shim and the
+# detection/recognition pre- and post-processing (DB connected components, CTC
+# decode, the fused normalize+NCHW writer) run at `/Od` under `tauri dev`. MNN
+# itself is force-built Release by gr-ocr-mnn/build.rs, so otherwise only one
+# half of the inference path would ever be optimized.
+gr-ocr-mnn = { opt-level = 3 }
+gr-ocr-engine = { opt-level = 3 }
+gr-rapidfuzz = { opt-level = 3 }
+# The session pump's pack scan (`SubtitlesFile::find_by_text_fuzzy_with_score`,
+# segmentation, speaker-strip resolution) loops over every pack entry in
+# gr-core; gr-rapidfuzz only scores one pair. At `opt-level = 0` a 396k-entry
+# pack costs ~10 ms per detection under `tauri dev` against ~1.6 ms in release.
+gr-core = { opt-level = 3 }
+gr-os-windows = { opt-level = 3 }
+gr-os-linux = { opt-level = 3 }
+# Voice-pack audio transcode hot path (the authoring wizard's Audio step) —
+# same rationale as the OCR crates above. Without these, `tauri dev` runs
+# symphonia's decoders, rubato's FFT resampler (and the realfft/rustfft it
+# runs on), and gr-opus's frame-fill/Ogg-mux loops at
+# `opt-level = 0`, while libopus itself is force-built Release by
+# gr-opus/build.rs — so only one component of the pipeline was ever
+# optimized and a dev-build transcode measured ~2.8x slower than an ffmpeg
+# subprocess baseline.
+gr-devtools = { opt-level = 3 }
+gr-opus = { opt-level = 3 }
+rubato = { opt-level = 3 }
+realfft = { opt-level = 3 }
+rustfft = { opt-level = 3 }
+symphonia = { opt-level = 3 }
+ogg = { opt-level = 3 }
+rayon = { opt-level = 3 }
+# Realtime audio callback path — same rationale again. `StretchSource::next`
+# runs inside cpal's device callback and drives libsonic's WSOLA DSP (the `cc`
+# crate honours Cargo's OPT_LEVEL) plus rodio's per-sample
+# `UniformSourceIterator` channel/rate conversion chain. At `opt-level = 0`
+# that work competes with a ~50ms device buffer and can underrun into audible
+# glitches that do not exist in a release build.
+gr-audio = { opt-level = 3 }
+sonic-rs-sys = { opt-level = 3 }
+rodio = { opt-level = 3 }

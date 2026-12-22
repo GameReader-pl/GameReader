@@ -1,0 +1,16 @@
+[package]
+name = "gr-hook-injector-x86"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[[bin]]
+name = "gr_hook_injector_x86"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+gr-hook-injector-core = { path = "../gr-hook-injector-core", version = "0.1.0" }
+clap = { version = "4", features = ["derive"] }

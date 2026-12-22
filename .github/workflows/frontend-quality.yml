@@ -1,0 +1,148 @@
+name: Frontend Quality
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  BUN_VERSION: "1.4.4"
+  NODE_VERSION: "24"
+
+jobs:
+  static:
+    name: Static checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Separate steps keep the failing check readable. `bun run check` runs
+      # `svelte-kit sync` itself, so the static job needs no shared sync step.
+      - name: Check Flatpak inputs
+        run: |
+          python3 bin/check-flatpak-sources.py
+          python3 bin/check-flatpak-cache.py
+
+      - name: Rehearse release packaging with a throwaway key
+        run: |
+          sudo apt-get update && sudo apt-get install -y minisign
+          pwsh -File bin/test-release.ps1
+
+      - name: Check formatting
+        run: bun run format:check
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Type-check
+        run: bun run check
+
+  test:
+    name: Test and coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # One job, both cores. Vitest's default worker count is CPUs - 1, which
+      # leaves half of this 2-vCPU runner idle; two threads measure ~40% faster
+      # than the default while keeping per-file isolation. The cache stores
+      # Vitest's content-addressed transform results, so only changed modules
+      # miss between runs. GitHub caches are immutable: the save key includes
+      # the merge commit so each revision persists its fresh transforms, while
+      # restore-keys fall back to the newest compatible cache from an earlier
+      # revision of this PR. The config hash keeps an incompatible transform
+      # config from being restored.
+      - name: Cache Vitest transformed modules
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: node_modules/.vitest-cache
+          key: vitest-${{ runner.os }}-node${{ env.NODE_VERSION }}-bun${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'vitest.config.ts', 'vite.config.js', 'svelte.config.js', 'tsconfig.json', 'tests/frontend/setup.ts') }}-${{ github.sha }}
+          restore-keys: |
+            vitest-${{ runner.os }}-node${{ env.NODE_VERSION }}-bun${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock', 'vitest.config.ts', 'vite.config.js', 'svelte.config.js', 'tsconfig.json', 'tests/frontend/setup.ts') }}-
+            vitest-${{ runner.os }}-node${{ env.NODE_VERSION }}-bun${{ env.BUN_VERSION }}-
+
+      # The coverage table and the 80% statements/branches/functions/lines
+      # thresholds come from vitest.config.ts over the unchanged production
+      # include/exclude set. `test:coverage` syncs SvelteKit first. Pure-logic
+      # files opt into the node environment with a per-file docblock; everything
+      # that touches the DOM stays in jsdom.
+      #
+      # vmThreads still creates a fresh VM context (and window) for every test
+      # file, so module mocks and DOM state stay isolated. The jsdom module is
+      # loaded once per worker, but each test file creates and closes its own
+      # JSDOM instance, so the per-file environment cost remains. Keep two
+      # workers: the runner has two vCPUs.
+      - name: Run Vitest with coverage
+        run: bun run test:coverage -- --pool=vmThreads --maxWorkers=2
+
+      - name: Upload coverage report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: frontend-coverage
+          path: coverage/
+          if-no-files-found: error
+          retention-days: 14
+
+  build:
+    name: Production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Deliberately has no `needs`: build failures are reported independently
+      # of the tests, and the build does not wait for them.
+      - name: Production build
+        run: bun run build

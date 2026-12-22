@@ -1,0 +1,30 @@
+[package]
+name = "hook-playground"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# An independent CLI: do not add developer binaries to the application workspace.
+[workspace]
+
+[dependencies]
+clap = { version = "4.6.7", features = ["derive"] }
+gr-core = { path = "../../crates/gr-core" }
+gr-hook = { path = "../../crates/gr-hook" }
+tokio = { version = "1.53.2", features = ["rt", "macros", "sync", "signal", "time"] }
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+uuid = { version = "1.28.0", features = ["v4"] }
+
+[dev-dependencies]
+gr-hook-ipc = { path = "../../crates/gr-hook-ipc" }
+tempfile = "3.27.0"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "deny", priority = -1 }
+
+[profile.dev]
+debug = "line-tables-only"

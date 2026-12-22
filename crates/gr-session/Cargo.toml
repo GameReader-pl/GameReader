@@ -1,0 +1,20 @@
+[package]
+name = "gr-session"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[dependencies]
+async-trait = "0.1.89"
+gr-core = { version = "0.1.0", path = "../gr-core" }
+tokio = { version = "1.52.3", features = ["macros", "rt", "sync", "time"] }
+tracing = { workspace = true }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+gr-ocr = { version = "0.1.0", path = "../gr-ocr" }
+image = { version = "0.25", default-features = false }
+parking_lot = "0.12"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }

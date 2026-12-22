@@ -1,0 +1,99 @@
+name: CI
+
+# The ruleset requires only "PR checks". Never filter the workflow itself.
+on:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: Workflow validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      packages: ${{ steps.scope.outputs.packages }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          # The PR merge commit and its parents include the base SHA.
+          fetch-depth: 2
+
+      - name: Decide whether to rehearse packaging
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 bin/ci-plan.py >> "$GITHUB_OUTPUT"
+
+      - name: Validate release inputs before starting native builds
+        if: steps.scope.outputs.packages == 'true'
+        id: version
+        shell: pwsh
+        run: |
+          $heading = Select-String -Path CHANGELOG.md -Pattern '^##\s+\[?([0-9]+\.[0-9]+\.[0-9]+)\]?(?:\s|$)' | Select-Object -First 1
+          if (!$heading) { throw 'No release version in CHANGELOG.md.' }
+          $version = ./bin/check-release.ps1 -Tag "v$($heading.Matches[0].Groups[1].Value)"
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Validate GitHub Actions workflows
+        run: |
+          archive="$RUNNER_TEMP/actionlint.tar.gz"
+          curl --retry 3 -fsSL https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$archive"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" actionlint
+          shellcheck --version
+          "$RUNNER_TEMP/actionlint"
+
+  frontend:
+    uses: ./.github/workflows/frontend-quality.yml
+
+  rust:
+    uses: ./.github/workflows/rust-quality.yml
+
+  linux:
+    needs: [plan, frontend, rust]
+    uses: ./.github/workflows/linux-quality.yml
+
+  windows:
+    needs: [plan, frontend, rust]
+    uses: ./.github/workflows/windows-quality.yml
+
+  packages:
+    needs: [plan, linux, windows]
+    if: needs.plan.outputs.packages == 'true'
+    uses: ./.github/workflows/package-check.yml
+    with:
+      version: ${{ needs.plan.outputs.version }}
+
+  required:
+    name: PR checks
+    if: always()
+    needs: [plan, frontend, rust, linux, windows, packages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require frontend, Rust and both platform test suites
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          jobs = json.loads(os.environ["RESULTS"])
+          plan = jobs["plan"]["outputs"]
+          expected = dict.fromkeys(("plan", "frontend", "rust", "linux", "windows"), "success")
+          # A failed plan has no outputs; it already fails the gate on its own.
+          expected["packages"] = "skipped" if plan.get("packages") == "false" else "success"
+          actual = {job: data["result"] for job, data in jobs.items()}
+          for job, result in actual.items():
+              print(f"{job}: {result} (expected {expected[job]})")
+          sys.exit(actual != expected)
+          PY

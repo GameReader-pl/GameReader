@@ -1,0 +1,32 @@
+{
+  "rois": [
+    {
+      "name": "subtitle-bottom",
+      "rect": {
+        "x": 0.15,
+        "y": 0.7418546365914787,
+        "width": 0.7,
+        "height": 0.25814536340852134
+      },
+      "geometry": {
+        "mode": "anchored",
+        "reference": {
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      "preprocessing": [
+        {
+          "kind": "grayscale"
+        },
+        {
+          "kind": "invert"
+        }
+      ],
+      "signal_detection": null,
+      "center_line_filter": null,
+      "strip_speaker_prefix": true,
+      "multi_line": null
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+  "physical_cores": 8,
+  "det_model": "det.mnn",
+  "rec_model": "rec.mnn",
+  "models_dir": "resources/ocr-models",
+  "label_count": 144,
+  "threads": 4,
+  "limit_side_len": 960,
+  "corpus": "tweaks/broken-sword-shadow-of-the-templars-reforged/1:40,tweaks/broken-sword-shadow-of-the-templars-reforged/2:80,tweaks/broken-sword-shadow-of-the-templars-reforged/3:28,tweaks/call-of-duty-2/1:104,tweaks/call-of-duty-2/2:23,tweaks/gta3de/1:73,tweaks/gta3de/2:99,tweaks/mafia-2/1:188",
+  "mean_ms": 35.750836562500005,
+  "p95_ms": 50.9781,
+  "peak_rss_mb": 80.41015625,
+  "cer": 0.009446603927986907
+}

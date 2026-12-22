@@ -1,0 +1,109 @@
+{
+  "description": "ROI projection vectors read by gr-core (tests/roi_geometry_vectors.rs, RoiSpec::to_pixels) and by Vitest (tests/frontend/roi-geometry.test.ts, mapSpecToFramePx), so the editor's canvas and screenshot test capture the same pixels as the runtime. Every expected rect is worked out by hand from the reference frame; the arithmetic is in each case's note.",
+  "cases": [
+    {
+      "name": "stretch scales each axis",
+      "note": "1920x1080 -> 2560x1440 stretch: x 0.25*2560, y 0.85*1440, w 0.5*2560, h 0.1*1440",
+      "rect": { "x": 0.25, "y": 0.85, "width": 0.5, "height": 0.1 },
+      "geometry": { "mode": "stretch" },
+      "target": [2560, 1440],
+      "expected": [640, 1224, 1280, 144]
+    },
+    {
+      "name": "with resolution (unset) doubles at 4K",
+      "note": "reference box 480,918 960x108; scale 2; bottom-centre anchor 960,1080 -> 1920,2160",
+      "rect": { "x": 0.25, "y": 0.85, "width": 0.5, "height": 0.1 },
+      "geometry": { "mode": "anchored", "reference": { "width": 1920, "height": 1080 }, "anchor": "bottom_center" },
+      "target": [3840, 2160],
+      "expected": [960, 1836, 1920, 216]
+    },
+    {
+      "name": "with resolution (explicit) equals unset",
+      "note": "same as the unset case",
+      "rect": { "x": 0.25, "y": 0.85, "width": 0.5, "height": 0.1 },
+      "geometry": { "mode": "anchored", "reference": { "width": 1920, "height": 1080 }, "anchor": "bottom_center", "ui_scale": "with_resolution" },
+      "target": [3840, 2160],
+      "expected": [960, 1836, 1920, 216]
+    },
+    {
+      "name": "with resolution keeps shape at 21:9",
+      "note": "scale min(3440/1920, 1440/1080) = 4/3; x 1720 + (480-960)*4/3 = 1080; y 1440 + (918-1080)*4/3 = 1224; 960x108 * 4/3",
+      "rect": { "x": 0.25, "y": 0.85, "width": 0.5, "height": 0.1 },
+      "geometry": { "mode": "anchored", "reference": { "width": 1920, "height": 1080 }, "anchor": "bottom_center" },
+      "target": [3440, 1440],
+      "expected": [1080, 1224, 1280, 144]
+    },
+    {
+      "name": "fixed keeps reference pixels at 4K",
+      "note": "scale 1; x 1920 + (480-960) = 1440; y 2160 + (918-1080) = 1998",
+      "rect": { "x": 0.25, "y": 0.85, "width": 0.5, "height": 0.1 },
+      "geometry": { "mode": "anchored", "reference": { "width": 1920, "height": 1080 }, "anchor": "bottom_center", "ui_scale": "fixed" },
+      "target": [3840, 2160],
+      "expected": [1440, 1998, 960, 108]
+    },
+    {
+      "name": "fixed keeps reference pixels at 720p",
+      "note": "x 640 - 480 = 160; y 720 - 162 = 558",
+      "rect": { "x": 0.25, "y": 0.85, "width": 0.5, "height": 0.1 },
+      "geometry": { "mode": "anchored", "reference": { "width": 1920, "height": 1080 }, "anchor": "bottom_center", "ui_scale": "fixed" },
+      "target": [1280, 720],
+      "expected": [160, 558, 960, 108]
+    },
+    {
+      "name": "fixed keeps reference pixels at 21:9",
+      "note": "x 1720 - 480 = 1240; y 1440 - 162 = 1278",
+      "rect": { "x": 0.25, "y": 0.85, "width": 0.5, "height": 0.1 },
+      "geometry": { "mode": "anchored", "reference": { "width": 1920, "height": 1080 }, "anchor": "bottom_center", "ui_scale": "fixed" },
+      "target": [3440, 1440],
+      "expected": [1240, 1278, 960, 108]
+    },
+    {
+      "name": "fixed is clamped on a smaller screen",
+      "note": "x 400 - 480 = -80 -> 0, width 960 -> the 800 px left; y 600 - 162 = 438",
+      "rect": { "x": 0.25, "y": 0.85, "width": 0.5, "height": 0.1 },
+      "geometry": { "mode": "anchored", "reference": { "width": 1920, "height": 1080 }, "anchor": "bottom_center", "ui_scale": "fixed" },
+      "target": [800, 600],
+      "expected": [0, 438, 800, 108]
+    },
+    {
+      "name": "fixed with an inferred anchor",
+      "note": "centre (0.5, 0.9) infers bottom_center; same as the explicit 4K case",
+      "rect": { "x": 0.25, "y": 0.85, "width": 0.5, "height": 0.1 },
+      "geometry": { "mode": "anchored", "reference": { "width": 1920, "height": 1080 }, "ui_scale": "fixed" },
+      "target": [3840, 2160],
+      "expected": [1440, 1998, 960, 108]
+    },
+    {
+      "name": "fixed top-left",
+      "note": "reference box 38.4,32.4 595.2x129.6, anchor 0,0: rounded 38,32 595x130",
+      "rect": { "x": 0.02, "y": 0.03, "width": 0.31, "height": 0.12 },
+      "geometry": { "mode": "anchored", "reference": { "width": 1920, "height": 1080 }, "anchor": "top_left", "ui_scale": "fixed" },
+      "target": [3840, 2160],
+      "expected": [38, 32, 595, 130]
+    },
+    {
+      "name": "fixed centre",
+      "note": "x 1280 + (480-960) = 800; y 720 + (918-540) = 1098",
+      "rect": { "x": 0.25, "y": 0.85, "width": 0.5, "height": 0.1 },
+      "geometry": { "mode": "anchored", "reference": { "width": 1920, "height": 1080 }, "anchor": "center", "ui_scale": "fixed" },
+      "target": [2560, 1440],
+      "expected": [800, 1098, 960, 108]
+    },
+    {
+      "name": "fixed bottom-right",
+      "note": "reference box 1555.2,432 364.8x216; x 3440 + (1555.2-1920) = 3075.2 -> 3075; y 1440 + (432-1080) = 792; w 365",
+      "rect": { "x": 0.81, "y": 0.4, "width": 0.19, "height": 0.2 },
+      "geometry": { "mode": "anchored", "reference": { "width": 1920, "height": 1080 }, "anchor": "bottom_right", "ui_scale": "fixed" },
+      "target": [3440, 1440],
+      "expected": [3075, 792, 365, 216]
+    },
+    {
+      "name": "fixed on the reference frame equals with resolution",
+      "note": "scale 1 either way: 480,918 960x108",
+      "rect": { "x": 0.25, "y": 0.85, "width": 0.5, "height": 0.1 },
+      "geometry": { "mode": "anchored", "reference": { "width": 1920, "height": 1080 }, "anchor": "bottom_center", "ui_scale": "fixed" },
+      "target": [1920, 1080],
+      "expected": [480, 918, 960, 108]
+    }
+  ]
+}

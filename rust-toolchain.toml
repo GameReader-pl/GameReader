@@ -1,0 +1,14 @@
+# Pins the compiler for everyone, local and CI alike. Without it CI resolved
+# `@stable` to whatever had shipped that day while contributors stayed on an
+# older stable, so lints introduced by a new release only ever surfaced as a
+# red pipeline. Bump this deliberately.
+[toolchain]
+channel = "1.98.0"
+components = ["rustfmt", "clippy"]
+# The hook subsystem is built for both Windows word sizes: 32-bit games need a
+# 32-bit runtime DLL and injector (`xtask build-hook`, which `tauri build` runs
+# via `beforeBuildCommand`). Listing the triples here makes rustup install them
+# with the toolchain instead of leaving `bun run hook:build` to fail deep in a
+# dependency with "can't find crate for `core`". The hook subsystem is
+# Windows-only; add other triples here if that ever changes.
+targets = ["x86_64-pc-windows-msvc", "i686-pc-windows-msvc"]

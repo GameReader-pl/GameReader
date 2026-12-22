@@ -1,0 +1,65 @@
+name: Rust formatting and dependency checks
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  meta:
+    name: fmt, audit, deny
+    # ubuntu, not windows-latest: nothing in this job compiles, so the MSVC
+    # toolchain and NASM are unnecessary and Linux bills at 1x instead of 2x.
+    # `deny.toml` sets no `[graph] targets`, so cargo-deny resolves the
+    # all-target union graph and reports what it would on Windows; `Cargo.lock`
+    # is platform-independent and has no `git+` sources, so resolution matches.
+    # `rustfmt.toml` is empty, leaving `newline_style = "Auto"`, which detects
+    # per file — CRLF checkouts round-trip cleanly here.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # No `submodules: recursive`: MNN alone is 354 MB / 8346 files and
+      # nothing here builds native code.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # Version comes from rust-toolchain.toml so CI and contributors agree —
+      # `@stable` drifted ahead of local toolchains and surfaced lints only here.
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@6b67682f6259948ffbad00982e0dcbec59609d61 # 1.98.0
+        with:
+          toolchain: "1.98.0"
+          components: rustfmt
+
+      - name: Install cargo-audit / cargo-deny
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2
+        with:
+          tool: cargo-audit,cargo-deny
+
+      # `cargo metadata` (behind both cargo-fmt and cargo-deny) fetches the
+      # index and the .crate manifests, and the RustSec advisory DB is a git
+      # clone that audit and deny share. Neither holds build artifacts, so this
+      # cache stays in the tens of MB rather than the tens of GB a `target`
+      # cache would — well clear of the 10 GB per-repository limit.
+      - name: Cache cargo registry and advisory DB
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cargo/advisory-db
+          key: ${{ runner.os }}-cargo-meta-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-meta-
+
+      # Same script contributors run locally, restricted to its non-compiling
+      # steps. `pwsh` is preinstalled on ubuntu runners.
+      - name: Rust quality gate (fmt, audit, deny)
+        shell: pwsh
+        run: ./bin/rust-quality-gate.ps1 -Only fmt,audit,deny

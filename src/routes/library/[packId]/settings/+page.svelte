@@ -1,0 +1,12 @@
+<script lang="ts">
+  import { goto } from "$app/navigation";
+  import { page } from "$app/state";
+  import { ROUTES } from "$lib/routes";
+  import type { VoicePackId } from "$lib/bindings";
+
+  const packId = $derived(page.params.packId as VoicePackId);
+
+  $effect(() => {
+    if (packId) goto(ROUTES.libraryPackSettingsSound(packId), { replaceState: true });
+  });
+</script>

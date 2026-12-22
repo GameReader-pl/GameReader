@@ -1,0 +1,9 @@
+{
+  "ocr": {
+    "capture_interval": 200,
+    "adaptive_capture": false,
+    "backoff_after_quiet_ticks": 10,
+    "backoff_max_interval_ms": 500,
+    "match_strategy": "wholetext"
+  }
+}

@@ -1,0 +1,27 @@
+.svelte-kit
+build
+coverage
+node_modules
+package
+static
+bun.lock
+src/app.css
+src/lib/bindings.ts
+target
+# Local design-tool cache.
+.impeccable/
+crates/**/target
+crates/gr-tauri/gen
+crates/**/AGENTS.md
+crates/**/Cargo.toml
+# Rust test fixtures; the ROI snapshot is recorded by serde_json.
+crates/**/tests/fixtures/
+crates/gr-opus/resources/libopus/**
+docs/
+modules/
+tweaks/
+# Flatpak packaging: manifest plus generated offline cargo/npm source lists.
+flatpak/
+*.md
+package-lock.json
+*.snap

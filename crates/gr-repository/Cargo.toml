@@ -1,0 +1,26 @@
+[package]
+name = "gr-repository"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+gr-core = { path = "../gr-core", version = "0.1.0" }
+async-trait = "0.1.89"
+tracing = { workspace = true }
+serde_json = "1"
+futures-util = "0.3.32"
+blake3 = "1"
+tokio = { version = "1", features = ["rt", "fs", "io-util", "macros"] }
+reqwest = { version = "0.13.4", default-features = false, features = ["rustls", "stream"] }
+# Uses the NASM objects shipped inside aws-lc-sys so Windows builds need no NASM install.
+aws-lc-rs = { version = "1.20.0", features = ["prebuilt-nasm"] }
+serde = "1"
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=GameReader
+Comment=Read game subtitles aloud
+Exec=GameReader
+Icon=pl.gamereader.GameReader
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=subtitles;accessibility;games;OCR;
+StartupNotify=true
+StartupWMClass=GameReader

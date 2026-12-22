@@ -1,0 +1,140 @@
+name: Linux quality
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: "0"
+  # Test binaries do not need DWARF; without this the workspace test build
+  # exhausts the runner's disk before the suite finishes.
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  RUST_MIN_STACK: "8388608"
+  # Crates the Linux build cannot compile: Windows-only hook runtime,
+  # injector and plugin binaries plus the Windows-only `xtask` orchestrator.
+  LINUX_EXCLUDES: >-
+    --exclude gr-hook-injector-core
+    --exclude gr-hook-injector-x64
+    --exclude gr-hook-injector-x86
+    --exclude gr-hook-plugins-core
+    --exclude gr-hook-plugin-rdr2
+    --exclude gr-hook-plugin-hogwarts
+    --exclude gr-hook-plugin-well-dweller
+    --exclude gr-hook-plugin-forever-ago
+    --exclude gr-hook-plugin-dispatch
+    --exclude gr-hook-plugin-leisure-suit-larry-wet-dreams-dry-twice
+    --exclude gr-hook-plugin-leisure-suit-larry-wet-dreams-dont-dry
+    --exclude gr-hook-plugin-truberbrook
+    --exclude gr-hook-plugin-a-new-beginning-final-cut
+    --exclude gr-hook-runtime-core
+    --exclude gr-hook-runtime-x64
+    --exclude gr-hook-runtime-x86
+    --exclude xtask
+
+jobs:
+  quality:
+    name: Rust tests, Clippy and docs (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Free disk space
+        run: |
+          # ubuntu-24.04 images ship Android, .NET, GHC and CodeQL trees this
+          # workspace never uses. The full Linux test build needs that space.
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL
+          sudo apt-get clean
+          df -h /
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            clang \
+            cmake \
+            dbus-daemon \
+            libasound2-dev \
+            libclang-dev \
+            libgl1-mesa-dri \
+            libgtk-3-dev \
+            libjavascriptcoregtk-4.1-dev \
+            libpipewire-0.3-dev \
+            libspa-0.2-dev \
+            libsoup-3.0-dev \
+            libwebkit2gtk-4.1-dev \
+            libwayland-dev \
+            libxkbcommon-dev \
+            libxkbcommon-x11-0 \
+            nasm \
+            ninja-build \
+            pkg-config \
+            xauth \
+            xvfb
+
+      - uses: dtolnay/rust-toolchain@6b67682f6259948ffbad00982e0dcbec59609d61 # 1.98.0
+        with:
+          toolchain: "1.98.0"
+          components: rustfmt, clippy
+
+      # One cache entry for the one target tree. It is not a substitute for
+      # sharing the runner: restore only saves recompiling from a cold tree on
+      # the next run, never a cross-job artifact transport.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          shared-key: linux-quality
+
+      - name: Lint (clippy, Linux-supported crates)
+        run: |
+          read -r -a excludes <<< "$LINUX_EXCLUDES"
+          cargo clippy --workspace "${excludes[@]}" --all-targets --locked -- -D warnings
+
+      - name: Documentation (rustdoc)
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: |
+          read -r -a excludes <<< "$LINUX_EXCLUDES"
+          cargo doc --workspace --no-deps "${excludes[@]}" --locked
+
+      # The ignored tray integration test registers a stand-in StatusNotifier
+      # host. Give it its own session bus so it cannot collide with a desktop.
+      - name: Linux OS facade and adapter (D-Bus tray)
+        run: dbus-run-session -- cargo test --locked -p gr-os -p gr-os-linux -- --include-ignored
+
+      - name: "Tests (Linux): app"
+        run: cargo test -p gr-tauri --locked
+
+      - name: "Tests (Linux): remaining workspace crates"
+        run: |
+          read -r -a excludes <<< "$LINUX_EXCLUDES"
+          cargo test --workspace "${excludes[@]}" --locked --no-fail-fast \
+            --exclude gr-os --exclude gr-os-linux \
+            --exclude gr-tauri --exclude gr-ocr --exclude gr-ocr-engine --exclude gr-ocr-mnn
+
+      # `gr-ocr/mnn` enables `gr-ocr-engine/mnn` through the dependency
+      # declaration, so this runs the real backend exactly like the old single
+      # workspace job did.
+      - name: "Tests (Linux): OCR with the MNN backend"
+        run: cargo test -p gr-ocr -p gr-ocr-engine -p gr-ocr-mnn --features gr-ocr/mnn --locked
+
+      # Production-path regression for the GLXBadWindow/IME panic: three real
+      # prepare → show → close cycles plus a final prepare must leave the
+      # overlay thread alive. Xvfb + llvmpipe exercise the same winit X11,
+      # GLX surface destruction and XIM DestroyNotify ordering as XWayland;
+      # a compositor is not required for window/context teardown.
+      - name: Overlay lifecycle (Xvfb)
+        env:
+          GR_OVERLAY_LIFECYCLE_TEST: "1"
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: >-
+          xvfb-run -a --server-args="-screen 0 1280x800x24"
+          cargo test -p gr-overlay-external --test overlay_lifecycle --locked
+          -- --test-threads=1

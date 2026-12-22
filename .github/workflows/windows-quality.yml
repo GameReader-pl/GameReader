@@ -1,0 +1,78 @@
+name: Windows quality
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  RUST_MIN_STACK: "8388608"
+
+jobs:
+  quality:
+    name: Rust tests, Clippy and docs (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      # The image ships CMake/MSVC, which is all the native MNN/libopus builds
+      # need. aws-lc-sys uses its prebuilt NASM objects (`prebuilt-nasm`), so
+      # no NASM install is required.
+      - name: Check native build tools
+        shell: pwsh
+        run: cmake --version
+
+      - uses: dtolnay/rust-toolchain@6b67682f6259948ffbad00982e0dcbec59609d61 # 1.98.0
+        with:
+          toolchain: "1.98.0"
+          components: clippy
+          targets: i686-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          shared-key: windows-quality
+
+      # `gr-tauri`'s build script validates the platform config's
+      # `bundle.resources`; `tauri.windows.conf.json` points at
+      # `target/hook-resources/hook/`, so the directory must exist before any
+      # clippy/test compile. Build the debug machinery exactly like
+      # `bin/sonar-scan.ps1`; the release variant is only needed for bundles.
+      # The previous two-job Windows gate failed here because nothing staged
+      # this resource.
+      - name: Stage hook runtime and injector resources
+        run: cargo run -p xtask --locked -- build-hook
+
+      - name: Lint (whole-workspace clippy)
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Documentation (rustdoc)
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps --locked
+
+      # The ignored preview expiry test waits for both real cache deadlines.
+      - name: Windows OS facade and adapter
+        run: cargo test --locked -p gr-os -p gr-os-windows -- --include-ignored
+
+      # Parallel execution of this suite can crash the Windows test process.
+      - name: Windows runtime tests (serial)
+        run: cargo test --locked -p gr-hook-runtime-core -- --test-threads=1
+
+      - name: Test the remaining Windows workspace
+        run: >-
+          cargo test --workspace --locked --no-fail-fast
+          --exclude gr-os --exclude gr-os-windows --exclude gr-hook-runtime-core
+
+      - name: Check committed TypeScript bindings
+        run: |
+          cargo run --locked -p gr-tauri --example export-bindings
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --exit-code -- src/lib/bindings.ts

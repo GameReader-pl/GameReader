@@ -1,0 +1,40 @@
+[package]
+name = "gr-ocr-engine"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+publish = false
+
+[dependencies]
+fast_image_resize = { version = "6.1", features = ["image"] }
+gr-ocr-mnn = { version = "0.1.0", path = "../gr-ocr-mnn", optional = true }
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = { workspace = true }
+
+[dev-dependencies]
+# Benchmark-only: RSS sampling for the latency/memory comparison against the
+# ocr-rs baseline. Not part of the library's dependency graph.
+sysinfo = "0.37"
+
+[[example]]
+name = "engine_bench"
+required-features = ["mnn"]
+
+# Per-line diagnostic; imports the mnn-gated `RuntimeConfig`/`MnnBackendFactory`,
+# so it must be skipped when the feature is off — `cargo test -p gr-ocr-engine`
+# otherwise fails to compile the example.
+[[example]]
+name = "line_probe"
+required-features = ["mnn"]
+
+[features]
+default = []
+# The MNN inference backend. Without it the crate still compiles — the pipeline,
+# the manifest, and every pre/post-processing stage are backend-agnostic and
+# unit-testable against a mock `InferenceBackend`.
+mnn = ["dep:gr-ocr-mnn"]
+
+[lints]
+workspace = true

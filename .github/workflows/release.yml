@@ -1,0 +1,114 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+# Serialize publication so two versions cannot race to become latest.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'GameReader-pl/GameReader' && github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Validate release, notes and main ancestry
+        id: check
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          if ($LASTEXITCODE -ne 0) { throw 'Release commit must already be on main.' }
+          $version = ./bin/check-release.ps1 -Tag $env:GITHUB_REF_NAME
+          ./bin/check-release-target.ps1 -Version $version
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+  # Verify the exact tagged commit, including the first public import which
+  # has no PR history. The release builds the real packages below.
+  quality:
+    needs: prepare
+    uses: ./.github/workflows/ci.yml
+
+  flatpak:
+    needs: [prepare, quality]
+    uses: ./.github/workflows/flatpak-build.yml
+    with:
+      tag: ${{ github.ref_name }}
+
+  windows:
+    needs: [prepare, quality]
+    runs-on: windows-latest
+    environment: Production
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - uses: ./.github/actions/build-windows
+        with:
+          tag: ${{ github.ref_name }}
+
+      - name: Bundle and sign the NSIS update
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if (!$env:TAURI_SIGNING_PRIVATE_KEY) { throw 'Missing updater signing key. See docs/releasing.md.' }
+          bun run tauri bundle --bundles nsis --config crates/gr-tauri/tauri.release.conf.json
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: gamereader-windows
+          path: |
+            target/release/bundle/nsis/GameReader_*_x64-setup.exe
+            target/release/bundle/nsis/GameReader_*_x64-setup.exe.sig
+            target/release/bundle/msi/GameReader.msix
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [prepare, quality, windows, flatpak]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: gamereader-windows
+          path: packages
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: gamereader-flatpak
+          path: packages
+      - name: Install the updater signature verifier
+        run: sudo apt-get update && sudo apt-get install -y minisign
+      - name: Verify the tag again and publish all packages together
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        shell: pwsh
+        run: ./bin/publish-release.ps1 -Version $env:VERSION -Publish

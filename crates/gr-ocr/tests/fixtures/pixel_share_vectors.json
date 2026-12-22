@@ -1,0 +1,1973 @@
+{
+  "description": "Pixel thresholds the preset editor encodes as shares. Generated once from src/lib/components/preset-editor/pixel-share.ts; both suites read this file: Vitest checks the editor still encodes exactly these shares, Rust checks the runtime gates turn each share back into exactly `px` pixels on a ROI of `size`. `typed` is what the author entered; `px` equals it for every count below 2^22 (EXACT_PX_LIMIT), above that it is the nearest count an f32 share expresses, and the editor shows `px`.",
+  "cases": [
+    {
+      "name": "tiny 1 floor 0",
+      "kind": "floor",
+      "size": 1,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "tiny 1 ceiling 0",
+      "kind": "ceiling",
+      "size": 1,
+      "typed": 0,
+      "share": 0.5,
+      "px": 0
+    },
+    {
+      "name": "tiny 1 floor 1",
+      "kind": "floor",
+      "size": 1,
+      "typed": 1,
+      "share": 0.5,
+      "px": 1
+    },
+    {
+      "name": "tiny 1 ceiling 1",
+      "kind": "ceiling",
+      "size": 1,
+      "typed": 1,
+      "share": 1,
+      "px": 1
+    },
+    {
+      "name": "tiny 2 floor 0",
+      "kind": "floor",
+      "size": 2,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "tiny 2 ceiling 0",
+      "kind": "ceiling",
+      "size": 2,
+      "typed": 0,
+      "share": 0.25,
+      "px": 0
+    },
+    {
+      "name": "tiny 2 floor 1",
+      "kind": "floor",
+      "size": 2,
+      "typed": 1,
+      "share": 0.25,
+      "px": 1
+    },
+    {
+      "name": "tiny 2 ceiling 1",
+      "kind": "ceiling",
+      "size": 2,
+      "typed": 1,
+      "share": 0.75,
+      "px": 1
+    },
+    {
+      "name": "tiny 2 floor 2",
+      "kind": "floor",
+      "size": 2,
+      "typed": 2,
+      "share": 0.75,
+      "px": 2
+    },
+    {
+      "name": "tiny 2 ceiling 2",
+      "kind": "ceiling",
+      "size": 2,
+      "typed": 2,
+      "share": 1,
+      "px": 2
+    },
+    {
+      "name": "prime 97 floor 0",
+      "kind": "floor",
+      "size": 97,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "prime 97 ceiling 0",
+      "kind": "ceiling",
+      "size": 97,
+      "typed": 0,
+      "share": 0.005154639016836882,
+      "px": 0
+    },
+    {
+      "name": "prime 97 floor 1",
+      "kind": "floor",
+      "size": 97,
+      "typed": 1,
+      "share": 0.005154639016836882,
+      "px": 1
+    },
+    {
+      "name": "prime 97 ceiling 1",
+      "kind": "ceiling",
+      "size": 97,
+      "typed": 1,
+      "share": 0.015463917516171932,
+      "px": 1
+    },
+    {
+      "name": "prime 97 floor 20",
+      "kind": "floor",
+      "size": 97,
+      "typed": 20,
+      "share": 0.2010309249162674,
+      "px": 20
+    },
+    {
+      "name": "prime 97 ceiling 20",
+      "kind": "ceiling",
+      "size": 97,
+      "typed": 20,
+      "share": 0.21134020388126373,
+      "px": 20
+    },
+    {
+      "name": "prime 97 floor 32",
+      "kind": "floor",
+      "size": 97,
+      "typed": 32,
+      "share": 0.32474225759506226,
+      "px": 32
+    },
+    {
+      "name": "prime 97 ceiling 32",
+      "kind": "ceiling",
+      "size": 97,
+      "typed": 32,
+      "share": 0.3350515365600586,
+      "px": 32
+    },
+    {
+      "name": "prime 97 floor 96",
+      "kind": "floor",
+      "size": 97,
+      "typed": 96,
+      "share": 0.9845361113548279,
+      "px": 96
+    },
+    {
+      "name": "prime 97 ceiling 96",
+      "kind": "ceiling",
+      "size": 97,
+      "typed": 96,
+      "share": 0.9948453903198242,
+      "px": 96
+    },
+    {
+      "name": "prime 97 floor 97",
+      "kind": "floor",
+      "size": 97,
+      "typed": 97,
+      "share": 0.9948453903198242,
+      "px": 97
+    },
+    {
+      "name": "prime 97 ceiling 97",
+      "kind": "ceiling",
+      "size": 97,
+      "typed": 97,
+      "share": 1,
+      "px": 97
+    },
+    {
+      "name": "720p bottom band 776x150 floor 0",
+      "kind": "floor",
+      "size": 116400,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "720p bottom band 776x150 ceiling 0",
+      "kind": "ceiling",
+      "size": 116400,
+      "typed": 0,
+      "share": 0.000004295532562537119,
+      "px": 0
+    },
+    {
+      "name": "720p bottom band 776x150 floor 1",
+      "kind": "floor",
+      "size": 116400,
+      "typed": 1,
+      "share": 0.000004295532562537119,
+      "px": 1
+    },
+    {
+      "name": "720p bottom band 776x150 ceiling 1",
+      "kind": "ceiling",
+      "size": 116400,
+      "typed": 1,
+      "share": 0.000012886597687611356,
+      "px": 1
+    },
+    {
+      "name": "720p bottom band 776x150 floor 20",
+      "kind": "floor",
+      "size": 116400,
+      "typed": 20,
+      "share": 0.00016752576630096883,
+      "px": 20
+    },
+    {
+      "name": "720p bottom band 776x150 ceiling 20",
+      "kind": "ceiling",
+      "size": 116400,
+      "typed": 20,
+      "share": 0.00017611683870200068,
+      "px": 20
+    },
+    {
+      "name": "720p bottom band 776x150 floor 299",
+      "kind": "floor",
+      "size": 116400,
+      "typed": 299,
+      "share": 0.00256443303078413,
+      "px": 299
+    },
+    {
+      "name": "720p bottom band 776x150 ceiling 299",
+      "kind": "ceiling",
+      "size": 116400,
+      "typed": 299,
+      "share": 0.0025730240158736706,
+      "px": 299
+    },
+    {
+      "name": "720p bottom band 776x150 floor 300",
+      "kind": "floor",
+      "size": 116400,
+      "typed": 300,
+      "share": 0.0025730240158736706,
+      "px": 300
+    },
+    {
+      "name": "720p bottom band 776x150 ceiling 300",
+      "kind": "ceiling",
+      "size": 116400,
+      "typed": 300,
+      "share": 0.0025816152337938547,
+      "px": 300
+    },
+    {
+      "name": "720p bottom band 776x150 floor 301",
+      "kind": "floor",
+      "size": 116400,
+      "typed": 301,
+      "share": 0.0025816152337938547,
+      "px": 301
+    },
+    {
+      "name": "720p bottom band 776x150 ceiling 301",
+      "kind": "ceiling",
+      "size": 116400,
+      "typed": 301,
+      "share": 0.002590206218883395,
+      "px": 301
+    },
+    {
+      "name": "720p bottom band 776x150 floor 38800",
+      "kind": "floor",
+      "size": 116400,
+      "typed": 38800,
+      "share": 0.33332905173301697,
+      "px": 38800
+    },
+    {
+      "name": "720p bottom band 776x150 ceiling 38800",
+      "kind": "ceiling",
+      "size": 116400,
+      "typed": 38800,
+      "share": 0.3333376348018646,
+      "px": 38800
+    },
+    {
+      "name": "720p bottom band 776x150 floor 116399",
+      "kind": "floor",
+      "size": 116400,
+      "typed": 116399,
+      "share": 0.9999871253967285,
+      "px": 116399
+    },
+    {
+      "name": "720p bottom band 776x150 ceiling 116399",
+      "kind": "ceiling",
+      "size": 116400,
+      "typed": 116399,
+      "share": 0.9999957084655762,
+      "px": 116399
+    },
+    {
+      "name": "720p bottom band 776x150 floor 116400",
+      "kind": "floor",
+      "size": 116400,
+      "typed": 116400,
+      "share": 0.9999957084655762,
+      "px": 116400
+    },
+    {
+      "name": "720p bottom band 776x150 ceiling 116400",
+      "kind": "ceiling",
+      "size": 116400,
+      "typed": 116400,
+      "share": 1,
+      "px": 116400
+    },
+    {
+      "name": "1080p bottom band 1166x225 floor 0",
+      "kind": "floor",
+      "size": 262350,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "1080p bottom band 1166x225 ceiling 0",
+      "kind": "ceiling",
+      "size": 262350,
+      "typed": 0,
+      "share": 0.0000019058509224123554,
+      "px": 0
+    },
+    {
+      "name": "1080p bottom band 1166x225 floor 1",
+      "kind": "floor",
+      "size": 262350,
+      "typed": 1,
+      "share": 0.0000019058509224123554,
+      "px": 1
+    },
+    {
+      "name": "1080p bottom band 1166x225 ceiling 1",
+      "kind": "ceiling",
+      "size": 262350,
+      "typed": 1,
+      "share": 0.000005717552994610742,
+      "px": 1
+    },
+    {
+      "name": "1080p bottom band 1166x225 floor 20",
+      "kind": "floor",
+      "size": 262350,
+      "typed": 20,
+      "share": 0.00007432818529196084,
+      "px": 20
+    },
+    {
+      "name": "1080p bottom band 1166x225 ceiling 20",
+      "kind": "ceiling",
+      "size": 262350,
+      "typed": 20,
+      "share": 0.0000781398921390064,
+      "px": 20
+    },
+    {
+      "name": "1080p bottom band 1166x225 floor 299",
+      "kind": "floor",
+      "size": 262350,
+      "typed": 299,
+      "share": 0.0011377930641174316,
+      "px": 299
+    },
+    {
+      "name": "1080p bottom band 1166x225 ceiling 299",
+      "kind": "ceiling",
+      "size": 262350,
+      "typed": 299,
+      "share": 0.0011416047345846891,
+      "px": 299
+    },
+    {
+      "name": "1080p bottom band 1166x225 floor 300",
+      "kind": "floor",
+      "size": 262350,
+      "typed": 300,
+      "share": 0.0011416047345846891,
+      "px": 300
+    },
+    {
+      "name": "1080p bottom band 1166x225 ceiling 300",
+      "kind": "ceiling",
+      "size": 262350,
+      "typed": 300,
+      "share": 0.0011454164050519466,
+      "px": 300
+    },
+    {
+      "name": "1080p bottom band 1166x225 floor 301",
+      "kind": "floor",
+      "size": 262350,
+      "typed": 301,
+      "share": 0.0011454164050519466,
+      "px": 301
+    },
+    {
+      "name": "1080p bottom band 1166x225 ceiling 301",
+      "kind": "ceiling",
+      "size": 262350,
+      "typed": 301,
+      "share": 0.0011492280755192041,
+      "px": 301
+    },
+    {
+      "name": "1080p bottom band 1166x225 floor 87450",
+      "kind": "floor",
+      "size": 262350,
+      "typed": 87450,
+      "share": 0.333331435918808,
+      "px": 87450
+    },
+    {
+      "name": "1080p bottom band 1166x225 ceiling 87450",
+      "kind": "ceiling",
+      "size": 262350,
+      "typed": 87450,
+      "share": 0.3333352506160736,
+      "px": 87450
+    },
+    {
+      "name": "1080p bottom band 1166x225 floor 262349",
+      "kind": "floor",
+      "size": 262350,
+      "typed": 262349,
+      "share": 0.9999942779541016,
+      "px": 262349
+    },
+    {
+      "name": "1080p bottom band 1166x225 ceiling 262349",
+      "kind": "ceiling",
+      "size": 262350,
+      "typed": 262349,
+      "share": 0.9999980926513672,
+      "px": 262349
+    },
+    {
+      "name": "1080p bottom band 1166x225 floor 262350",
+      "kind": "floor",
+      "size": 262350,
+      "typed": 262350,
+      "share": 0.9999980926513672,
+      "px": 262350
+    },
+    {
+      "name": "1080p bottom band 1166x225 ceiling 262350",
+      "kind": "ceiling",
+      "size": 262350,
+      "typed": 262350,
+      "share": 1,
+      "px": 262350
+    },
+    {
+      "name": "1080p ROI 1600x200 floor 0",
+      "kind": "floor",
+      "size": 320000,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "1080p ROI 1600x200 ceiling 0",
+      "kind": "ceiling",
+      "size": 320000,
+      "typed": 0,
+      "share": 0.00000156249996052793,
+      "px": 0
+    },
+    {
+      "name": "1080p ROI 1600x200 floor 1",
+      "kind": "floor",
+      "size": 320000,
+      "typed": 1,
+      "share": 0.00000156249996052793,
+      "px": 1
+    },
+    {
+      "name": "1080p ROI 1600x200 ceiling 1",
+      "kind": "ceiling",
+      "size": 320000,
+      "typed": 1,
+      "share": 0.000004687500222644303,
+      "px": 1
+    },
+    {
+      "name": "1080p ROI 1600x200 floor 20",
+      "kind": "floor",
+      "size": 320000,
+      "typed": 20,
+      "share": 0.00006093749834690243,
+      "px": 20
+    },
+    {
+      "name": "1080p ROI 1600x200 ceiling 20",
+      "kind": "ceiling",
+      "size": 320000,
+      "typed": 20,
+      "share": 0.00006406250031432137,
+      "px": 20
+    },
+    {
+      "name": "1080p ROI 1600x200 floor 299",
+      "kind": "floor",
+      "size": 320000,
+      "typed": 299,
+      "share": 0.0009328125161118805,
+      "px": 299
+    },
+    {
+      "name": "1080p ROI 1600x200 ceiling 299",
+      "kind": "ceiling",
+      "size": 320000,
+      "typed": 299,
+      "share": 0.0009359375108033419,
+      "px": 299
+    },
+    {
+      "name": "1080p ROI 1600x200 floor 300",
+      "kind": "floor",
+      "size": 320000,
+      "typed": 300,
+      "share": 0.0009359375108033419,
+      "px": 300
+    },
+    {
+      "name": "1080p ROI 1600x200 ceiling 300",
+      "kind": "ceiling",
+      "size": 320000,
+      "typed": 300,
+      "share": 0.0009390625054948032,
+      "px": 300
+    },
+    {
+      "name": "1080p ROI 1600x200 floor 301",
+      "kind": "floor",
+      "size": 320000,
+      "typed": 301,
+      "share": 0.0009390625054948032,
+      "px": 301
+    },
+    {
+      "name": "1080p ROI 1600x200 ceiling 301",
+      "kind": "ceiling",
+      "size": 320000,
+      "typed": 301,
+      "share": 0.0009421875001862645,
+      "px": 301
+    },
+    {
+      "name": "1080p ROI 1600x200 floor 106666",
+      "kind": "floor",
+      "size": 320000,
+      "typed": 106666,
+      "share": 0.3333296775817871,
+      "px": 106666
+    },
+    {
+      "name": "1080p ROI 1600x200 ceiling 106666",
+      "kind": "ceiling",
+      "size": 320000,
+      "typed": 106666,
+      "share": 0.3333328068256378,
+      "px": 106666
+    },
+    {
+      "name": "1080p ROI 1600x200 floor 319999",
+      "kind": "floor",
+      "size": 320000,
+      "typed": 319999,
+      "share": 0.9999952912330627,
+      "px": 319999
+    },
+    {
+      "name": "1080p ROI 1600x200 ceiling 319999",
+      "kind": "ceiling",
+      "size": 320000,
+      "typed": 319999,
+      "share": 0.9999984502792358,
+      "px": 319999
+    },
+    {
+      "name": "1080p ROI 1600x200 floor 320000",
+      "kind": "floor",
+      "size": 320000,
+      "typed": 320000,
+      "share": 0.9999984502792358,
+      "px": 320000
+    },
+    {
+      "name": "1080p ROI 1600x200 ceiling 320000",
+      "kind": "ceiling",
+      "size": 320000,
+      "typed": 320000,
+      "share": 1,
+      "px": 320000
+    },
+    {
+      "name": "1440p ROI 1555x300 floor 0",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "1440p ROI 1555x300 ceiling 0",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 0,
+      "share": 0.000001071811311703641,
+      "px": 0
+    },
+    {
+      "name": "1440p ROI 1555x300 floor 1",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 1,
+      "share": 0.000001071811311703641,
+      "px": 1
+    },
+    {
+      "name": "1440p ROI 1555x300 ceiling 1",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 1,
+      "share": 0.0000032154341624845983,
+      "px": 1
+    },
+    {
+      "name": "1440p ROI 1555x300 floor 20",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 20,
+      "share": 0.0000418006420659367,
+      "px": 20
+    },
+    {
+      "name": "1440p ROI 1555x300 ceiling 20",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 20,
+      "share": 0.000043944266508333385,
+      "px": 20
+    },
+    {
+      "name": "1440p ROI 1555x300 floor 299",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 299,
+      "share": 0.0006398714031092823,
+      "px": 299
+    },
+    {
+      "name": "1440p ROI 1555x300 ceiling 299",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 299,
+      "share": 0.0006420150166377425,
+      "px": 299
+    },
+    {
+      "name": "1440p ROI 1555x300 floor 300",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 300,
+      "share": 0.0006420150166377425,
+      "px": 300
+    },
+    {
+      "name": "1440p ROI 1555x300 ceiling 300",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 300,
+      "share": 0.0006441586301662028,
+      "px": 300
+    },
+    {
+      "name": "1440p ROI 1555x300 floor 301",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 301,
+      "share": 0.0006441586301662028,
+      "px": 301
+    },
+    {
+      "name": "1440p ROI 1555x300 ceiling 301",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 301,
+      "share": 0.000646302243694663,
+      "px": 301
+    },
+    {
+      "name": "1440p ROI 1555x300 floor 155500",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 155500,
+      "share": 0.33333227038383484,
+      "px": 155500
+    },
+    {
+      "name": "1440p ROI 1555x300 ceiling 155500",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 155500,
+      "share": 0.33333441615104675,
+      "px": 155500
+    },
+    {
+      "name": "1440p ROI 1555x300 floor 466499",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 466499,
+      "share": 0.9999967813491821,
+      "px": 466499
+    },
+    {
+      "name": "1440p ROI 1555x300 ceiling 466499",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 466499,
+      "share": 0.999998927116394,
+      "px": 466499
+    },
+    {
+      "name": "1440p ROI 1555x300 floor 466500",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 466500,
+      "share": 0.999998927116394,
+      "px": 466500
+    },
+    {
+      "name": "1440p ROI 1555x300 ceiling 466500",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 466500,
+      "share": 1,
+      "px": 466500
+    },
+    {
+      "name": "4K ROI 2333x450 floor 0",
+      "kind": "floor",
+      "size": 1049850,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "4K ROI 2333x450 ceiling 0",
+      "kind": "ceiling",
+      "size": 1049850,
+      "typed": 0,
+      "share": 4.762585206208314e-7,
+      "px": 0
+    },
+    {
+      "name": "4K ROI 2333x450 floor 1",
+      "kind": "floor",
+      "size": 1049850,
+      "typed": 1,
+      "share": 4.762585206208314e-7,
+      "px": 1
+    },
+    {
+      "name": "4K ROI 2333x450 ceiling 1",
+      "kind": "ceiling",
+      "size": 1049850,
+      "typed": 1,
+      "share": 0.0000014287755902842036,
+      "px": 1
+    },
+    {
+      "name": "4K ROI 2333x450 floor 20",
+      "kind": "floor",
+      "size": 1049850,
+      "typed": 20,
+      "share": 0.000018574082787381485,
+      "px": 20
+    },
+    {
+      "name": "4K ROI 2333x450 ceiling 20",
+      "kind": "ceiling",
+      "size": 1049850,
+      "typed": 20,
+      "share": 0.000019526598407537676,
+      "px": 20
+    },
+    {
+      "name": "4K ROI 2333x450 floor 299",
+      "kind": "floor",
+      "size": 1049850,
+      "typed": 299,
+      "share": 0.0002843263209797442,
+      "px": 299
+    },
+    {
+      "name": "4K ROI 2333x450 ceiling 299",
+      "kind": "ceiling",
+      "size": 1049850,
+      "typed": 299,
+      "share": 0.00028527886024676263,
+      "px": 299
+    },
+    {
+      "name": "4K ROI 2333x450 floor 300",
+      "kind": "floor",
+      "size": 1049850,
+      "typed": 300,
+      "share": 0.00028527886024676263,
+      "px": 300
+    },
+    {
+      "name": "4K ROI 2333x450 ceiling 300",
+      "kind": "ceiling",
+      "size": 1049850,
+      "typed": 300,
+      "share": 0.0002862313704099506,
+      "px": 300
+    },
+    {
+      "name": "4K ROI 2333x450 floor 301",
+      "kind": "floor",
+      "size": 1049850,
+      "typed": 301,
+      "share": 0.0002862313704099506,
+      "px": 301
+    },
+    {
+      "name": "4K ROI 2333x450 ceiling 301",
+      "kind": "ceiling",
+      "size": 1049850,
+      "typed": 301,
+      "share": 0.0002871838805731386,
+      "px": 301
+    },
+    {
+      "name": "4K ROI 2333x450 floor 349950",
+      "kind": "floor",
+      "size": 1049850,
+      "typed": 349950,
+      "share": 0.3333328664302826,
+      "px": 349950
+    },
+    {
+      "name": "4K ROI 2333x450 ceiling 349950",
+      "kind": "ceiling",
+      "size": 1049850,
+      "typed": 349950,
+      "share": 0.333333820104599,
+      "px": 349950
+    },
+    {
+      "name": "4K ROI 2333x450 floor 1049849",
+      "kind": "floor",
+      "size": 1049850,
+      "typed": 1049849,
+      "share": 0.9999985694885254,
+      "px": 1049849
+    },
+    {
+      "name": "4K ROI 2333x450 ceiling 1049849",
+      "kind": "ceiling",
+      "size": 1049850,
+      "typed": 1049849,
+      "share": 0.9999995231628418,
+      "px": 1049849
+    },
+    {
+      "name": "4K ROI 2333x450 floor 1049850",
+      "kind": "floor",
+      "size": 1049850,
+      "typed": 1049850,
+      "share": 0.9999995231628418,
+      "px": 1049850
+    },
+    {
+      "name": "4K ROI 2333x450 ceiling 1049850",
+      "kind": "ceiling",
+      "size": 1049850,
+      "typed": 1049850,
+      "share": 1,
+      "px": 1049850
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 floor 0",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 ceiling 0",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 0,
+      "share": 0.000001071811311703641,
+      "px": 0
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 floor 1",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 1,
+      "share": 0.000001071811311703641,
+      "px": 1
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 ceiling 1",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 1,
+      "share": 0.0000032154341624845983,
+      "px": 1
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 floor 20",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 20,
+      "share": 0.0000418006420659367,
+      "px": 20
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 ceiling 20",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 20,
+      "share": 0.000043944266508333385,
+      "px": 20
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 floor 299",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 299,
+      "share": 0.0006398714031092823,
+      "px": 299
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 ceiling 299",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 299,
+      "share": 0.0006420150166377425,
+      "px": 299
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 floor 300",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 300,
+      "share": 0.0006420150166377425,
+      "px": 300
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 ceiling 300",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 300,
+      "share": 0.0006441586301662028,
+      "px": 300
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 floor 301",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 301,
+      "share": 0.0006441586301662028,
+      "px": 301
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 ceiling 301",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 301,
+      "share": 0.000646302243694663,
+      "px": 301
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 floor 155500",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 155500,
+      "share": 0.33333227038383484,
+      "px": 155500
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 ceiling 155500",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 155500,
+      "share": 0.33333441615104675,
+      "px": 155500
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 floor 466499",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 466499,
+      "share": 0.9999967813491821,
+      "px": 466499
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 ceiling 466499",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 466499,
+      "share": 0.999998927116394,
+      "px": 466499
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 floor 466500",
+      "kind": "floor",
+      "size": 466500,
+      "typed": 466500,
+      "share": 0.999998927116394,
+      "px": 466500
+    },
+    {
+      "name": "3440x1440 ROI 1555x300 ceiling 466500",
+      "kind": "ceiling",
+      "size": 466500,
+      "typed": 466500,
+      "share": 1,
+      "px": 466500
+    },
+    {
+      "name": "8K full screen floor 0",
+      "kind": "floor",
+      "size": 33177600,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "8K full screen ceiling 0",
+      "kind": "ceiling",
+      "size": 33177600,
+      "typed": 0,
+      "share": 1.5070408920792033e-8,
+      "px": 0
+    },
+    {
+      "name": "8K full screen floor 1",
+      "kind": "floor",
+      "size": 33177600,
+      "typed": 1,
+      "share": 1.5070408920792033e-8,
+      "px": 1
+    },
+    {
+      "name": "8K full screen ceiling 1",
+      "kind": "ceiling",
+      "size": 33177600,
+      "typed": 1,
+      "share": 4.52112267623761e-8,
+      "px": 1
+    },
+    {
+      "name": "8K full screen floor 20",
+      "kind": "floor",
+      "size": 33177600,
+      "typed": 20,
+      "share": 5.877459443581756e-7,
+      "px": 20
+    },
+    {
+      "name": "8K full screen ceiling 20",
+      "kind": "ceiling",
+      "size": 33177600,
+      "typed": 20,
+      "share": 6.17886769305187e-7,
+      "px": 20
+    },
+    {
+      "name": "8K full screen floor 299",
+      "kind": "floor",
+      "size": 33177600,
+      "typed": 299,
+      "share": 0.000008997034456115216,
+      "px": 299
+    },
+    {
+      "name": "8K full screen ceiling 299",
+      "kind": "ceiling",
+      "size": 33177600,
+      "typed": 299,
+      "share": 0.000009027175110531971,
+      "px": 299
+    },
+    {
+      "name": "8K full screen floor 300",
+      "kind": "floor",
+      "size": 33177600,
+      "typed": 300,
+      "share": 0.000009027175110531971,
+      "px": 300
+    },
+    {
+      "name": "8K full screen ceiling 300",
+      "kind": "ceiling",
+      "size": 33177600,
+      "typed": 300,
+      "share": 0.000009057315764948726,
+      "px": 300
+    },
+    {
+      "name": "8K full screen floor 301",
+      "kind": "floor",
+      "size": 33177600,
+      "typed": 301,
+      "share": 0.000009057315764948726,
+      "px": 301
+    },
+    {
+      "name": "8K full screen ceiling 301",
+      "kind": "ceiling",
+      "size": 33177600,
+      "typed": 301,
+      "share": 0.00000908745641936548,
+      "px": 301
+    },
+    {
+      "name": "8K full screen floor 11059200",
+      "kind": "floor",
+      "size": 33177600,
+      "typed": 11059200,
+      "share": 0.3333333134651184,
+      "px": 11059200
+    },
+    {
+      "name": "8K full screen ceiling 11059200",
+      "kind": "ceiling",
+      "size": 33177600,
+      "typed": 11059200,
+      "share": 0.3333333432674408,
+      "px": 11059200
+    },
+    {
+      "name": "8K full screen floor 33177599",
+      "kind": "floor",
+      "size": 33177600,
+      "typed": 33177599,
+      "share": 0.9999999403953552,
+      "px": 33177599
+    },
+    {
+      "name": "8K full screen ceiling 33177599",
+      "kind": "ceiling",
+      "size": 33177600,
+      "typed": 33177599,
+      "share": 1,
+      "px": 33177600
+    },
+    {
+      "name": "8K full screen floor 33177600",
+      "kind": "floor",
+      "size": 33177600,
+      "typed": 33177600,
+      "share": 1,
+      "px": 33177600
+    },
+    {
+      "name": "8K full screen ceiling 33177600",
+      "kind": "ceiling",
+      "size": 33177600,
+      "typed": 33177600,
+      "share": 1,
+      "px": 33177600
+    },
+    {
+      "name": "height tiny 1 min 0",
+      "kind": "height_min",
+      "size": 1,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "height tiny 1 max 0",
+      "kind": "height_max",
+      "size": 1,
+      "typed": 0,
+      "share": 0.5,
+      "px": 0
+    },
+    {
+      "name": "height tiny 1 min 1",
+      "kind": "height_min",
+      "size": 1,
+      "typed": 1,
+      "share": 0.5,
+      "px": 1
+    },
+    {
+      "name": "height tiny 1 max 1",
+      "kind": "height_max",
+      "size": 1,
+      "typed": 1,
+      "share": 1,
+      "px": 1
+    },
+    {
+      "name": "height prime 7 min 0",
+      "kind": "height_min",
+      "size": 7,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "height prime 7 max 0",
+      "kind": "height_max",
+      "size": 7,
+      "typed": 0,
+      "share": 0.0714285746216774,
+      "px": 0
+    },
+    {
+      "name": "height prime 7 min 1",
+      "kind": "height_min",
+      "size": 7,
+      "typed": 1,
+      "share": 0.0714285746216774,
+      "px": 1
+    },
+    {
+      "name": "height prime 7 max 1",
+      "kind": "height_max",
+      "size": 7,
+      "typed": 1,
+      "share": 0.2142857164144516,
+      "px": 1
+    },
+    {
+      "name": "height prime 7 min 2",
+      "kind": "height_min",
+      "size": 7,
+      "typed": 2,
+      "share": 0.2142857164144516,
+      "px": 2
+    },
+    {
+      "name": "height prime 7 max 2",
+      "kind": "height_max",
+      "size": 7,
+      "typed": 2,
+      "share": 0.3571428656578064,
+      "px": 2
+    },
+    {
+      "name": "height prime 7 min 6",
+      "kind": "height_min",
+      "size": 7,
+      "typed": 6,
+      "share": 0.7857142686843872,
+      "px": 6
+    },
+    {
+      "name": "height prime 7 max 6",
+      "kind": "height_max",
+      "size": 7,
+      "typed": 6,
+      "share": 0.9285714030265808,
+      "px": 6
+    },
+    {
+      "name": "height prime 7 min 7",
+      "kind": "height_min",
+      "size": 7,
+      "typed": 7,
+      "share": 0.9285714030265808,
+      "px": 7
+    },
+    {
+      "name": "height prime 7 max 7",
+      "kind": "height_max",
+      "size": 7,
+      "typed": 7,
+      "share": 1,
+      "px": 7
+    },
+    {
+      "name": "height 720p 150 min 0",
+      "kind": "height_min",
+      "size": 150,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "height 720p 150 max 0",
+      "kind": "height_max",
+      "size": 150,
+      "typed": 0,
+      "share": 0.0033333334140479565,
+      "px": 0
+    },
+    {
+      "name": "height 720p 150 min 1",
+      "kind": "height_min",
+      "size": 150,
+      "typed": 1,
+      "share": 0.0033333334140479565,
+      "px": 1
+    },
+    {
+      "name": "height 720p 150 max 1",
+      "kind": "height_max",
+      "size": 150,
+      "typed": 1,
+      "share": 0.009999999776482582,
+      "px": 1
+    },
+    {
+      "name": "height 720p 150 min 20",
+      "kind": "height_min",
+      "size": 150,
+      "typed": 20,
+      "share": 0.12999999523162842,
+      "px": 20
+    },
+    {
+      "name": "height 720p 150 max 20",
+      "kind": "height_max",
+      "size": 150,
+      "typed": 20,
+      "share": 0.1366666704416275,
+      "px": 20
+    },
+    {
+      "name": "height 720p 150 min 50",
+      "kind": "height_min",
+      "size": 150,
+      "typed": 50,
+      "share": 0.33000001311302185,
+      "px": 50
+    },
+    {
+      "name": "height 720p 150 max 50",
+      "kind": "height_max",
+      "size": 150,
+      "typed": 50,
+      "share": 0.33666667342185974,
+      "px": 50
+    },
+    {
+      "name": "height 720p 150 min 149",
+      "kind": "height_min",
+      "size": 150,
+      "typed": 149,
+      "share": 0.9900000095367432,
+      "px": 149
+    },
+    {
+      "name": "height 720p 150 max 149",
+      "kind": "height_max",
+      "size": 150,
+      "typed": 149,
+      "share": 0.996666669845581,
+      "px": 149
+    },
+    {
+      "name": "height 720p 150 min 150",
+      "kind": "height_min",
+      "size": 150,
+      "typed": 150,
+      "share": 0.996666669845581,
+      "px": 150
+    },
+    {
+      "name": "height 720p 150 max 150",
+      "kind": "height_max",
+      "size": 150,
+      "typed": 150,
+      "share": 1,
+      "px": 150
+    },
+    {
+      "name": "height 1080p 200 min 0",
+      "kind": "height_min",
+      "size": 200,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "height 1080p 200 max 0",
+      "kind": "height_max",
+      "size": 200,
+      "typed": 0,
+      "share": 0.0024999999441206455,
+      "px": 0
+    },
+    {
+      "name": "height 1080p 200 min 1",
+      "kind": "height_min",
+      "size": 200,
+      "typed": 1,
+      "share": 0.0024999999441206455,
+      "px": 1
+    },
+    {
+      "name": "height 1080p 200 max 1",
+      "kind": "height_max",
+      "size": 200,
+      "typed": 1,
+      "share": 0.007499999832361937,
+      "px": 1
+    },
+    {
+      "name": "height 1080p 200 min 20",
+      "kind": "height_min",
+      "size": 200,
+      "typed": 20,
+      "share": 0.09749999642372131,
+      "px": 20
+    },
+    {
+      "name": "height 1080p 200 max 20",
+      "kind": "height_max",
+      "size": 200,
+      "typed": 20,
+      "share": 0.10249999910593033,
+      "px": 20
+    },
+    {
+      "name": "height 1080p 200 min 66",
+      "kind": "height_min",
+      "size": 200,
+      "typed": 66,
+      "share": 0.32749998569488525,
+      "px": 66
+    },
+    {
+      "name": "height 1080p 200 max 66",
+      "kind": "height_max",
+      "size": 200,
+      "typed": 66,
+      "share": 0.33250001072883606,
+      "px": 66
+    },
+    {
+      "name": "height 1080p 200 min 199",
+      "kind": "height_min",
+      "size": 200,
+      "typed": 199,
+      "share": 0.9925000071525574,
+      "px": 199
+    },
+    {
+      "name": "height 1080p 200 max 199",
+      "kind": "height_max",
+      "size": 200,
+      "typed": 199,
+      "share": 0.9975000023841858,
+      "px": 199
+    },
+    {
+      "name": "height 1080p 200 min 200",
+      "kind": "height_min",
+      "size": 200,
+      "typed": 200,
+      "share": 0.9975000023841858,
+      "px": 200
+    },
+    {
+      "name": "height 1080p 200 max 200",
+      "kind": "height_max",
+      "size": 200,
+      "typed": 200,
+      "share": 1,
+      "px": 200
+    },
+    {
+      "name": "height 1080p 225 min 0",
+      "kind": "height_min",
+      "size": 225,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "height 1080p 225 max 0",
+      "kind": "height_max",
+      "size": 225,
+      "typed": 0,
+      "share": 0.002222222276031971,
+      "px": 0
+    },
+    {
+      "name": "height 1080p 225 min 1",
+      "kind": "height_min",
+      "size": 225,
+      "typed": 1,
+      "share": 0.002222222276031971,
+      "px": 1
+    },
+    {
+      "name": "height 1080p 225 max 1",
+      "kind": "height_max",
+      "size": 225,
+      "typed": 1,
+      "share": 0.006666666828095913,
+      "px": 1
+    },
+    {
+      "name": "height 1080p 225 min 20",
+      "kind": "height_min",
+      "size": 225,
+      "typed": 20,
+      "share": 0.08666666597127914,
+      "px": 20
+    },
+    {
+      "name": "height 1080p 225 max 20",
+      "kind": "height_max",
+      "size": 225,
+      "typed": 20,
+      "share": 0.09111110866069794,
+      "px": 20
+    },
+    {
+      "name": "height 1080p 225 min 75",
+      "kind": "height_min",
+      "size": 225,
+      "typed": 75,
+      "share": 0.3311111032962799,
+      "px": 75
+    },
+    {
+      "name": "height 1080p 225 max 75",
+      "kind": "height_max",
+      "size": 225,
+      "typed": 75,
+      "share": 0.3355555534362793,
+      "px": 75
+    },
+    {
+      "name": "height 1080p 225 min 224",
+      "kind": "height_min",
+      "size": 225,
+      "typed": 224,
+      "share": 0.9933333396911621,
+      "px": 224
+    },
+    {
+      "name": "height 1080p 225 max 224",
+      "kind": "height_max",
+      "size": 225,
+      "typed": 224,
+      "share": 0.9977777600288391,
+      "px": 224
+    },
+    {
+      "name": "height 1080p 225 min 225",
+      "kind": "height_min",
+      "size": 225,
+      "typed": 225,
+      "share": 0.9977777600288391,
+      "px": 225
+    },
+    {
+      "name": "height 1080p 225 max 225",
+      "kind": "height_max",
+      "size": 225,
+      "typed": 225,
+      "share": 1,
+      "px": 225
+    },
+    {
+      "name": "height 1440p 300 min 0",
+      "kind": "height_min",
+      "size": 300,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "height 1440p 300 max 0",
+      "kind": "height_max",
+      "size": 300,
+      "typed": 0,
+      "share": 0.0016666667070239782,
+      "px": 0
+    },
+    {
+      "name": "height 1440p 300 min 1",
+      "kind": "height_min",
+      "size": 300,
+      "typed": 1,
+      "share": 0.0016666667070239782,
+      "px": 1
+    },
+    {
+      "name": "height 1440p 300 max 1",
+      "kind": "height_max",
+      "size": 300,
+      "typed": 1,
+      "share": 0.004999999888241291,
+      "px": 1
+    },
+    {
+      "name": "height 1440p 300 min 20",
+      "kind": "height_min",
+      "size": 300,
+      "typed": 20,
+      "share": 0.06499999761581421,
+      "px": 20
+    },
+    {
+      "name": "height 1440p 300 max 20",
+      "kind": "height_max",
+      "size": 300,
+      "typed": 20,
+      "share": 0.06833333522081375,
+      "px": 20
+    },
+    {
+      "name": "height 1440p 300 min 299",
+      "kind": "height_min",
+      "size": 300,
+      "typed": 299,
+      "share": 0.9950000047683716,
+      "px": 299
+    },
+    {
+      "name": "height 1440p 300 max 299",
+      "kind": "height_max",
+      "size": 300,
+      "typed": 299,
+      "share": 0.9983333349227905,
+      "px": 299
+    },
+    {
+      "name": "height 1440p 300 min 300",
+      "kind": "height_min",
+      "size": 300,
+      "typed": 300,
+      "share": 0.9983333349227905,
+      "px": 300
+    },
+    {
+      "name": "height 1440p 300 max 300",
+      "kind": "height_max",
+      "size": 300,
+      "typed": 300,
+      "share": 1,
+      "px": 300
+    },
+    {
+      "name": "height 1440p 300 min 100",
+      "kind": "height_min",
+      "size": 300,
+      "typed": 100,
+      "share": 0.3316666781902313,
+      "px": 100
+    },
+    {
+      "name": "height 1440p 300 max 100",
+      "kind": "height_max",
+      "size": 300,
+      "typed": 100,
+      "share": 0.33500000834465027,
+      "px": 100
+    },
+    {
+      "name": "height 4K 450 min 0",
+      "kind": "height_min",
+      "size": 450,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "height 4K 450 max 0",
+      "kind": "height_max",
+      "size": 450,
+      "typed": 0,
+      "share": 0.0011111111380159855,
+      "px": 0
+    },
+    {
+      "name": "height 4K 450 min 1",
+      "kind": "height_min",
+      "size": 450,
+      "typed": 1,
+      "share": 0.0011111111380159855,
+      "px": 1
+    },
+    {
+      "name": "height 4K 450 max 1",
+      "kind": "height_max",
+      "size": 450,
+      "typed": 1,
+      "share": 0.0033333334140479565,
+      "px": 1
+    },
+    {
+      "name": "height 4K 450 min 20",
+      "kind": "height_min",
+      "size": 450,
+      "typed": 20,
+      "share": 0.04333333298563957,
+      "px": 20
+    },
+    {
+      "name": "height 4K 450 max 20",
+      "kind": "height_max",
+      "size": 450,
+      "typed": 20,
+      "share": 0.04555555433034897,
+      "px": 20
+    },
+    {
+      "name": "height 4K 450 min 299",
+      "kind": "height_min",
+      "size": 450,
+      "typed": 299,
+      "share": 0.6633333563804626,
+      "px": 299
+    },
+    {
+      "name": "height 4K 450 max 299",
+      "kind": "height_max",
+      "size": 450,
+      "typed": 299,
+      "share": 0.6655555367469788,
+      "px": 299
+    },
+    {
+      "name": "height 4K 450 min 300",
+      "kind": "height_min",
+      "size": 450,
+      "typed": 300,
+      "share": 0.6655555367469788,
+      "px": 300
+    },
+    {
+      "name": "height 4K 450 max 300",
+      "kind": "height_max",
+      "size": 450,
+      "typed": 300,
+      "share": 0.6677777767181396,
+      "px": 300
+    },
+    {
+      "name": "height 4K 450 min 301",
+      "kind": "height_min",
+      "size": 450,
+      "typed": 301,
+      "share": 0.6677777767181396,
+      "px": 301
+    },
+    {
+      "name": "height 4K 450 max 301",
+      "kind": "height_max",
+      "size": 450,
+      "typed": 301,
+      "share": 0.6700000166893005,
+      "px": 301
+    },
+    {
+      "name": "height 4K 450 min 150",
+      "kind": "height_min",
+      "size": 450,
+      "typed": 150,
+      "share": 0.33222222328186035,
+      "px": 150
+    },
+    {
+      "name": "height 4K 450 max 150",
+      "kind": "height_max",
+      "size": 450,
+      "typed": 150,
+      "share": 0.33444443345069885,
+      "px": 150
+    },
+    {
+      "name": "height 4K 450 min 449",
+      "kind": "height_min",
+      "size": 450,
+      "typed": 449,
+      "share": 0.996666669845581,
+      "px": 449
+    },
+    {
+      "name": "height 4K 450 max 449",
+      "kind": "height_max",
+      "size": 450,
+      "typed": 449,
+      "share": 0.9988889098167419,
+      "px": 449
+    },
+    {
+      "name": "height 4K 450 min 450",
+      "kind": "height_min",
+      "size": 450,
+      "typed": 450,
+      "share": 0.9988889098167419,
+      "px": 450
+    },
+    {
+      "name": "height 4K 450 max 450",
+      "kind": "height_max",
+      "size": 450,
+      "typed": 450,
+      "share": 1,
+      "px": 450
+    },
+    {
+      "name": "height full 4320 min 0",
+      "kind": "height_min",
+      "size": 4320,
+      "typed": 0,
+      "share": 0,
+      "px": 0
+    },
+    {
+      "name": "height full 4320 max 0",
+      "kind": "height_max",
+      "size": 4320,
+      "typed": 0,
+      "share": 0.00011574073869269341,
+      "px": 0
+    },
+    {
+      "name": "height full 4320 min 1",
+      "kind": "height_min",
+      "size": 4320,
+      "typed": 1,
+      "share": 0.00011574073869269341,
+      "px": 1
+    },
+    {
+      "name": "height full 4320 max 1",
+      "kind": "height_max",
+      "size": 4320,
+      "typed": 1,
+      "share": 0.00034722223062999547,
+      "px": 1
+    },
+    {
+      "name": "height full 4320 min 20",
+      "kind": "height_min",
+      "size": 4320,
+      "typed": 20,
+      "share": 0.004513889085501432,
+      "px": 20
+    },
+    {
+      "name": "height full 4320 max 20",
+      "kind": "height_max",
+      "size": 4320,
+      "typed": 20,
+      "share": 0.004745370242744684,
+      "px": 20
+    },
+    {
+      "name": "height full 4320 min 299",
+      "kind": "height_min",
+      "size": 4320,
+      "typed": 299,
+      "share": 0.06909722089767456,
+      "px": 299
+    },
+    {
+      "name": "height full 4320 max 299",
+      "kind": "height_max",
+      "size": 4320,
+      "typed": 299,
+      "share": 0.06932870298624039,
+      "px": 299
+    },
+    {
+      "name": "height full 4320 min 300",
+      "kind": "height_min",
+      "size": 4320,
+      "typed": 300,
+      "share": 0.06932870298624039,
+      "px": 300
+    },
+    {
+      "name": "height full 4320 max 300",
+      "kind": "height_max",
+      "size": 4320,
+      "typed": 300,
+      "share": 0.06956018507480621,
+      "px": 300
+    },
+    {
+      "name": "height full 4320 min 301",
+      "kind": "height_min",
+      "size": 4320,
+      "typed": 301,
+      "share": 0.06956018507480621,
+      "px": 301
+    },
+    {
+      "name": "height full 4320 max 301",
+      "kind": "height_max",
+      "size": 4320,
+      "typed": 301,
+      "share": 0.06979166716337204,
+      "px": 301
+    },
+    {
+      "name": "height full 4320 min 1440",
+      "kind": "height_min",
+      "size": 4320,
+      "typed": 1440,
+      "share": 0.333217591047287,
+      "px": 1440
+    },
+    {
+      "name": "height full 4320 max 1440",
+      "kind": "height_max",
+      "size": 4320,
+      "typed": 1440,
+      "share": 0.3334490656852722,
+      "px": 1440
+    },
+    {
+      "name": "height full 4320 min 4319",
+      "kind": "height_min",
+      "size": 4320,
+      "typed": 4319,
+      "share": 0.9996528029441833,
+      "px": 4319
+    },
+    {
+      "name": "height full 4320 max 4319",
+      "kind": "height_max",
+      "size": 4320,
+      "typed": 4319,
+      "share": 0.9998842477798462,
+      "px": 4319
+    },
+    {
+      "name": "height full 4320 min 4320",
+      "kind": "height_min",
+      "size": 4320,
+      "typed": 4320,
+      "share": 0.9998842477798462,
+      "px": 4320
+    },
+    {
+      "name": "height full 4320 max 4320",
+      "kind": "height_max",
+      "size": 4320,
+      "typed": 4320,
+      "share": 1,
+      "px": 4320
+    }
+  ]
+}

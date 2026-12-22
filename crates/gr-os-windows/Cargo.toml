@@ -1,0 +1,67 @@
+[package]
+name = "gr-os-windows"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[dependencies]
+gr-core = { version = "0.1.0", path = "../gr-core" }
+gr-ocr = { version = "0.1.0", path = "../gr-ocr" }
+async-trait = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+fast_image_resize = { version = "6", default-features = false, features = ["image"] }
+parking_lot = "0.12"
+arrayvec = "0.7"
+tracing = { workspace = true }
+base64 = "0.23"
+
+[target.'cfg(windows)'.dependencies]
+serde_json = "1.0.151"
+tokio = { version = "1", features = ["macros", "sync"] }
+# Persistent Windows Graphics Capture is the primary path on Windows 11;
+# DXGI Desktop Duplication is the GPU fallback and cached GDI is the terminal
+# fallback for Windows 10, protected content, and unsupported output modes.
+windows = { version = "0.62.2", features = [
+    "ApplicationModel",
+    "Foundation",
+    "Foundation_Metadata",
+    "Graphics",
+    "Graphics_Capture",
+    "Graphics_DirectX",
+    "Graphics_DirectX_Direct3D11",
+    "Security_Authorization_AppCapabilityAccess",
+    "Services_Store",
+    "Storage",
+    "Storage_Search",
+    "Win32_Devices_Display",
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_Media_Audio",
+    "Win32_Media_MediaFoundation",
+    "Win32_Storage_FileSystem",
+    "Win32_Storage_Packaging_Appx",
+    "Win32_Storage_Xps",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Recovery",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_System_WinRT_Direct3D11",
+    "Win32_System_WinRT_Graphics_Capture",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+# WinRT async and collection types that `windows` uses in its signatures but
+# does not re-export.
+windows-collections = "0.3.2"
+windows-future = "0.3.2"
+
+[lints]
+workspace = true

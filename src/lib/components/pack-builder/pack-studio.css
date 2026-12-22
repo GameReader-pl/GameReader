@@ -1,0 +1,2052 @@
+/* Pack studio — the instrument bench.
+
+   The author is running a bench, not browsing a website: one work surface,
+   numbered readouts, and lamps that each mean exactly one thing. Three
+   structural consequences, and everything below follows from them:
+
+     1. The instrument panel is at the top (rail + pipeline + commit bar) and
+        never scrolls. `bench-body` is the only scroller on the screen.
+     2. Status is a lamp plus a word, never a tinted card fill.
+     3. Numbers are monospaced with tabular figures and right-aligned in their
+        column; prose is sans. Mono measures, it never decorates.
+
+   Tokens come from `app.css`; nothing here invents a colour. `--accent-ink`
+   exists because raw `--accent` measures 4.8:1 on the ground — fine for normal
+   text, but every *small* accent string uses the ink mix instead.
+
+   Layout breakpoints are container queries measured against the studio itself
+   (not the viewport), because the studio sits inside the app chrome and the
+   optional Now-Playing rail changes its available width without the viewport
+   moving. Type is in `rem` so the global UI-scale setting scales the studio
+   like every other screen. */
+
+.pack-studio {
+  /* The studio raises `--foreground-subtle` to clear AA: the app's global
+     oklch(0.55 0.02 285) measures 4.1:1 on this ground, which fails the
+     smallest labels that lean on it hardest. See DESIGN.md.
+
+     The type ramp is three steps and nothing else: 0.75rem (12px) for
+     micro-labels — uppercase letterspaced tags, table headings, mono
+     metadata; 0.875rem (14px), the app-wide `text-sm`, for every piece of
+     body copy, label, hint and control; 0.9375rem (15px) for pane titles and
+     the stage description. Display sizes (1rem+) are set per component.
+     Authors reported the earlier, one-notch-smaller ramp as hard to read —
+     when adding type, pick one of those three, never a fourth in between. */
+  --bench-subtle: oklch(0.61 0.02 285);
+  --accent-ink: color-mix(in oklch, var(--accent) 78%, var(--foreground));
+  /* A filled accent control needs its own stop: raw --accent gives white ink
+     4.09:1 and --accent-hover 3.29:1, both under AA. */
+  --accent-surface: color-mix(in oklch, var(--accent) 86%, var(--background));
+  --accent-surface-hover: color-mix(in oklch, var(--accent-hover) 80%, var(--background));
+  /* A pane must read as a working surface without spending a card border. */
+  --pane-fill: color-mix(in oklch, var(--surface) 45%, var(--background));
+  --r-ctl: 0.1875rem;
+  --r-surf: 0.3125rem;
+  --r-pane: 0.4375rem;
+
+  container-type: size;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+/* The app's global `--foreground-subtle` is oklch(0.55 0.02 285), which
+   measures ~4.1:1 on the studio ground — under AA for the small text that
+   leans on it. Inside the studio, dim text uses the raised ink instead. */
+.studio-dim {
+  color: var(--bench-subtle);
+}
+
+/* ------------------------------------------------------------------ meter */
+
+.studio-meter {
+  position: relative;
+  display: block;
+  height: 2px;
+  margin-top: 0.3125rem;
+  background: var(--border-strong);
+  overflow: hidden;
+}
+
+.studio-meter > span {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  background: var(--accent);
+  transition: width var(--duration) var(--ease-out-quart);
+}
+
+.studio-meter[data-tone="success"] > span {
+  background: var(--success);
+}
+
+.studio-meter[data-tone="warning"] > span {
+  background: var(--warning);
+}
+
+/* --------------------------------------------------------------- pipeline */
+
+.studio-steps {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+/* A numbered stepper: circles connected by a progress line, label below. */
+.studio-steps-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  padding: 0.875rem 1.375rem 0.625rem;
+  list-style: none;
+}
+
+.studio-steps-node {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 2.75rem;
+}
+
+/* The connector's colour is the state of the step it leaves: solid once that
+   step is done, half-strength while it's the active one, otherwise a plain
+   hairline. Two flex items of equal width put its centre exactly on the next
+   circle's centre. */
+.studio-steps-node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0.875rem;
+  left: 50%;
+  z-index: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--border-strong);
+}
+
+.studio-steps-node[data-state="done"]::after {
+  background: var(--accent-surface);
+}
+
+.studio-steps-node[data-state="active"]::after {
+  background: color-mix(in oklch, var(--accent) 45%, transparent);
+}
+
+.studio-steps-btn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--bench-subtle);
+}
+
+.studio-steps-btn:disabled {
+  cursor: not-allowed;
+}
+
+.studio-steps-btn:hover:not(:disabled) .studio-steps-circle {
+  border-color: var(--foreground-muted);
+}
+
+.studio-steps-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.studio-filter:focus-visible,
+.studio-dataleaf:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.studio-steps-circle {
+  display: flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--background);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--bench-subtle);
+  transition:
+    background-color var(--duration) var(--ease-out-quart),
+    border-color var(--duration-fast) var(--ease-in-out),
+    color var(--duration-fast) var(--ease-in-out);
+}
+
+.studio-steps-node[data-state="active"] .studio-steps-circle {
+  border-color: var(--foreground);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.studio-steps-node[data-state="done"] .studio-steps-circle {
+  border-color: var(--accent-surface);
+  background: var(--accent-surface);
+  color: var(--foreground);
+}
+
+.studio-steps-node[data-state="blocked"] .studio-steps-circle {
+  border-color: color-mix(in oklch, var(--warning) 55%, var(--border-strong));
+  color: var(--warning);
+}
+
+.studio-steps-node[data-state="attention"] .studio-steps-circle {
+  border-color: var(--destructive);
+  color: var(--destructive);
+}
+
+.studio-steps-btn:disabled .studio-steps-circle {
+  /* Locked stages must stay readable: at 0.42 the label measured 1.8:1. */
+  opacity: 0.72;
+}
+
+.studio-steps-label {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+
+.studio-steps-node[data-state="active"] .studio-steps-label {
+  color: var(--foreground);
+  font-weight: 650;
+}
+
+.studio-steps-node[data-state="done"] .studio-steps-label {
+  color: var(--foreground-muted);
+}
+
+/* ------------------------------------------------------------------ main */
+
+.studio-main {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.studio-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0.1875rem 0.4375rem 0.1875rem 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-ctl);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: var(--foreground-muted);
+  white-space: nowrap;
+}
+
+.studio-tag[data-tone="accent"] {
+  border-color: color-mix(in oklch, var(--accent) 32%, transparent);
+  color: var(--accent-ink);
+}
+
+.studio-tag[data-tone="success"] {
+  border-color: color-mix(in oklch, var(--success) 30%, transparent);
+  color: var(--success);
+}
+
+.studio-tag[data-tone="warning"] {
+  border-color: color-mix(in oklch, var(--warning) 32%, transparent);
+  color: var(--warning);
+}
+
+.studio-tag[data-tone="destructive"] {
+  border-color: color-mix(in oklch, var(--destructive) 34%, transparent);
+  color: var(--destructive);
+}
+
+.studio-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  overflow: auto;
+  padding: 1.25rem 1.375rem 0.75rem;
+  gap: 0.875rem;
+}
+
+.studio-body::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.studio-body::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+  border: 3px solid var(--background);
+}
+
+/* A stage whose whole work surface is one pane fills the frame: the pane
+   absorbs the leftover height and its own inner scroll handles a long list.
+   `min-height: min-content` keeps that from becoming a clip — when the content
+   is taller than the frame the pane grows and the stage scroller (the only
+   scroller, per the contract) takes over, so nothing becomes unreachable. */
+.studio-body > .studio-panel:last-child {
+  flex: 1 1 auto;
+  min-height: min-content;
+}
+
+.studio-body > .studio-split:last-child,
+.studio-body > .studio-editor:last-child {
+  flex: 1 1 auto;
+  min-height: min-content;
+}
+
+/* Each stage renders one `<section>`; when it is the last thing in the body it
+   fills the remaining height, and its trailing pane grows with it, so a stage
+   whose work surface is a single list never stops short and leaves dead
+   ground above the commit bar. `min-height: min-content` keeps that from
+   becoming a clip when the content is taller than the frame. */
+.studio-body > section:last-child {
+  flex: 1 1 auto;
+  min-height: min-content;
+}
+
+.studio-body > section:last-child > .studio-panel:last-child,
+.studio-body > section:last-child > .studio-split:last-child,
+.studio-body > section:last-child > .studio-editor:last-child,
+.studio-body > section:last-child > .studio-editor:last-child > .studio-panel {
+  flex: 1 1 auto;
+  min-height: min-content;
+}
+
+.studio-body > .studio-split:last-child > .studio-panel,
+.studio-body > .studio-editor:last-child > .studio-panel {
+  flex: 1 1 auto;
+  min-height: min-content;
+}
+
+/* ------------------------------------------------------------- stage head */
+
+.studio-intro {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.studio-intro-main {
+  min-width: 0;
+}
+
+.studio-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent-ink);
+}
+
+.studio-intro h2 {
+  font-size: 1.4375rem;
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.0175em;
+}
+
+.studio-intro p {
+  max-width: 82ch;
+  margin-top: 0.4375rem;
+  color: var(--foreground-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.studio-intro-side {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ------------------------------------------------------------- readiness */
+
+.studio-readiness {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5625rem;
+  border-top: 1px solid var(--border);
+  padding: 0.5rem 1.375rem;
+  font-size: 0.875rem;
+  color: var(--foreground-muted);
+}
+
+.studio-readiness[data-tone="accent"],
+.studio-readiness[data-tone="busy"] {
+  color: var(--accent-ink);
+}
+
+.studio-readiness[data-tone="warning"] {
+  color: color-mix(in oklch, var(--warning) 82%, var(--foreground));
+}
+
+.studio-readiness[data-tone="destructive"] {
+  color: color-mix(in oklch, var(--destructive) 82%, var(--foreground));
+}
+
+.studio-readiness[data-tone="success"] {
+  color: var(--success);
+}
+
+/* -------------------------------------------------------------- surfaces */
+
+/* A pane is a working surface and earns a fill; sections sit on the ground. */
+.studio-panel {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pane);
+  background: var(--pane-fill);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.studio-panel-heading {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  padding: 0.625rem 0.75rem;
+}
+
+.studio-panel-heading h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.studio-panel-heading p {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--foreground-muted);
+}
+
+.studio-panel-body {
+  padding: 0.875rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.studio-section-label {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--bench-subtle);
+}
+
+.studio-note {
+  border-left: 2px solid color-mix(in oklch, var(--accent) 55%, transparent);
+  padding-left: 0.8125rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--foreground-muted);
+}
+
+.studio-note strong {
+  color: var(--foreground);
+}
+
+.studio-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-ctl);
+  color: var(--accent-ink);
+}
+
+.studio-icon-xs {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--r-ctl);
+}
+
+/* ----------------------------------------------------- alert / placeholder */
+
+.studio-alert {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-left-width: 2px;
+  border-left-color: var(--border-strong);
+  border-radius: var(--r-surf);
+  padding: 0.5rem 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--foreground-muted);
+}
+
+.studio-alert[data-tone="destructive"] {
+  border-color: color-mix(in oklch, var(--destructive) 26%, transparent);
+  border-left-color: var(--destructive);
+  color: color-mix(in oklch, var(--destructive) 78%, var(--foreground));
+}
+
+.studio-alert[data-tone="warning"] {
+  border-color: color-mix(in oklch, var(--warning) 26%, transparent);
+  border-left-color: var(--warning);
+  color: color-mix(in oklch, var(--warning) 80%, var(--foreground));
+}
+
+.studio-alert[data-tone="success"] {
+  border-color: color-mix(in oklch, var(--success) 26%, transparent);
+  border-left-color: var(--success);
+  color: color-mix(in oklch, var(--success) 80%, var(--foreground));
+}
+
+/* ----------------------------------------------------------------- layout */
+
+.studio-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  align-items: start;
+  gap: 1.125rem;
+}
+
+.studio-editor {
+  display: grid;
+  grid-template-columns: 19rem minmax(0, 1fr);
+  flex: 1;
+  min-height: min(26rem, 52cqh);
+  gap: 1.125rem;
+  align-items: stretch;
+}
+
+.studio-editor-tools {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.875rem;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.studio-editor-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.studio-empty {
+  display: flex;
+  min-height: 12rem;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+}
+
+.studio-empty strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* 30ch broke a one-sentence message into three ragged lines in the middle of
+   a very wide pane. These are single status sentences, not paragraphs, so the
+   measure runs past the usual prose cap to keep them on one line. */
+.studio-empty p {
+  max-width: 90ch;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--foreground-muted);
+}
+
+/* ------------------------------------------------------- workflow pickers */
+
+.studio-silence-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* Cells and container share one hairline: the container paints the border
+   colour and a 1px gap exposes it between cells, so a wrapped 2x2 grid gets
+   both its row and column dividers from one rule instead of per-cell borders
+   that double the outer edge. */
+.studio-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 1px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-surf);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.studio-metric {
+  padding: 0.5rem 0.625rem;
+  min-width: 0;
+  background: var(--pane-fill);
+}
+
+.studio-metric-value {
+  display: block;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-metric-label {
+  display: block;
+  margin-top: 0.1875rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: var(--bench-subtle);
+}
+
+.studio-metric[data-tone="accent"] .studio-metric-value {
+  color: var(--accent-ink);
+}
+
+.studio-metric[data-tone="success"] .studio-metric-value {
+  color: var(--success);
+}
+
+.studio-metric[data-tone="warning"] .studio-metric-value {
+  color: var(--warning);
+}
+
+.studio-metric[data-tone="destructive"] .studio-metric-value {
+  color: var(--destructive);
+}
+
+/* --------------------------------------------------------------- dropzone */
+
+.studio-dropzone {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.625rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-surf);
+  background: color-mix(in oklch, var(--surface) 22%, transparent);
+  padding: 0.625rem;
+  text-align: left;
+  transition:
+    border-color var(--duration-fast) var(--ease-in-out),
+    background-color var(--duration-fast) var(--ease-in-out);
+}
+
+.studio-dropzone[data-active="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.studio-dropzone strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.studio-dropzone span {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--foreground-muted);
+}
+
+/* Bounded list of the paths a batch was built from, under a panel heading. */
+.studio-source-list {
+  display: flex;
+  max-height: 7rem;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+  padding: 0.5rem 0.875rem;
+  font-size: 0.75rem;
+  color: var(--foreground-muted);
+}
+
+.studio-source-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------- data rows */
+
+/* One shared grid so the subtitle list and the audio list align their ID
+   columns, and every data table in the studio reads left-to-right the same
+   way. Row heights mirror `ROW_H` in each stage (48 / 40 px) because the
+   virtual lists scroll by `index * rowHeight`. */
+.studio-rows {
+  display: grid;
+  grid-template-columns: 2.75rem 12rem minmax(0, 1fr) 4rem;
+  align-items: center;
+  column-gap: 0.5rem;
+  padding-inline: 0.75rem;
+}
+
+.studio-rows-index {
+  text-align: right;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--bench-subtle);
+}
+
+.studio-table-heading {
+  flex-shrink: 0;
+  background: color-mix(in oklch, var(--surface) 55%, transparent);
+  color: var(--bench-subtle);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+}
+
+.studio-data-row {
+  transition: background-color var(--duration-fast) var(--ease-in-out);
+}
+
+.studio-data-row:hover {
+  background: color-mix(in oklch, var(--surface) 45%, transparent);
+}
+
+.studio-data-row:focus-within {
+  background: var(--accent-soft);
+}
+
+/* Icon-only action that lives inside a data row (play, stop, delete). */
+.studio-row-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--r-ctl);
+  color: var(--bench-subtle);
+  transition:
+    background-color var(--duration-fast) var(--ease-in-out),
+    color var(--duration-fast) var(--ease-in-out);
+}
+
+.studio-row-action:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--surface) 70%, transparent);
+  color: var(--accent-ink);
+}
+
+.studio-row-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.studio-row-action-destructive:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--destructive) 14%, transparent);
+  color: var(--destructive);
+}
+
+/* ---------------------------------------------------------------- toolbar */
+
+.studio-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.4375rem 0.625rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.studio-search {
+  display: flex;
+  flex: 1;
+  min-width: 10rem;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.75rem;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-ctl);
+  color: var(--bench-subtle);
+  background: color-mix(in oklch, var(--background) 70%, transparent);
+  transition: border-color var(--duration-fast) var(--ease-in-out);
+}
+
+.studio-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.studio-search input {
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  font-size: 0.875rem;
+  color: var(--foreground);
+}
+
+.pack-studio .studio-search input:focus-visible {
+  outline: none;
+}
+
+.studio-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  height: 1.75rem;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-ctl);
+  font-size: 0.875rem;
+  color: var(--foreground-muted);
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) var(--ease-in-out),
+    border-color var(--duration-fast) var(--ease-in-out),
+    background-color var(--duration-fast) var(--ease-in-out);
+}
+
+.studio-filter:hover:not(:disabled) {
+  color: var(--foreground);
+  border-color: var(--border-strong);
+}
+
+.studio-filter[aria-pressed="true"] {
+  color: var(--accent-ink);
+  border-color: color-mix(in oklch, var(--accent) 45%, transparent);
+  background: var(--accent-soft);
+}
+
+.studio-filter:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.studio-filter span {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact native select for the toolbar language pickers. Same shell as
+   `.studio-filter` so the search box, the filter toggle and the language
+   picker read as one group of controls. */
+.studio-select {
+  height: 1.75rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-ctl);
+  background: var(--background);
+  padding-inline: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  transition:
+    border-color var(--duration-fast) var(--ease-in-out),
+    color var(--duration-fast) var(--ease-in-out);
+}
+
+.studio-select:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.studio-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Compact mono input used for ID entry (jump-to-line, unmatched assignment). */
+.studio-input-sm {
+  height: 1.75rem;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-ctl);
+  background: var(--background);
+  padding-inline: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  transition:
+    border-color var(--duration-fast) var(--ease-in-out),
+    box-shadow var(--duration-fast) var(--ease-in-out);
+}
+
+.studio-input-sm:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.studio-input-sm:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.studio-input-sm[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+/* Trailing count in a toolbar or pane heading. */
+.studio-tail {
+  margin-left: auto;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: var(--bench-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+/* -------------------------------------------------------------- segmented */
+
+.studio-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-ctl);
+  background: color-mix(in oklch, var(--background) 70%, transparent);
+  padding: 2px;
+}
+
+.studio-segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  border-radius: 2px;
+  padding: 0.1875rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--foreground-muted);
+  transition:
+    background-color var(--duration-fast) var(--ease-in-out),
+    color var(--duration-fast) var(--ease-in-out);
+}
+
+.studio-segmented
+  button:hover:not(:disabled):not([aria-selected="true"]):not([aria-pressed="true"]):not(
+    [aria-checked="true"]
+  ) {
+  color: var(--foreground);
+}
+
+/* Selected state covers all three ARIA idioms in use: `aria-selected` for
+   disclosure-style tabs, `aria-pressed` for toggles/filters, and
+   `aria-checked` for the strategy radio groups. */
+.studio-segmented button[aria-selected="true"],
+.studio-segmented button[aria-pressed="true"],
+.studio-segmented button[aria-checked="true"] {
+  background: var(--surface);
+  color: var(--accent-ink);
+  box-shadow: 0 1px 2px oklch(0 0 0 / 30%);
+}
+
+.studio-segmented button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.studio-segmented button[aria-selected="true"]:disabled,
+.studio-segmented button[aria-pressed="true"]:disabled,
+.studio-segmented button[aria-checked="true"]:disabled {
+  opacity: 0.65;
+}
+
+.studio-segmented button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.studio-segmented .studio-segmented-count {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+/* -------------------------------------------------------------- issue list */
+
+.studio-issues {
+  display: flex;
+  flex-direction: column;
+}
+
+.studio-issue {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  border-bottom: 1px solid color-mix(in oklch, var(--border) 65%, transparent);
+}
+
+.studio-issue:last-child {
+  border-bottom: 0;
+}
+
+.studio-issue-message {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+
+.studio-issue[data-tone="destructive"] .studio-issue-message {
+  color: color-mix(in oklch, var(--destructive) 78%, var(--foreground));
+}
+
+.studio-issue[data-tone="warning"] .studio-issue-message {
+  color: color-mix(in oklch, var(--warning) 76%, var(--foreground));
+}
+
+.studio-issue[data-tone="muted"] .studio-issue-message {
+  color: var(--foreground-muted);
+}
+
+.studio-issue-path {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: var(--bench-subtle);
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------- data list */
+
+.studio-dataleaf {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-surf);
+  background: color-mix(in oklch, var(--surface) 25%, transparent);
+  padding: 0.5rem 0.625rem;
+  text-align: left;
+  transition:
+    border-color var(--duration-fast) var(--ease-in-out),
+    background-color var(--duration-fast) var(--ease-in-out);
+}
+
+.studio-dataleaf:hover:not(:disabled) {
+  border-color: color-mix(in oklch, var(--accent) 40%, transparent);
+  background: color-mix(in oklch, var(--accent) 5%, transparent);
+}
+
+.studio-dataleaf:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.studio-dataleaf-label {
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--foreground);
+}
+
+/* ------------------------------------------------------------- readout list */
+
+/* The signature alignment: label left, mono value right, hairline between
+   rows. `max-width` keeps a label and its control from drifting apart on a
+   full-width stage. */
+.studio-ro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.4375rem 0;
+  border-top: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+}
+
+.studio-ro:first-child {
+  border-top: 0;
+}
+
+.studio-ro > dt {
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  font-size: 0.875rem;
+  color: var(--foreground-muted);
+  min-width: 0;
+}
+
+.studio-ro > dd {
+  margin: 0;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+  text-align: right;
+}
+
+.studio-ro > dd[data-tone="dim"] {
+  color: var(--bench-subtle);
+}
+
+.studio-ro > dd[data-tone="success"] {
+  color: var(--success);
+}
+
+.studio-ro > dd[data-tone="warning"] {
+  color: var(--warning);
+}
+
+.studio-ro > dd[data-tone="destructive"] {
+  color: var(--destructive);
+}
+
+.studio-ro-list {
+  display: flex;
+  flex-direction: column;
+  max-width: 58rem;
+}
+
+/* ------------------------------------------------------------ preview card */
+
+.studio-preview-cover {
+  aspect-ratio: 460 / 215;
+  width: 100%;
+  border-radius: var(--r-surf);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: color-mix(in oklch, var(--surface) 40%, var(--background));
+}
+
+.studio-preview-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ------------------------------------------------------------- commit bar */
+
+.studio-footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1.375rem 1.125rem;
+}
+
+.studio-next-context {
+  text-align: right;
+  line-height: 1.2;
+}
+
+.studio-next-context p:first-child {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: var(--bench-subtle);
+}
+
+.studio-next-context p:last-child {
+  margin-top: 1px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* ------------------------------------------------------------------ forms */
+
+.pack-studio input:not([type="checkbox"]),
+.pack-studio textarea,
+.pack-studio select {
+  border-radius: var(--r-ctl);
+}
+
+.pack-studio input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+}
+
+.pack-studio input:focus-visible,
+.pack-studio textarea:focus-visible,
+.pack-studio select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pack-studio code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.92em;
+}
+
+.studio-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+
+.studio-field-label {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--foreground);
+}
+
+.studio-field input,
+.studio-field textarea,
+.studio-field select {
+  width: 100%;
+  border: 1px solid var(--input);
+  background: color-mix(in oklch, var(--background) 78%, transparent);
+  padding: 0.4375rem 0.5rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  transition:
+    border-color var(--duration-fast) var(--ease-in-out),
+    box-shadow var(--duration-fast) var(--ease-in-out);
+}
+
+.studio-field input:hover,
+.studio-field textarea:hover,
+.studio-field select:hover {
+  border-color: var(--border-strong);
+}
+
+.studio-field input:focus,
+.studio-field textarea:focus,
+.studio-field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.studio-field input[aria-invalid="true"],
+.studio-field textarea[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+.studio-field p {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--bench-subtle);
+}
+
+/* ------------------------------------------------------------ settings row */
+
+/* Settings card header. Mirrors `.studio-panel-heading`'s typography so a
+   section card and a plain pane read as one family. */
+.studio-settings-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.studio-settings-head h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.studio-settings-head p {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--foreground-muted);
+}
+
+/* Slider readout. Sound and OCR settings show the same number the same way;
+   the accent is reserved for the value the author is currently setting. */
+.studio-setting-value {
+  width: 3.5rem;
+  flex-shrink: 0;
+  text-align: right;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+}
+
+/* Every slider in a settings row is the same width, regardless of its row's
+   label length or which of the three panes it sits in. It used to be
+   `flex-1` (fill whatever the row's `justify-content: space-between` left
+   over after the label), which made sliders drift wider or narrower row to
+   row and panel to panel — inconsistent width read as an unstyled mess, on
+   top of a row wide enough not to wrap looking cramped once the label ate
+   most of that leftover space. A fixed width keeps every slider the same
+   size, and `.studio-setting-row`'s `flex-wrap` still drops the whole
+   label+control pair onto its own line when a long label won't fit next to
+   it, rather than squeezing the slider down to fit. */
+.studio-setting-slider {
+  width: 16rem;
+  flex: none;
+}
+
+/* A readout carrying a derived value beside its raw one (quiet ticks and the
+   seconds they mean) needs the extra room; the mono ramp stays the same. */
+.studio-setting-value[data-derived] {
+  width: auto;
+  white-space: nowrap;
+}
+
+.studio-setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+  padding-top: 0.8125rem;
+  max-width: 58rem;
+}
+
+.studio-setting-row:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.studio-setting-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.studio-setting-label strong {
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--foreground);
+}
+
+.studio-setting-label span {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--foreground-muted);
+}
+
+/* ---------------------------------------------------------- settings grid */
+
+/* Dźwięk, OCR and HOOK stack: one column, three rows. Side-by-side columns
+   gave each pane a third of the width, which is where the cramped rows came
+   from — label and control fighting over ~300px, the slider pinned against
+   the text.
+
+   The **pane** carries the reading-width cap, not the rows inside it. Capping
+   the rows instead is what left the stage looking broken on a wide window:
+   the hairline above each row stopped two thirds of the way across a
+   full-width pane, the enable switch in the pane heading sat far to the right
+   of the controls below it, and the sliders stranded mid-canvas with a band
+   of dead pane to their right.
+
+   `.studio-settings-stage` is where that cap lives — the whole stage, heading
+   included, is one centred column, so the title sits directly above the panes
+   it names. Capping only the grid left the heading and its side badge spanning
+   the full window above a narrower, centred body, which reads as a mistake
+   rather than a layout. */
+.studio-settings-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 58rem;
+  margin-inline: auto;
+}
+
+.studio-settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.studio-settings-body {
+  gap: 0;
+  padding-block: 0.25rem 0.8125rem;
+}
+
+/* The pane is already capped, so a second cap on the row would only pull the
+   control in from the pane's own right edge and truncate the rule above it. */
+.studio-settings-body > .studio-setting-row {
+  padding-block: 0.6875rem;
+  max-width: none;
+}
+
+.studio-settings-body > .studio-setting-row:first-of-type {
+  border-top: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+  padding-top: 0.6875rem;
+}
+
+/* Rows carry their own rule and padding, so the body spends no gap; anything
+   that is not a row (a disabled notice, HOOK's strategy picker) has to supply
+   the same breathing room itself. */
+.studio-settings-body > p,
+.studio-settings-body > .studio-field {
+  padding-block: 0.625rem;
+}
+
+.studio-strategy {
+  border-top: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+  padding-top: 0.75rem;
+  margin-top: 0.4375rem;
+  gap: 0.5rem;
+}
+
+/* ------------------------------------------------------------- validation */
+
+.studio-report {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-surf);
+  padding: 0.625rem 0.75rem;
+}
+
+.studio-report[data-tone="success"] {
+  border-color: color-mix(in oklch, var(--success) 35%, transparent);
+  background: color-mix(in oklch, var(--success) 8%, transparent);
+}
+
+.studio-report[data-tone="warning"] {
+  border-color: color-mix(in oklch, var(--warning) 35%, transparent);
+  background: color-mix(in oklch, var(--warning) 8%, transparent);
+}
+
+.studio-report[data-tone="destructive"] {
+  border-color: color-mix(in oklch, var(--destructive) 35%, transparent);
+  background: color-mix(in oklch, var(--destructive) 8%, transparent);
+}
+
+.studio-report-headline {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.studio-report[data-tone="success"] .studio-report-headline {
+  color: var(--success);
+}
+
+.studio-report[data-tone="warning"] .studio-report-headline {
+  color: var(--warning);
+}
+
+.studio-report[data-tone="destructive"] .studio-report-headline {
+  color: var(--destructive);
+}
+
+/* --------------------------------------------------------------- checklist */
+
+/* An artefact list reads like every other readout on the bench: name on the
+   left behind its lamp, mono measurement on the right. The lamp carries the
+   state, so the name never has to say "brak" twice. */
+.studio-checklist {
+  display: flex;
+  flex-direction: column;
+}
+
+.studio-checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid color-mix(in oklch, var(--border) 65%, transparent);
+}
+
+.studio-checklist-item:first-child {
+  border-top: none;
+}
+
+.studio-checklist-label {
+  min-width: 0;
+  flex: 1;
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--foreground);
+}
+
+.studio-checklist-item[data-ok="false"] .studio-checklist-label {
+  color: var(--foreground-muted);
+}
+
+.studio-checklist-value {
+  flex-shrink: 0;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--bench-subtle);
+}
+
+/* ------------------------------------------------------------- responsive */
+
+/* Everything here is a container query measured against the studio itself,
+   because it sits inside the app chrome and the optional Now-Playing rail
+   changes its available width without the viewport moving. */
+
+@container (max-width: 1180px) {
+  .studio-split {
+    grid-template-columns: minmax(0, 1fr) 17.5rem;
+  }
+  .studio-editor {
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+  }
+  .studio-rows {
+    grid-template-columns: 2.75rem 9rem minmax(0, 1fr) 4rem;
+  }
+}
+
+@container (max-width: 1020px) {
+  .studio-body {
+    padding: 1.25rem;
+  }
+  .studio-steps-track {
+    padding-inline: 1.25rem;
+  }
+  .studio-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-editor {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+  .studio-editor-tools {
+    overflow: visible;
+  }
+  .studio-editor-content {
+    min-height: min(22.5rem, 52cqh);
+    flex-shrink: 0;
+  }
+}
+
+@container (max-width: 860px) {
+  .studio-footer {
+    padding-inline: 1.125rem;
+  }
+  .studio-readiness {
+    padding-inline: 1.125rem;
+  }
+  .studio-steps-label {
+    display: none;
+  }
+  .studio-steps-circle {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.875rem;
+  }
+  .studio-steps-node:not(:last-child)::after {
+    top: 0.875rem;
+  }
+  .studio-rows {
+    grid-template-columns: 2.75rem minmax(0, 1fr) 4rem;
+  }
+  .studio-rows-id {
+    display: none;
+  }
+  .studio-next-context {
+    display: none;
+  }
+}
+
+@container (max-height: 660px) {
+  .studio-body {
+    padding-block: 1rem;
+    gap: 0.875rem;
+  }
+  .studio-intro h2 {
+    font-size: 1.3125rem;
+  }
+  .studio-intro p {
+    max-width: none;
+  }
+  .studio-editor {
+    min-height: min(18rem, 40cqh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-data-row,
+  .studio-steps-circle,
+  .studio-meter > span {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------- audio stage (pen pass)
+
+   The mapping options and the silence switch share one panel: the mapping is
+   a two-stop segmented control with a one-line description under it, and the
+   silence switch lives below a hairline in the same body. One decision, one
+   panel — the previous pair of stacked panels repeated the same heading
+   grammar twice for controls the author sets together. */
+
+.studio-mapping-head {
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.studio-mapping-head h3 {
+  flex: 1 0 auto;
+}
+
+.studio-mapping-body {
+  gap: 0.625rem;
+}
+
+.studio-mapping-seg {
+  align-self: flex-start;
+}
+
+.studio-mapping-seg button {
+  gap: 0.3125rem;
+}
+
+.studio-mapping-silence {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.625rem;
+}
+
+/* The unmatched leaf reads as a row of the readout list it extends, not a
+   boxed alert: no fill, no rounded frame, just the hairline it sits under. */
+.studio-leaf-quiet {
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+  background: transparent;
+  padding-inline: 0;
+}
+
+.studio-leaf-quiet:hover:not(:disabled) {
+  border-top-color: color-mix(in oklch, var(--accent) 40%, transparent);
+  background: transparent;
+}
+
+/* The import-progress band above the table: accent ink on the accent wash,
+   same grammar as the pen design's TranscodeProgress row. */
+.studio-progress-label {
+  color: var(--accent-ink);
+}
+
+/* A playing clip row: the bench's "this row is live" state. Accent-washed
+   ground, volume glyph in the status column, filled stop button. */
+.studio-row-playing {
+  background: var(--accent-soft);
+}
+
+.studio-row-playing:hover {
+  background: var(--accent-soft);
+}
+
+.studio-playing-glyph {
+  color: var(--accent-ink);
+}
+
+.studio-row-playing .studio-row-action-destructive {
+  color: var(--bench-subtle);
+}
+
+.studio-row-playing-btn {
+  background: var(--accent-surface);
+  color: var(--foreground);
+}
+
+/* ------------------------------------------------------- stage: workspace */
+
+/* Picking the project folder is the only thing this stage asks for, so the
+   card sits in the middle of an otherwise empty bench rather than in the
+   top-left corner where a pane would normally start. */
+.studio-pick-center {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.studio-pick {
+  display: flex;
+  width: 100%;
+  max-width: 47.5rem;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pane);
+  background: var(--pane-fill);
+}
+
+.studio-pick-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.625rem 1.625rem 1.125rem;
+  text-align: center;
+}
+
+.studio-pick-glyph {
+  display: flex;
+  width: 3.25rem;
+  height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-surf);
+  background: var(--surface);
+  color: var(--foreground-muted);
+}
+
+.studio-pick-head h3 {
+  font-size: 1.1875rem;
+  font-weight: 680;
+  letter-spacing: -0.021em;
+  color: var(--foreground);
+}
+
+.studio-pick-head p {
+  max-width: 35rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--bench-subtle);
+}
+
+.studio-pick-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 1.625rem 1.375rem;
+}
+
+/* Path field + its picker on one line. The field has no leading icon and only
+   horizontal padding, so the hairline reads as the control's whole frame
+   instead of a sliver around a floating icon. */
+.studio-pick-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.375rem;
+}
+
+.studio-path {
+  flex: 1;
+  min-width: 0;
+  height: 2.25rem;
+  border: 1px solid var(--input);
+  border-radius: var(--r-ctl);
+  background: color-mix(in oklch, var(--background) 78%, transparent);
+  padding: 0 0.5rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  line-height: 2.25rem;
+  color: var(--foreground);
+  transition:
+    border-color var(--duration-fast) var(--ease-in-out),
+    box-shadow var(--duration-fast) var(--ease-in-out);
+}
+
+.studio-path:hover {
+  border-color: var(--border-strong);
+}
+
+.studio-path:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+/* ----------------------------------------------------------- panel glyph */
+
+/* A pane whose subject has an identity (a settings section, a source kind)
+   leads with a tile; a plain pane does not, so the tile stays a signal. */
+.studio-panel-glyph {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-surf);
+  background: color-mix(in oklch, var(--surface) 70%, transparent);
+  color: var(--foreground-muted);
+}
+
+.studio-panel-glyph[data-on="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* A section the pack actually overrides is ringed: the switch says what the
+   author set, the ring says which of the three panes is live at a glance. */
+.studio-panel[data-on="true"] {
+  border-color: var(--accent-ring, color-mix(in oklch, var(--accent) 45%, transparent));
+}
+
+/* A rail pane stacking a button, a segment and a paste box packs tighter than
+   a form pane — its controls are one gesture, not three fields. */
+.studio-panel-body-dense {
+  gap: 0.625rem;
+}
+
+/* The paste surface: recessed to the ground so it reads as an input well, and
+   mono because what goes in it is data, not prose. */
+.studio-paste {
+  width: 100%;
+  min-height: 5.5rem;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: var(--r-ctl);
+  background: color-mix(in oklch, var(--background) 82%, transparent);
+  padding: 0.5625rem 0.6875rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--foreground);
+}
+
+.studio-paste::placeholder {
+  color: var(--bench-subtle);
+}
+
+.studio-paste:hover {
+  border-color: var(--border-strong);
+}
+
+.studio-paste:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+/* ------------------------------------------------------------- sub-card */
+
+/* A repeated unit inside a pane (a requirement, the save destination). It
+   sinks to the ground so the pane fill still reads as the surface it sits on,
+   instead of stacking a second card on a card. */
+.studio-subcard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-surf);
+  background: color-mix(in oklch, var(--background) 82%, transparent);
+  padding: 0.625rem 0.75rem;
+}
+
+/* ------------------------------------------------------------ id readout */
+
+.studio-idbar {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+}
+
+.studio-idbar-value {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  color: var(--foreground-muted);
+}
+
+/* ------------------------------------------------------------ build file */
+
+.studio-file-glyph {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-surf);
+  background: var(--surface);
+  color: var(--foreground-muted);
+}
+
+.studio-file-name {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+}
+
+.studio-file-meta {
+  margin-top: 0.1875rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: var(--bench-subtle);
+}
+
+.studio-checksum {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  color: var(--bench-subtle);
+}
+
+/* A report headline that carries a second line stops centring on the glyph. */
+.studio-report-headline:has(> div) {
+  align-items: flex-start;
+}
+
+/* ------------------------------------------------------------ crop stage */
+
+/* The crop pane is the picture: the canvas takes the body and the zoom rail
+   becomes the pane's footer, ruled off like every other control strip. */
+.studio-crop-stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.studio-crop-zoom {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding: 0.75rem 0.9375rem;
+  color: var(--foreground-muted);
+}
+
+.studio-crop-readout {
+  width: 3rem;
+  flex-shrink: 0;
+  text-align: right;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground-muted);
+}
+
+/* ------------------------------------------------------------------ tips */
+
+.studio-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.studio-tips > li {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--foreground-muted);
+}
+
+/* --------------------------------------------------- warnings acceptance */
+
+/* Taking responsibility for the warnings is a commitment, so the row turns
+   the success colour once the author has made it — not the warning colour,
+   which would keep flagging a decision they already took. */
+.studio-ack {
+  display: flex;
+  align-items: center;
+  gap: 0.6875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-surf);
+  padding: 0.5625rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--foreground-muted);
+  cursor: pointer;
+}
+
+.studio-ack[data-on="true"] {
+  border-color: color-mix(in oklch, var(--success) 40%, transparent);
+  background: color-mix(in oklch, var(--success) 8%, transparent);
+  color: color-mix(in oklch, var(--success) 80%, var(--foreground));
+}
+
+/* ------------------------------------------------------- audio: coverage */
+
+.studio-coverage {
+  display: flex;
+  min-width: 8rem;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.studio-coverage-value {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+
+.studio-coverage-value[data-tone="success"] {
+  color: var(--success);
+}
+
+.studio-coverage .studio-meter {
+  width: 3.5rem;
+  margin-top: 0;
+}
+
+/* The import band spans the pane above the table it is filling. */
+.studio-progress-band {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 0.375rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--accent-soft);
+  padding: 0.625rem 0.9375rem;
+}

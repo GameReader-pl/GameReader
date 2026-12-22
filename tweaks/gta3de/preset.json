@@ -1,0 +1,49 @@
+{
+  "rois": [
+    {
+      "name": "subtitle-bottom",
+      "rect": {
+        "x": 0.21222410865874364,
+        "y": 0.7935187944706867,
+        "width": 0.5755517826825127,
+        "height": 0.2064812055293133
+      },
+      "geometry": {
+        "mode": "anchored",
+        "reference": {
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      "preprocessing": [
+        {
+          "kind": "grayscale"
+        }
+      ],
+      "signal_detection": {
+        "signals": [
+          {
+            "color": [
+              255,
+              255,
+              255
+            ],
+            "tolerance": 5
+          }
+        ],
+        "combinator": "all",
+        "min_signal_pixels": 50
+      },
+      "center_line_filter": {
+        "bands": [
+          {
+            "start_ratio": 0.45,
+            "width_ratio": 0.1,
+            "enabled": true
+          }
+        ]
+      },
+      "strip_speaker_prefix": false
+    }
+  ]
+}

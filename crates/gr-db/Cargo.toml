@@ -1,0 +1,38 @@
+[package]
+name = "gr-db"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait = "0.1.89"
+# The legacy store's lock primitive. `fs4` uses the same OS lock the
+# SurrealKV engines use (`flock` / `LockFileEx`), so a running old GameReader
+# refuses the reset instead of being raced.
+fs4 = "1.1.0"
+gr-core = { path = "../gr-core", version = "0.1.0" }
+# Bundled SQLite keeps the user's machine free of a system SQLite dependency
+# and gives the same version on Windows, macOS, Linux and SteamOS.
+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+time = { version = "0.3", features = ["formatting", "macros", "parsing"] }
+# Only the sync queue/oneshot and the blocking join used by the dedicated
+# SQLite worker. The app already runs Tokio; this does not add a runtime.
+tokio = { version = "1", default-features = false, features = ["rt", "sync"] }
+tracing = { workspace = true }
+uuid = { version = "1", features = ["v4"] }
+
+[features]
+# `open_memory` and the fixture mutation API are test-only. No engine feature
+# is pulled into the production binary.
+test-utils = []
+
+[dev-dependencies]
+gr-db = { path = ".", features = ["test-utils"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tempfile = "3"

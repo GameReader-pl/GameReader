@@ -1,0 +1,14 @@
+{
+  "sound": {
+    "playback_speed": 1.0,
+    "adaptive_speed": true,
+    "max_catch_up_speed": 1.3
+  },
+  "ocr": {
+    "capture_interval": 250,
+    "adaptive_capture": true,
+    "backoff_after_quiet_ticks": 12,
+    "backoff_max_interval_ms": 500,
+    "match_strategy": "wholetext"
+  }
+}

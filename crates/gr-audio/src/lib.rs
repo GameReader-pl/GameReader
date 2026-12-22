@@ -1,0 +1,21 @@
+mod audio_thread;
+mod decode;
+mod ducking_policy;
+mod engine;
+mod noop_ducking;
+mod output_devices;
+mod output_preference;
+mod output_router;
+mod routed_source;
+mod sonic;
+mod stretch_source;
+mod tempo;
+
+pub use decode::decode_clip;
+pub use engine::RodioAudioEngine;
+pub use noop_ducking::NoopAudioDucking;
+pub use output_devices::output_devices;
+pub use output_preference::OutputPreference;
+pub use output_router::{OutputRouter, OUTPUT_CHECK_INTERVAL};
+pub use sonic::SonicStream;
+pub use stretch_source::{PcmClip, StretchHandle, StretchSource};

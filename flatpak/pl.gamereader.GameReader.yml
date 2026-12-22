@@ -1,0 +1,139 @@
+app-id: pl.gamereader.GameReader
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: GameReader
+
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  - org.freedesktop.Sdk.Extension.node22
+  - org.freedesktop.Sdk.Extension.llvm22
+
+finish-args:
+  # WebKitGTK and GL rendering. The app prefers Wayland for its main window.
+  - --share=ipc
+  - --socket=wayland
+  # The external overlay is an X11 override-redirect window. On Wayland it
+  # runs on XWayland, so the sandbox must expose the X11 socket even when
+  # Wayland is available. `fallback-x11` is deliberately not used: Flatpak
+  # withholds it whenever Wayland is available, which made the overlay
+  # unreachable in the Wayland Flatpak. The capability gate still requires a
+  # real, authenticated X11 connection before claiming the overlay is usable.
+  - --socket=x11
+  - --device=dri
+  # Voice playback through the host audio server. Audio ducking is disabled
+  # on Linux by the backend capability report, so this is playback only.
+  - --socket=pulseaudio
+  # Repository catalog refresh and voice-pack downloads. Remove this if a
+  # future build is intentionally offline-only.
+  - --share=network
+  # ScreenCast source selection and the PipeWire remote file descriptor.
+  - --talk-name=org.freedesktop.portal.Desktop
+  # Notifications, and the tray item (StatusNotifierItem) when the desktop has a
+  # tray host. The tray claims no bus name of its own, so no `--own-name`.
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/node22/bin:/usr/lib/sdk/llvm22/bin
+  # Host -> sandbox passthrough for the two knobs on the release cargo command.
+  # Both are optional; the command's inline defaults (`-j 1`, thin LTO) are the
+  # shipped configuration, so a local `flatpak-builder` run and a Flathub build
+  # never set them. The Flatpak build workflow sets
+  # `GR_CARGO_LTO=false` for its on-demand packaging validation.
+  secret-env:
+    - GR_CARGO_JOBS
+    - GR_CARGO_LTO
+  build-args:
+    # The release `target/` tree is by far the most expensive build output
+    # (~840 vendored crates plus the final link). Bind-mount it from the host
+    # so it survives flatpak-builder's build-dir cleanup and CI can cache it.
+    # `type: dir` sources are never cached by flatpak-builder, so without this
+    # every run rebuilds the whole graph. The host directory must exist;
+    # `docs/linux.md` and the Flatpak build workflow both create it.
+    - --bind-mount=/run/build/cargo-target=/tmp/gamereader-flatpak-cargo-target
+  env:
+    CARGO_HOME: /run/build/gamereader/cargo
+    CARGO_NET_OFFLINE: 'true'
+    # Kept outside the source copy for the same reason as the bind mount.
+    CARGO_TARGET_DIR: /run/build/cargo-target
+    LIBCLANG_PATH: /usr/lib/sdk/llvm22/lib
+    npm_config_cache: /run/build/gamereader/flatpak-node/npm-cache
+    npm_config_offline: 'true'
+
+modules:
+  - name: gamereader
+    buildsystem: simple
+    build-commands:
+      # JS dependencies are the checked-in package-lock.json graph, restored
+      # from the generated npm cache. The SvelteKit output is embedded by
+      # tauri-build when cargo compiles the app.
+      - npm ci --offline --ignore-scripts --no-audit --no-fund
+      # Generates .svelte-kit/tsconfig.json, which tsconfig.json extends; the
+      # repository's other build paths run it before vite as well.
+      - npm exec -- svelte-kit sync
+      - npm run build
+
+      # Rust dependencies are vendored by flatpak/cargo-sources.json into
+      # $CARGO_HOME/vendor; no registry or git access is available here.
+      # A fresh checkout and the vendor extraction stamp every file with the
+      # current time, so normalizing only the vendored crates keeps Cargo from
+      # treating the whole registry as modified on every run.
+      #
+      # Native modules are deliberately NOT normalized. Cargo's
+      # `rerun-if-changed` and CMake compare mtimes; zeroing `modules/MNN` and
+      # `modules/libopus` would let a changed native source look older than a
+      # restored object in the bind-mounted target tree, silently reusing stale
+      # MNN/libopus code. They keep their checkout/update mtimes so the native
+      # build reruns (a local incremental run still reuses unchanged objects
+      # through CMake's own dependency check).
+      - find cargo/vendor -exec touch -h -d @0 {} + 2>/dev/null || true
+
+      # One Cargo job keeps small crates from overlapping, thin LTO keeps the
+      # final link small, and 16 codegen units stop the largest native/OCR and
+      # application crates from using the whole ~8 GB CI runner.
+      # `GR_CARGO_JOBS` / `GR_CARGO_LTO` are optional overrides; the inline
+      # defaults below are the configuration the bundle ships with.
+      #
+      # `tauri/custom-protocol` is what `tauri build` enables. Without it Tauri
+      # compiles in development mode (`cfg(dev)`): the frontend is not embedded
+      # and the window loads `devUrl` (http://localhost:1420), so the page never
+      # loads and the hidden window is never revealed.
+      - |
+        if [ "${GR_CARGO_LTO:-thin}" = thin ]; then
+          lto='--config profile.release.lto="thin"'
+        else
+          lto='--config profile.release.lto=false'
+        fi
+        cargo build --release --locked --offline -p gr-tauri \
+          --features tauri/custom-protocol \
+          -j "${GR_CARGO_JOBS:-1}" $lto \
+          --config 'profile.release.codegen-units=16'
+
+      # `cargo build` names the artifact after the package; Tauri's
+      # `mainBinaryName` only applies to the Tauri bundler, which the Flatpak
+      # manifest does not run. Install the Cargo artifact under the app name.
+      - install -Dm755 "${CARGO_TARGET_DIR}/release/gr-tauri" /app/bin/GameReader
+
+      # Tauri resolves its resource directory to /app/lib/<binary-name> on
+      # Linux; the OCR models and SFX are loaded from there at runtime.
+      - install -d /app/lib/GameReader/ocr-models /app/lib/GameReader/sfx
+      - cp -r resources/ocr-models/. /app/lib/GameReader/ocr-models/
+      - cp -r resources/sfx/. /app/lib/GameReader/sfx/
+
+      - install -Dm644 flatpak/pl.gamereader.GameReader.desktop /app/share/applications/pl.gamereader.GameReader.desktop
+      - install -Dm644 flatpak/pl.gamereader.GameReader.metainfo.xml /app/share/metainfo/pl.gamereader.GameReader.metainfo.xml
+      - install -Dm644 flatpak/icons/pl.gamereader.GameReader.png /app/share/icons/hicolor/256x256/apps/pl.gamereader.GameReader.png
+      - install -Dm644 LICENSE /app/share/licenses/pl.gamereader.GameReader/LICENSE
+      - install -Dm644 crates/gr-rapidfuzz/LICENSE-MIT /app/share/licenses/pl.gamereader.GameReader/rapidfuzz/LICENSE-MIT
+      - install -Dm644 modules/libopus/COPYING /app/share/licenses/pl.gamereader.GameReader/libopus/COPYING
+      - install -Dm644 modules/MNN/LICENSE.txt /app/share/licenses/pl.gamereader.GameReader/MNN/LICENSE.txt
+      - install -Dm644 resources/legal_notice.txt /app/share/licenses/pl.gamereader.GameReader/legal_notice.txt
+
+    sources:
+      # Local checkout. Flathub submissions should replace this with a pinned
+      # git source; the manifest stays buildable offline either way.
+      - type: dir
+        path: ..
+      - cargo-sources.json
+      - node-sources.json

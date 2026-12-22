@@ -1,0 +1,25 @@
+[package]
+name = "gr-hook-injector-core"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+# Hand-rolled same-arch injection needs the Win32 unsafe; the dll-syringe crate is
+# nightly-only (`#![feature(...)]`) so it can't be used on this stable toolchain. Because
+# the injector is bitness-matched to the target, injection is the simple case (no WOW64
+# cross-arch PE parsing), so the hand-rolled path is small and dependency-light.
+[lints.clippy]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "deny", priority = -1 }
+style = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+
+[lints.rust]
+unsafe_code = "allow"
+missing_debug_implementations = "allow"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+gr-hook-ipc = { version = "0.1.0", path = "../gr-hook-ipc" }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_Threading", "Win32_System_Memory", "Win32_System_LibraryLoader", "Win32_System_Diagnostics_Debug", "Win32_System_Diagnostics_ToolHelp"] }

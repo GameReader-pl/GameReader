@@ -1,0 +1,70 @@
+DOKUMENTACJA PRAWNO-TECHNICZNA
+
+OŚWIADCZENIE O WYŁĄCZENIU ODPOWIEDZIALNOŚCI
+CYWILNEJ I RYZYKU TECHNICZNYM
+Wymagane obligatoryjne zapoznanie przed inicjalnym uruchomieniem oprogramowania
+
+Zważywszy, że oprogramowanie „GameReader” stanowi projekt o publicznie dostępnym kodzie źródłowym, udostępniany bezpłatnie do użytku niekomercyjnego na licencji PolyForm Noncommercial 1.0.0, niniejszym
+sporządza się niniejsze Oświadczenie w celu jednoznacznego określenia granic odpowiedzialności
+prawnej twórców oraz ryzyk spoczywających bezpośrednio na użytkowniku końcowym.
+
+§ 1. STATUS PRAWNY I STAN OPROGRAMOWANIA
+1. Oprogramowanie GameReader (zwane dalej „Programem”) udostępniane jest w stanie, w jakim się
+znajduje („as is”). Głównym założeniem dystrybucji publicznej jest jawność kodu źródłowego oraz brak
+jakichkolwiek opłat z tytułu jego użytkowania w celach niekomercyjnych.
+2. Twórcy, programiści oraz podmioty utrzymujące repozytorium kodu nie udzielają żadnych
+gwarancji – ani wyraźnych, ani dorozumianych – w zakresie prawidłowości działania Programu, jego
+bezbłędności, stabilności, a także przydatności do jakichkolwiek celów zamierzonych przez użytkownika.
+
+§ 2. SPECYFIKACJA METOD TECHNOLOGICZNYCH
+Użytkownik przyjmuje do wiadomości i w pełni akceptuje fakt, iż Program w celu realizacji swoich
+funkcji technicznych (w tym automatycznej agregacji danych wizualnych) wykorzystuje metody
+operacyjne o wysokim stopniu ingerencji w środowisko uruchomieniowe, polegające na:
+• Analizie optycznej (OCR): Ciągłym, zautomatyzowanym skanowaniu oraz przetwarzaniu zawartości
+ekranu (obszaru roboczego) w celu ekstrakcji znaków tekstowych bezpośrednio z interfejsu
+graficznego uruchomionych procesów.
+• Przechwytywaniu wywołań systemowych (tzw. Hooking / Injection): Technicznej modyfikacji
+strumienia wykonawczego, wstrzykiwaniu kodu lub podpinaniu się pod procesy systemowe oraz
+procesy oprogramowania stron trzecich (w szczególności gier komputerowych) w celu bezpośredniej
+ekstrakcji generowanych komunikatów.
+
+§ 3. RYZYKO SANKCJI I BLOKAD KONT (KLAUZULA ANTI-CHEAT)
+1. Użytkownik oświadcza, że jest w pełni świadomy, iż współczesne oprogramowanie rozrywkowe
+(gry wideo, w szczególności gry wieloosobowe typu online) chronione jest przez zautomatyzowane
+systemy bezpieczeństwa i wykrywania modyfikacji (tzw. systemy anti-cheat, w tym m.in. Vanguard, Easy
+Anti-Cheat, BattlEye, Ricochet i pokrewne).
+
+Dokumentacja prawno-techniczna: GameReader Core
+
+Strona 1
+
+2. Z uwagi na jawną strukturę kodu źródłowego Programu oraz specyfikę metod opisanych w § 2
+(użycie hooków oraz mechanizmów injection), systemy anti-cheat mogą w sposób zautomatyzowany
+sklasyfikować działanie Programu jako niedozwoloną ingerencję, naruszenie warunków licencyjnych gry
+(ToS / EULA producenta gry) lub oprogramowanie wspomagające (cheat).
+
+§ 4. CAŁKOWITE WYŁĄCZENIE ODPOWIEDZIALNOŚCI (UŻYTEK NA WŁASNE
+RYZYKO)
+Użytkownik uruchamia i eksploatuje Program wyłącznie na własną odpowiedzialność i na
+własne ryzyko (proprio periculo). Twórcy, współautorzy oraz dystrybutorzy kodu źródłowego
+nie ponoszą żadnej odpowiedzialności cywilnej, karnej ani odszkodowawczej za jakiekolwiek
+skutki wywołane działaniem Programu. Wyłączenie to obejmuje w szczególności: nałożenie
+stałych bądź czasowych blokad kont użytkownika (bany), zawieszenie profili w usługach stron
+trzecich, bezpowrotną utratę dóbr cyfrowych, walut wirtualnych oraz przedmiotów w grach, a
+także wszelkie inne sankcje dyscyplinarne nałożone przez wydawców gier.
+
+§ 5. BRAK ZOBOWIĄZAŃ DO ZACHOWANIA NIEWYKRYWALNOŚCI
+Twórcy Programu nie zobowiązują się do modyfikowania kodu w celu omijania systemów
+zabezpieczeń stron trzecich ani do zapewnienia jakiejkolwiek formy niewykrywalności Programu. Każda
+aktualizacja oprogramowania zewnętrznego (gry wideo) może natychmiastowo doprowadzić do wykrycia
+Programu, co stanowi naturalne ryzyko techniczne, które użytkownik w całości przyjmuje na siebie.
+
+Zgoda i Aktywacja: Wybór opcji „Akceptuję i Uruchom” podczas pierwszego włączenia aplikacji stanowi prawnie
+wiążące oświadczenie wiedzy i woli. Użytkownik potwierdza, że zapoznał się z powyższymi rygorami prawnotechnicznymi, rozumie mechanizmy działania hooków oraz OCR i zrzeka się wszelkich roszczeń w stosunku do
+twórców projektu.
+
+Dokumentacja prawno-techniczna: GameReader Core
+
+Strona 2
+
+

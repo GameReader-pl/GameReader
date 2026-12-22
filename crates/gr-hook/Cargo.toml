@@ -1,0 +1,43 @@
+[package]
+name = "gr-hook"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+# The host adapter is mostly safe (tokio pipes, zip, process spawning), but Windows process
+# discovery + arch detection needs a little Win32 unsafe, so we allow it here while keeping
+# the clippy gates. The real implementation is Windows-only; other platforms get a stub.
+[lints.clippy]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "deny", priority = -1 }
+style = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+
+[lints.rust]
+unsafe_code = "allow"
+missing_debug_implementations = "warn"
+
+[dependencies]
+async-trait = "0.1.89"
+blake3 = "1"
+gr-core = { version = "0.1.0", path = "../gr-core" }
+gr-hook-ipc = { version = "0.1.0", path = "../gr-hook-ipc" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+specta = { version = "=2.0.0-rc.25", features = ["derive"] }
+# The provider's cooperative-stop signal is cross-platform; the Windows block below adds the
+# runtime/net features on top (Cargo unions them).
+tokio = { version = "1", features = ["sync"] }
+tracing = { workspace = true }
+zip = { version = "9.1.0", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+tokio = { version = "1", features = ["rt", "net", "io-util", "process", "macros", "time"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_System_Registry", "Win32_System_Threading", "Win32_System_SystemInformation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_SystemServices"] }

@@ -1,0 +1,10 @@
+[submodule "modules/rapidfuzz-cpp"]
+	path = modules/rapidfuzz-cpp
+	url = https://github.com/rapidfuzz/rapidfuzz-cpp
+[submodule "modules/libopus"]
+	path = modules/libopus
+	url = https://github.com/xiph/opus
+[submodule "modules/MNN"]
+	path = modules/MNN
+	url = https://github.com/alibaba/MNN
+	shallow = true

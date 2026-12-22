@@ -1,0 +1,16 @@
+[package]
+name = "gr-overlay"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[dependencies]
+gr-core = { version = "0.1.0", path = "../gr-core" }
+tokio = { version = "1", features = ["rt", "sync", "time"] }
+tracing = { workspace = true }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "test-util", "time"] }

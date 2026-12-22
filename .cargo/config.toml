@@ -1,0 +1,37 @@
+# MNN builds with the static CRT (/MT) on Windows — `gr-ocr-mnn/build.rs` sets
+# `MNN_WIN_RUNTIME_MT=ON` to force it, and the prebuilt MNN that `ocr-rs` pulls
+# in is built that way too. Link the whole MSVC build against the static CRT so
+# Rust std, mimalloc (the global allocator), and MNN all agree — otherwise
+# mimalloc's /MD objects clash with MNN's /MT ones (LNK2038). The desktop binary
+# links the rlib into a single exe, so there is no cross-DLL CRT boundary.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]
+
+# Deep unoptimised test/worker stacks (OCR and database startup paths) overflow
+# the 2 MiB default stack of a test thread. `RUST_MIN_STACK` sets the stack of
+# every `std::thread` spawn, which includes libtest's per-test threads. A value
+# already exported in the shell wins (`force` is off).
+[env]
+RUST_MIN_STACK = "8388608"
+
+# Incremental compilation is disabled for every profile so the `target/` tree
+# stays bounded. `dev`/`test` would otherwise cache a per-crate `incremental/`
+# tree (often 5–10× the on-disk size of the actual artifacts) and quickly
+# exhaust tens of GB on a large workspace like this one. `release`/`bench`/
+# `doc` are off by default in Cargo, but are pinned here explicitly so a future
+# profile override or `CARGO_INCREMENTAL=1` shell export cannot silently
+# re-enable them.
+[profile.dev]
+incremental = false
+
+[profile.test]
+incremental = false
+
+[profile.bench]
+incremental = false
+
+[profile.release]
+incremental = false
+
+[profile.doc]
+incremental = false

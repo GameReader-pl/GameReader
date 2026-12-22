@@ -1,0 +1,37 @@
+.DS_Store
+node_modules
+/coverage/
+/build
+/.svelte-kit
+/package
+.env
+.env.*
+!.env.example
+*.key
+*.pfx
+*.p12
+/latest.json
+desktop.ini
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+.vscode
+.github/skills
+.github/prompts
+
+# Cargo workspace
+/target
+/crates/**/target
+
+# Bundled resources are tracked (ocr-models, sound). These are local-only: scratch test
+# audio, and any hand-downloaded ffmpeg tree — ffmpeg is no longer a dependency (the
+# symphonia + rubato + gr-opus pipeline replaced it) and must never be bundled.
+/resources/test-fixtures/
+/resources/ffmpeg*
+
+tmp
+
+coverage
+
+# Local SonarQube scanner reports and working files
+/.sonar/
+/.scannerwork/

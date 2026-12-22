@@ -1,0 +1,28 @@
+[package]
+name = "gr-hook-plugins-core"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+# Plugin-side helpers + the declare_plugin! macro. The macro expands `abi_stable` glue
+# (export_root_module / from_value) in the *plugin* crate, but this crate also touches
+# sabi types, so we allow the macro-generated unsafe while keeping the clippy gates.
+[lints.clippy]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "deny", priority = -1 }
+style = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+
+[lints.rust]
+unsafe_code = "allow"
+missing_debug_implementations = "allow"
+
+[dependencies]
+gr-hook-abi = { path = "../gr-hook-abi", version = "0.1.0" }
+
+# The cfg(windows) `ue4` adapter page-walks game memory (VirtualQuery) to discover UE4's
+# GObjects/GNames; `unity_mono` finds the Mono module's exports (LibraryLoader). Pinned to
+# the version gr-hook-runtime-core uses.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_LibraryLoader", "Win32_System_Memory"] }

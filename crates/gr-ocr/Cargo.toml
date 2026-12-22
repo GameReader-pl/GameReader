@@ -1,0 +1,55 @@
+[package]
+name = "gr-ocr"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+publish = false
+
+[dependencies]
+async-trait = "0.1.89"
+gr-core = { version = "0.1.0", path = "../gr-core" }
+gr-rapidfuzz = { path = "../gr-rapidfuzz", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png"] }
+imageproc = { version = "0.27", default-features = false }
+parking_lot = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+specta = { version = "=2.0.0-rc.25", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "macros", "time"] }
+tracing = { workspace = true }
+uuid = { version = "1", features = ["v4"] }
+gr-ocr-engine = { version = "0.1.0", path = "../gr-ocr-engine", features = [
+    "mnn",
+], optional = true }
+sysinfo = { version = "0.32", optional = true }
+
+[features]
+# Compiles the real OCR engine in. Named `mnn` for continuity with `gr-tauri`'s
+# `default = ["mnn"]` and the example's `required-features`; without it the
+# crate still builds and its tests run against the mock detector/recognizer.
+mnn = ["dep:gr-ocr-engine", "dep:sysinfo"]
+
+[dev-dependencies]
+png = "0.17"
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["registry"] }
+
+[[example]]
+name = "ocr_bench"
+required-features = ["mnn"]
+
+# Diagnostics behind the gate tolerances. `crop_probe` needs the real detector to
+# produce real crops; `ink_probe` reads raw ROIs and needs no models.
+[[example]]
+name = "crop_probe"
+required-features = ["mnn"]
+
+[[example]]
+name = "preset_probe"
+required-features = ["mnn"]
+
+[[test]]
+name = "crop_signature_real_crops"
+required-features = ["mnn"]
+
+[lints]
+workspace = true

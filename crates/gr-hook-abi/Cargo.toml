@@ -1,0 +1,23 @@
+[package]
+name = "gr-hook-abi"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+# Not `workspace = true`: abi_stable's derive/sabi_trait macros expand to `unsafe impl`s in
+# this crate, which the workspace `unsafe_code = "deny"` lint would reject. We keep the same
+# clippy gates but allow the (macro-generated) unsafe and the many generated types' missing
+# Debug impls.
+[lints.clippy]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "deny", priority = -1 }
+style = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+
+[lints.rust]
+unsafe_code = "allow"
+missing_debug_implementations = "allow"
+
+[dependencies]
+abi_stable = "0.11"

@@ -1,0 +1,35 @@
+name: Dependency audit
+
+# Catch advisories published after the last PR, even on a quiet branch.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    uses: ./.github/workflows/rust-quality.yml
+
+  frontend:
+    name: Bun and npm advisories
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: "1.4.4"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Audit the Windows lockfile
+        run: bun audit --audit-level=high
+      - name: Audit the Flatpak lockfile
+        if: "!cancelled()"
+        run: npm audit --audit-level=high

@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://gamereader.app/schemas/voice-packs-1.0.0.json",
+  "title": "GameReader voice_packs entry (v1.0.0)",
+  "description": "Items schema for the `voice_packs` array of `index.json`.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version",
+    "download_url",
+    "file_size_bytes",
+    "checksum",
+    "tts_engine",
+    "cover_url"
+  ],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "description": "semver" },
+    "download_url": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "file_size_bytes": { "type": "integer", "minimum": 0 },
+    "checksum": { "type": "string", "description": "blake3 hex digest of the .zip" },
+    "description": { "type": "string" },
+    "published_at": { "type": "string" },
+    "min_app_version": { "type": "string", "description": "semver" },
+    "tts_engine": { "type": "string", "minLength": 1 },
+    "author": { "type": "string" },
+    "locale": { "type": "string", "description": "BCP-47, e.g. pl-PL", "minLength": 1 },
+    "tts_voice": { "type": "string" },
+    "has_preset": { "type": "boolean", "default": false },
+    "has_plugin": { "type": "boolean", "default": false },
+    "cover_url": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+        }
+      }
+    }
+  }
+}

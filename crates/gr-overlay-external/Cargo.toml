@@ -1,0 +1,44 @@
+[package]
+name = "gr-overlay-external"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[dependencies]
+gr-core = { version = "0.1.0", path = "../gr-core" }
+tracing = { workspace = true }
+egui = "0.36"
+egui-winit = { version = "0.36", default-features = false }
+egui_glow = { version = "0.36", default-features = false }
+glow = "0.17"
+winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11", "wayland"] }
+glutin = "0.32"
+glutin-winit = "0.5"
+crossbeam-channel = "0.5"
+
+[dev-dependencies]
+# `examples/overlay_smoke.rs` only.
+tracing-subscriber = "0.3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Direct X11 is needed for two things winit does not expose together:
+# override-redirect creation avoids WM focus stealing, and re-raising keeps
+# the override-redirect window above a game that raises its own window later.
+x11rb = "0.13"
+
+[target.'cfg(windows)'.dependencies]
+# Direct Win32 is unavoidable here: the overlay needs click-through without
+# `set_cursor_hittest(false)` (which sets `WS_EX_LAYERED` but never the layered
+# attributes that make such a window composite at all), plus the DWM
+# blur-behind region that per-pixel alpha depends on.
+# See `window::install_hittest_subclass` and `window::arm_blur_behind`.
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[lints]
+workspace = true

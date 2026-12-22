@@ -1,0 +1,19 @@
+[package]
+name = "gr-os"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+publish = false
+
+[dependencies]
+gr-core = { version = "0.1.0", path = "../gr-core" }
+gr-ocr = { version = "0.1.0", path = "../gr-ocr" }
+
+[target.'cfg(windows)'.dependencies]
+gr-os-windows = { version = "0.1.0", path = "../gr-os-windows" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gr-os-linux = { version = "0.1.0", path = "../gr-os-linux" }
+
+[lints]
+workspace = true

@@ -1,0 +1,17 @@
+[package]
+name = "gr-rapidfuzz"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+description = "Pure-Rust port of vendored rapidfuzz-cpp v3.3.3 (fuzz scorers and edit distances)"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+
+[features]
+benches = []

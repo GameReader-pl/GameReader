@@ -1,0 +1,25 @@
+{
+  "rois": [
+    {
+      "name": "all",
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "geometry": {
+        "mode": "anchored",
+        "reference": {
+          "width": 1000,
+          "height": 160
+        }
+      },
+      "preprocessing": [],
+      "signal_detection": null,
+      "center_line_filter": null,
+      "strip_speaker_prefix": false,
+      "multi_line": null
+    }
+  ]
+}

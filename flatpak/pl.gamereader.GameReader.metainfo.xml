@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>pl.gamereader.GameReader</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>PolyForm-Noncommercial-1.0.0</project_license>
+  <name>GameReader</name>
+  <summary>Reads game subtitles aloud</summary>
+  <description>
+    <p>
+      GameReader reads subtitles from a running game and plays matching voice
+      clips, so dialogue stays audible while the game audio is quiet or the
+      player relies on subtitles.
+    </p>
+    <p>
+      On Linux, subtitle capture uses the desktop portal ScreenCast source
+      selected by the user and runs the OCR pipeline locally. Game hooks are
+      not part of the Linux build.
+    </p>
+  </description>
+  <launchable type="desktop-id">pl.gamereader.GameReader.desktop</launchable>
+  <url type="homepage">https://gamereader.pl</url>
+  <developer id="pl.gamereader">
+    <name>GameReader.pl</name>
+  </developer>
+  <categories>
+    <category>Utility</category>
+    <category>AudioVideo</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+</component>

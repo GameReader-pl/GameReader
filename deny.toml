@@ -1,0 +1,92 @@
+[graph]
+all-features = false
+
+[advisories]
+yanked = "warn"
+# Unmaintained/unsound advisories below are transitive dependencies of Tauri 2
+# (Linux WebKit2GTK via gtk-rs, glib-macros via proc-macro-error) or of tauri-specta (paste). No safe upgrade is available;
+# they only affect Linux GTK builds / specta dev-time codegen and are tracked
+# upstream. Re-evaluate on the next Tauri or tauri-specta major.
+# RUSTSEC-2023-0071 (rsa Marvin Attack timing sidechannel) is an optional
+# dependency of sqlx-mysql/postgres tls crates. We only build the sqlite
+# feature, so rsa is never linked into our binary; sqlx uses it solely for
+# password authentication which we do not exercise. False-positive safe for
+# this workspace.
+# RUSTSEC-2024-0014 (generational-arena unmaintained) is a transitive
+# dependency of abi_stable, which the gr-hook subsystem uses for the
+# stable plugin ABI. The advisory itself says "no safe upgrade is
+# available" — abi_stable has not been updated to a non-archived
+# alternative. Re-evaluate if/when abi_stable moves off generational-arena.
+# RUSTSEC-2025-0141 (Bincode unmaintained) is transitive via zvariant/zbus
+# (Linux D-Bus stack pulled in by Tauri 2). `cargo audit` treats this as a
+# non-blocking warning; `cargo deny check` defaults unmaintained advisories
+# to error, so it needs an explicit entry here too. No safe upgrade path
+# from this workspace; tracked upstream in the zbus dependency chain.
+# RUSTSEC-2026-0370/0371/0372: zvariant, zbus_names and zvariant_derive were
+# folded into zbus 6. Tauri's Linux D-Bus dependencies still require zbus 5;
+# migration must happen upstream. Re-evaluate on Tauri dependency updates.
+ignore = [
+    "RUSTSEC-2026-0370",
+    "RUSTSEC-2026-0371",
+    "RUSTSEC-2026-0372",
+    "RUSTSEC-2023-0071",
+    "RUSTSEC-2024-0014",
+    "RUSTSEC-2024-0411",
+    "RUSTSEC-2024-0412",
+    "RUSTSEC-2024-0413",
+    "RUSTSEC-2024-0414",
+    "RUSTSEC-2024-0415",
+    "RUSTSEC-2024-0416",
+    "RUSTSEC-2024-0417",
+    "RUSTSEC-2024-0418",
+    "RUSTSEC-2024-0419",
+    "RUSTSEC-2024-0420",
+    "RUSTSEC-2024-0436",
+    "RUSTSEC-2024-0370",
+    "RUSTSEC-2025-0141",
+]
+
+[licenses]
+allow = [
+    # This workspace's own license (every first-party crate and package.json).
+    "PolyForm-Noncommercial-1.0.0",
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-3-Clause",
+    "BSD-2-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "CC0-1.0",
+    "Zlib",
+    "MPL-2.0",
+    "NCSA",
+    "CDLA-Permissive-2.0",
+    # SIL Open Font License + Ubuntu Font License: transitive via
+    # epaint_default_fonts <- egui <- gr-overlay-external (bundled default
+    # UI font for the egui overlay). Older epaint_default_fonts versions
+    # expressed UFL-1.0 as a LicenseRef- form since it had no SPDX id yet;
+    # current versions use the now-registered "Ubuntu-font-1.0" id. Both
+    # kept so either egui version resolves cleanly.
+    "OFL-1.1",
+    "LicenseRef-UFL-1.0",
+    "Ubuntu-font-1.0",
+    # The Unlicense: used by small utility crates (e.g. byteorder, memchr).
+    "Unlicense",
+]
+confidence-threshold = 0.8
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Internal workspace crates (gr-core, gr-ocr, ...) are referenced via
+# `path = "../..."` without a version pin, which cargo-deny otherwise flags
+# as an external wildcard dependency. This only relaxes that for path deps —
+# real registry wildcards ("*") are still denied.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+# allow-git = ["https://github.com/tauri-apps/tauri"]

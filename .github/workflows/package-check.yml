@@ -1,0 +1,82 @@
+name: Package check
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+# The caller supplies no secrets. This workflow has no publication step.
+jobs:
+  flatpak:
+    uses: ./.github/workflows/flatpak-build.yml
+    with:
+      tag: v${{ inputs.version }}
+
+  windows:
+    name: EXE and MSIX
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - uses: ./.github/actions/build-windows
+        with:
+          tag: v${{ inputs.version }}
+          rehearsal: "true"
+
+      - name: Sign the test installer
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ runner.temp }}/ci.key
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        run: |
+          bun run tauri bundle --bundles nsis --config crates/gr-tauri/tauri.release.conf.json
+          if ($LASTEXITCODE) { throw 'NSIS packaging failed.' }
+          Copy-Item "$env:RUNNER_TEMP/ci.key.pub" target/release/bundle/ci.pub
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rehearsal-windows
+          path: |
+            target/release/bundle/nsis/GameReader_*_x64-setup.exe
+            target/release/bundle/nsis/GameReader_*_x64-setup.exe.sig
+            target/release/bundle/msi/GameReader.msix
+            target/release/bundle/ci.pub
+          if-no-files-found: error
+          retention-days: 1
+
+  verify:
+    name: Verify packages and update manifest
+    needs: [windows, flatpak]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: rehearsal-windows
+          path: packages
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: gamereader-flatpak
+          path: packages
+      - run: sudo apt-get update && sudo apt-get install -y minisign
+      - shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          ./bin/set-test-updater-key.ps1 -PublicKey packages/ci.pub
+          ./bin/publish-release.ps1 -Version $env:VERSION
+      - name: Verify SHA-256 digests
+        working-directory: packages/release
+        run: sha256sum --check SHA256SUMS

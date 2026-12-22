@@ -1,0 +1,95 @@
+[package]
+name = "gr-tauri"
+version = "2.1.0"
+description = "GameReader plays voice clips matched to game subtitles."
+authors = ["GameReader.pl"]
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+default-run = "gr-tauri"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "gr_tauri_lib"
+# Desktop-only: the `gr-tauri` bin links this as an rlib and nothing else consumes it. The
+# stock Tauri template also lists `staticlib`/`cdylib` for the iOS/Android entry points —
+# on this target they only cost link time and disk (a 710 MB `gr_tauri_lib.lib` plus a
+# `gr_tauri_lib.dll`, relinked under fat LTO on every release build) and ship nothing.
+# Restore both if mobile is ever targeted.
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+gr-core = { path = "../gr-core", version = "0.1.0" }
+gr-db = { path = "../gr-db", version = "0.1.0" }
+gr-devtools = { path = "../gr-devtools", version = "0.1.0" }
+gr-library = { path = "../gr-library", version = "0.1.0" }
+gr-logging = { path = "../gr-logging", version = "0.1.0" }
+gr-repository = { path = "../gr-repository", version = "0.1.0" }
+reqwest = { version = "0.13.4", default-features = false, features = ["rustls"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+fs4 = { version = "1", features = ["sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+blake3 = "1"
+tracing = { workspace = true }
+specta = "=2.0.0-rc.25"
+specta-typescript = "0.0.12"
+tauri-specta = { version = "=2.0.0-rc.25", features = ["derive", "typescript"] }
+gr-update = { version = "0.1.0", path = "../gr-update" }
+gr-session = { version = "0.1.0", path = "../gr-session" }
+gr-audio = { version = "0.1.0", path = "../gr-audio" }
+gr-ocr = { version = "0.1.0", path = "../gr-ocr" }
+gr-hook = { version = "0.1.0", path = "../gr-hook" }
+gr-os = { version = "0.1.0", path = "../gr-os" }
+gr-overlay = { version = "0.1.0", path = "../gr-overlay" }
+gr-overlay-external = { version = "0.1.0", path = "../gr-overlay-external" }
+base64 = "0.23"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+parking_lot = "0.12"
+tokio = { version = "1", features = ["sync", "rt-multi-thread", "time"] }
+async-trait = { workspace = true }
+rodio = { version = "0.22.2", default-features = false, features = ["playback", "vorbis"] }
+mimalloc = "0.1.52"
+# `extended` exposes mi_collect / mi_option_set for forcing page return on stop.
+libmimalloc-sys = { version = "0.1.49", features = ["extended"] }
+tauri-plugin-global-shortcut = "2.4.1"
+gr-opus = { version = "0.1.0", path = "../gr-opus" }
+zip = { version = "9.1.0", default-features = false, features = ["deflate"] }
+rayon = "1"
+crossbeam-channel = "0.5.16"
+
+[target.'cfg(windows)'.dependencies]
+tauri-plugin-updater = "2.14.1"
+tempfile = "3"
+
+# Tauri's tray is left out on Linux: its backend there loads
+# `libayatana-appindicator`, which needs the GPL-3.0-only `libayatana-indicator`.
+# Linux publishes the tray through `gr-os` instead. Enabling `tauri/tray-icon`
+# for Linux would bring that library back.
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+tauri = { version = "2", features = ["protocol-asset", "tray-icon"] }
+
+[features]
+default = ["mnn"]
+mnn = ["gr-ocr/mnn"]
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+gr-repository = { path = "../gr-repository", version = "0.1.0" }
+gr-db = { path = "../gr-db", version = "0.1.0", features = ["test-utils"] }
+tauri = { version = "2", features = ["test"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
+tempfile = "3"
+blake3 = "1"

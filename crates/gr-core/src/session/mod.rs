@@ -1,0 +1,27 @@
+mod audio_clip;
+mod audio_ducking;
+mod audio_engine;
+mod detected_subtitle;
+mod detection_sink;
+mod loaded_voice_pack;
+mod session_error;
+mod session_event_sink;
+mod session_id;
+mod session_status;
+mod subtitle_provider;
+mod subtitle_source;
+mod voice_pack_loader;
+
+pub use audio_clip::AudioClip;
+pub use audio_ducking::{AudioDucking, DuckingScope};
+pub use audio_engine::{AudioEngine, PlaybackInfo};
+pub use detected_subtitle::DetectedSubtitle;
+pub use detection_sink::DetectionSink;
+pub use loaded_voice_pack::LoadedVoicePack;
+pub use session_error::SessionError;
+pub use session_event_sink::SessionEventSink;
+pub use session_id::SessionId;
+pub use session_status::SessionStatus;
+pub use subtitle_provider::SubtitleProvider;
+pub use subtitle_source::SubtitleSource;
+pub use voice_pack_loader::VoicePackLoader;

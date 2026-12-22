@@ -1,0 +1,31 @@
+[package]
+name = "gr-devtools"
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+gr-core = { path = "../gr-core", version = "0.1.0" }
+blake3 = "1"
+infer = "0.22.0"
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+specta = { version = "=2.0.0-rc.25", features = ["derive", "uuid", "semver"] }
+tracing = { workspace = true }
+zip = { version = "9.1.0", default-features = false, features = ["deflate", "time"] }
+time = { version = "0.3", features = ["std"] }
+uuid = { version = "1", features = ["v4"] }
+# `opt-simd-sse`/`opt-simd-avx` turn on symphonia-core's SIMD sample
+# conversion — they are not in symphonia's default feature set, so the
+# scalar paths were being used on the transcode hot path for no reason.
+symphonia = { version = "0.6.1", default-features = false, features = ["ogg", "vorbis", "wav", "mp3", "flac", "isomp4", "aac", "pcm", "opt-simd-sse", "opt-simd-avx"] }
+gr-opus = { version = "0.1.0", path = "../gr-opus" }
+rubato = "5.0.1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+
+[dev-dependencies]
+tempfile = "3"
