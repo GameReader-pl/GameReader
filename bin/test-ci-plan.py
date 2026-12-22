@@ -10,6 +10,12 @@ plan = runpy.run_path(str(Path(__file__).with_name("ci-plan.py")))["plan"]
 class SelectionTests(unittest.TestCase):
     def test_pull_requests(self):
         cases = {
+            ("bun.lock", "flatpak/node-sources.json", "package-lock.json"): ("frontend", False, True),
+            ("package-lock.json",): ("frontend", False, True),
+            ("package.json", "bun.lock", "src/app.css"): ("frontend", False, True),
+            ("static/icon.svg", "vite.config.js", "vitest.config.ts"): ("frontend", False, False),
+            ("flatpak/node-sources.json", "flatpak/cargo-sources.json"): ("full", True, True),
+            ("package.json", "crates/gr-core/src/lib.rs"): ("full", True, True),
             ("README.md",): ("docs", False, False),
             ("docs/a file.MD", "crates/gr-update/AGENTS.md"): ("docs", False, False),
             ("CHANGELOG.md",): ("docs", False, True),

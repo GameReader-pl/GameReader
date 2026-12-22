@@ -38,13 +38,15 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: python3 bin/ci-plan.py >> "$GITHUB_OUTPUT"
 
-      - name: Check Flatpak inputs
-        if: steps.scope.outputs.suite == 'full'
-        run: |
-          python3 bin/check-flatpak-sources.py
-          python3 bin/check-flatpak-cache.py
+      - name: Check offline dependency sources
+        if: steps.scope.outputs.suite == 'full' || steps.scope.outputs.suite == 'frontend'
+        run: python3 bin/check-flatpak-sources.py
 
-      - name: Validate release inputs before starting native builds
+      - name: Check Flatpak native cache
+        if: steps.scope.outputs.suite == 'full'
+        run: python3 bin/check-flatpak-cache.py
+
+      - name: Validate release inputs
         if: steps.scope.outputs.validate == 'true'
         id: version
         shell: pwsh
