@@ -41,7 +41,7 @@ stay code-free.
   the GPL-3.0-only `libayatana-indicator`. Event callbacks run on the tray
   thread and must hand work to the main thread without calling back into the
   tray. Linux CI runs `tests/tray_status_notifier.rs` with `--include-ignored`
-  inside `dbus-run-session` on every PR. It checks registration, icon bytes,
+  inside `dbus-run-session` on native and full PRs. It checks registration, icon bytes,
   activation, menu state and tooltip.
 - `src/shortcuts/` — XDG `GlobalShortcuts` backend. `mod.rs` owns the
   long-lived worker handle; `accelerator.rs` maps persisted Tauri accelerators

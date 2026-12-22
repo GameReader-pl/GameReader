@@ -63,7 +63,7 @@ declarations and test files are excluded. Keep the global minimum at **80% for
 statements, branches, functions and lines**. Do not exclude application code or
 add coverage-ignore comments to meet the gate. Add regression tests instead.
 
-Every pull request runs `.github/workflows/frontend-quality.yml` as independent
+Frontend and full PRs run `.github/workflows/frontend-quality.yml` as independent
 `static`, `test` and `build` jobs. Static runs format, lint and type-check.
 The single `test` job runs the whole suite with
 `--pool=vmThreads --maxWorkers=2` on the 2-vCPU runner; Vitest's default there

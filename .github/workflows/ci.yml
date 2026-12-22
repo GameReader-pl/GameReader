@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
+      suite: ${{ steps.scope.outputs.suite }}
       packages: ${{ steps.scope.outputs.packages }}
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -28,14 +29,23 @@ jobs:
           # The PR merge commit and its parents include the base SHA.
           fetch-depth: 2
 
-      - name: Decide whether to rehearse packaging
+      - name: Test CI selection rules
+        run: python3 -B bin/test-ci-plan.py
+
+      - name: Select checks for this change
         id: scope
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: python3 bin/ci-plan.py >> "$GITHUB_OUTPUT"
 
+      - name: Check Flatpak inputs
+        if: steps.scope.outputs.suite == 'full'
+        run: |
+          python3 bin/check-flatpak-sources.py
+          python3 bin/check-flatpak-cache.py
+
       - name: Validate release inputs before starting native builds
-        if: steps.scope.outputs.packages == 'true'
+        if: steps.scope.outputs.validate == 'true'
         id: version
         shell: pwsh
         run: |
@@ -45,6 +55,7 @@ jobs:
           "version=$version" >> $env:GITHUB_OUTPUT
 
       - name: Validate GitHub Actions workflows
+        if: steps.scope.outputs.suite == 'full'
         run: |
           archive="$RUNNER_TEMP/actionlint.tar.gz"
           curl --retry 3 -fsSL https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$archive"
@@ -54,17 +65,27 @@ jobs:
           "$RUNNER_TEMP/actionlint"
 
   frontend:
+    needs: plan
+    if: needs.plan.outputs.suite == 'full' || needs.plan.outputs.suite == 'frontend'
     uses: ./.github/workflows/frontend-quality.yml
 
   rust:
+    needs: plan
+    if: needs.plan.outputs.suite == 'full' || needs.plan.outputs.suite == 'native'
     uses: ./.github/workflows/rust-quality.yml
 
   linux:
     needs: [plan, frontend, rust]
+    if: >-
+      !cancelled() && needs.rust.result == 'success' &&
+      (needs.frontend.result == 'success' || needs.plan.outputs.suite == 'native')
     uses: ./.github/workflows/linux-quality.yml
 
   windows:
     needs: [plan, frontend, rust]
+    if: >-
+      !cancelled() && needs.rust.result == 'success' &&
+      (needs.frontend.result == 'success' || needs.plan.outputs.suite == 'native')
     uses: ./.github/workflows/windows-quality.yml
 
   packages:
@@ -81,7 +102,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Require frontend, Rust and both platform test suites
+      - name: Check all planned job results
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |
@@ -89,9 +110,17 @@ jobs:
           import json, os, sys
           jobs = json.loads(os.environ["RESULTS"])
           plan = jobs["plan"]["outputs"]
-          expected = dict.fromkeys(("plan", "frontend", "rust", "linux", "windows"), "success")
-          # A failed plan has no outputs; it already fails the gate on its own.
-          expected["packages"] = "skipped" if plan.get("packages") == "false" else "success"
+          suite = plan.get("suite")
+          if suite not in ("docs", "frontend", "native", "full") or plan.get("packages") not in ("true", "false"):
+              sys.exit("Invalid or missing CI plan")
+          expected = dict.fromkeys(jobs, "skipped")
+          expected["plan"] = "success"
+          if suite in ("frontend", "full"):
+              expected["frontend"] = "success"
+          if suite in ("native", "full"):
+              expected.update(rust="success", linux="success", windows="success")
+          if plan["packages"] == "true":
+              expected["packages"] = "success"
           actual = {job: data["result"] for job, data in jobs.items()}
           for job, result in actual.items():
               print(f"{job}: {result} (expected {expected[job]})")
