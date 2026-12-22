@@ -112,7 +112,9 @@ version, a valid installer signature and verified checksums.
    `Naprawione` and `Bezpieczeństwo`. Write Polish bullets for players that say
    what changed and any action needed. The updater displays plain text, so avoid
    inline Markdown and links. Keep previous sections intact.
-2. Merge and pick the tested commit. Check out that commit locally to run
+2. Run `pwsh -File bin/check-release.ps1 -Tag v2.1.1 -UpdateVersion` locally.
+   Commit the Tauri, Cargo and npm version changes with the changelog.
+   After merging, check out the tested commit and run
    `pwsh -File bin/check-release.ps1 -Tag v2.1.1`. The check is read-only.
    The stable version must increase and fit the [MSI version fields](https://learn.microsoft.com/en-us/windows/win32/msi/productversion).
 3. Tag exactly the reviewed commit. Replace the sample version and SHA.
@@ -127,12 +129,10 @@ version, a valid installer signature and verified checksums.
    and download `latest.json` anonymously after publication. Submit the MSIX
    separately through Partner Center.
 
-The tag supplies the release version. Both runners use `check-release.ps1 -Stamp`
-in disposable checkouts to update Tauri, Cargo, npm and Sonar metadata. The title
-bar reads the Tauri version. The Store identity adds a fourth component of zero.
-The checked-in development version stays synchronized across files and may lag
-behind releases. To reproduce a release locally, use a fresh clone at the tag
-and run the same stamp command before building.
+The release tag, newest numbered changelog entry and checked-in versions must
+agree. CI checks them before building and leaves the checkout unchanged. A local
+build from the same commit shows the same version in the title bar. The Store
+package adds a fourth component of zero.
 
 ## Contents of one release
 

@@ -7,6 +7,10 @@
 
 use super::noise_cost::is_slip;
 
+/// Agreeing text long enough that no other line is likely to share it all.
+/// Below it a line has to agree to its last word.
+pub(super) const MIN_SHARED_CHARS: usize = 40;
+
 /// Alignments of a prefix of the reading with a prefix of the line, by what
 /// happened so far to the current word of the line. One flag per variant.
 #[derive(Clone, Copy, Default, PartialEq)]
@@ -66,11 +70,16 @@ pub(super) fn says_the_same(reading: &[char], line: &[char]) -> bool {
 
 /// Like [`says_the_same`], but one side may go on after the other ends. A
 /// reading may stop in the middle of a word, because the line may still be
-/// appearing; the line has to end where a word of the reading ends.
+/// appearing. The line has to end where a word of the reading ends, unless it
+/// has [`MIN_SHARED_CHARS`]: packs exported with a length limit cut long texts
+/// inside a word ("pożyczki al" for "pożyczki albo..."). A number is never cut.
 pub(super) fn opens_the_same(reading: &[char], line: &[char]) -> bool {
     align(reading, line, |read, states| {
-        let line_is_over = states[line.len()].next_word() != States::default()
-            && reading.get(read).is_none_or(|&ch| ch == ' ');
+        let line_may_end_here = match reading.get(read) {
+            None | Some(' ') => true,
+            Some(next) => line.len() >= MIN_SHARED_CHARS && !next.is_numeric(),
+        };
+        let line_is_over = line_may_end_here && states[line.len()].next_word() != States::default();
         let reading_is_over =
             read == reading.len() && states.iter().any(|&reached| reached != States::default());
         line_is_over || reading_is_over
@@ -184,6 +193,10 @@ mod tests {
         assert!(!opens("to pewnie maszt radiowy", "to pewn"));
         assert!(!opens("nie wiem gdzie jest", "nie powiem"));
         assert!(!opens("mam trzy", "mam cztery dni"));
+
+        let line = "spotkamy się dziś wieczorem w hotelu na rogu w pokoju 1";
+        assert!(opens(&format!("{line} albo w barze"), line));
+        assert!(!opens(&format!("{line}2 albo w barze"), line));
     }
 
     #[test]

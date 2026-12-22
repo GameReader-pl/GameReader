@@ -38,7 +38,6 @@ GENERATED_SOURCES = {"flatpak/node-sources.json", "flatpak/cargo-sources.json"}
 # Files that declare the app version, checked by bin/check-release.ps1.
 VERSION_FILES = JS_DEPENDENCIES | {
     "CHANGELOG.md", "Cargo.lock", "crates/gr-tauri/Cargo.toml",
-    "sonar-backend.properties", "sonar-project.properties",
 }
 
 

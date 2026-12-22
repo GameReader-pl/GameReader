@@ -53,10 +53,7 @@ jobs:
       # `gr-tauri`'s build script validates the platform config's
       # `bundle.resources`; `tauri.windows.conf.json` points at
       # `target/hook-resources/hook/`, so the directory must exist before any
-      # clippy/test compile. Build the debug machinery exactly like
-      # `bin/sonar-scan.ps1`; the release variant is only needed for bundles.
-      # The previous two-job Windows gate failed here because nothing staged
-      # this resource.
+      # clippy/test compile. Only installer builds need release resources.
       - name: Stage hook runtime and injector resources
         run: cargo run -p xtask --locked -- build-hook
 

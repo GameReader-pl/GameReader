@@ -31,7 +31,3 @@ vite.config.ts.timestamp-*
 tmp
 
 coverage
-
-# Local SonarQube scanner reports and working files
-/.sonar/
-/.scannerwork/

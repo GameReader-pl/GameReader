@@ -38,12 +38,12 @@ jobs:
           submodules: recursive
           persist-credentials: false
 
-      - name: Apply the release version
+      - name: Verify the checked-in release version
         if: inputs.tag
         shell: pwsh
         env:
           TAG: ${{ inputs.tag }}
-        run: ./bin/check-release.ps1 -Tag $env:TAG -Stamp
+        run: ./bin/check-release.ps1 -Tag $env:TAG
 
       # Validate the fixed packaging mode before anything restores a cache key,
       # so a typo cannot warm an unused entry.

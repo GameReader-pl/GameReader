@@ -5,11 +5,8 @@
 //! still have to agree, and there have to be enough of them that no other line
 //! is likely to share them all.
 
-use super::word_check::says_the_same;
+use super::word_check::{says_the_same, MIN_SHARED_CHARS};
 
-/// Shortest text both sides must share. Shorter lines often differ by a word
-/// on purpose: "Co robisz?" and "Co ty robisz?".
-const MIN_SHARED_CHARS: usize = 40;
 /// Shortest run that may be lost inside a line. Keeps "nie" from disappearing
 /// unnoticed. At either end a short word does get lost: the detector's box
 /// starts too late and "11 lipca" is read as "lipca".
@@ -26,6 +23,8 @@ pub(super) fn differs_by_a_fragment(reading: &[char], line: &[char]) -> bool {
     } else {
         (reading, line)
     };
+    // Shorter lines often differ by a word on purpose: "Co robisz?" and
+    // "Co ty robisz?".
     if short.len() < MIN_SHARED_CHARS {
         return false;
     }
