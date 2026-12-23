@@ -2,9 +2,11 @@
 
 ## [Niewydane]
 
+## [2.1.2] - 2026-12-23
+
 ### Naprawione
 
-- Długie kwestie, których tekst w paczce jest ucięty w ostatnim słowie lub liczbie, nie są już pomijane w trybie dopasowania „Rozmyte (cały tekst)”.
+- Część napisów była pomijana i nie odtwarzało się dla nich nagranie.
 
 ## [2.1.1] - 2026-12-22
 
@@ -12,5 +14,6 @@
 
 - To pierwsze wydanie GameReadera z publicznie dostępnym kodem źródłowym. Od teraz będziemy tu opisywać zmiany w kolejnych wersjach.
 
-[Niewydane]: https://github.com/GameReader-pl/GameReader/compare/v2.1.1...HEAD
+[Niewydane]: https://github.com/GameReader-pl/GameReader/compare/v2.1.2...HEAD
+[2.1.2]: https://github.com/GameReader-pl/GameReader/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/GameReader-pl/GameReader/releases/tag/v2.1.1
