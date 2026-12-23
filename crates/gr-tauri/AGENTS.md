@@ -206,7 +206,7 @@ The overlay `tauri.microsoftstore.conf.json` for Store builds switches the targe
 }
 ```
 
-The package version is the tagged build's `tauri.conf.json` version with `.0` appended. The script extracts the MSI to an absolute path, checks the payload and repacks it as `GameReader.msix` in the same `bundle/msi/` folder. Release attaches it as `GameReader_<version>_x64-store-unsigned.msix`. Submit it as an MSIX in Partner Center for Store signing. Keep the publisher `CN=E84C5F0E-170E-4F6D-9975-959C44724B64` aligned with the Store identity.
+The package version is the tagged build's `tauri.conf.json` version with `.0` appended. The script extracts the MSI to an absolute path, checks the payload and repacks it as `GameReader.msix` in the same `bundle/msi/` folder. Release attaches it as `GameReader_<version>_x64-store-unsigned.msix`. Submit it as an MSIX in Partner Center for Store signing. The manifest must match Partner Center's Product identity exactly, or the upload is rejected: package name `GameReader.pl.GameReader`, publisher `CN=E84C5F0E-170E-4F6D-9975-959C44724B64`, publisher display name `GameReader.pl` and the reserved app name `GameReader`. The tiles are drawn from the square app icon `crates/gr-tauri/icons/icon.png`; the wordmark logos would be squashed.
 
 At runtime the packaged app has package identity, which changes where it may keep files: see `src/app_storage.rs`. The hook runtime and injector are copied out of `WindowsApps` before injection and the default library/database live in `LocalState`, otherwise injection fails with `remote LoadLibraryW returned NULL` and the game cannot load the pack's plugin.
 

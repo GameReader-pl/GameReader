@@ -97,7 +97,7 @@ try {
     '<BlockMap/>' | Set-Content store/AppxBlockMap.xml
     @"
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">
-  <Identity Name="pl.gamereader" ProcessorArchitecture="x64" Version="$version.0" />
+  <Identity Name="GameReader.pl.GameReader" ProcessorArchitecture="x64" Version="$version.0" />
   <Applications><Application Executable="GameReader.exe" /></Applications>
 </Package>
 "@ | Set-Content store/AppxManifest.xml

@@ -102,7 +102,7 @@ foreach ($resource in @(
 # The Windows runner has System.Drawing even without ImageMagick.
 New-Item -ItemType Directory -Path $assets -Force | Out-Null
 Add-Type -AssemblyName System.Drawing
-$logo = [Drawing.Image]::FromFile((Resolve-Path 'resources/png/logo2.png').Path)
+$logo = [Drawing.Image]::FromFile((Resolve-Path 'crates/gr-tauri/icons/icon.png').Path)
 try {
     foreach ($size in 44, 150) {
         $bitmap = [Drawing.Bitmap]::new($logo, $size, $size)
@@ -129,14 +129,14 @@ $manifestXml = @"
          xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
          xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
          IgnorableNamespaces="uap mp rescap">
-  <Identity Name="pl.gamereader"
+  <Identity Name="GameReader.pl.GameReader"
             Publisher="CN=E84C5F0E-170E-4F6D-9975-959C44724B64"
             Version="$version"
             ProcessorArchitecture="x64" />
   <mp:PhoneIdentity PhoneProductId="E84C5F0E-170E-4F6D-9975-959C44724B64" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
   <Properties>
-    <DisplayName>GameReader.pl</DisplayName>
-    <PublisherDisplayName>CN=E84C5F0E-170E-4F6D-9975-959C44724B64</PublisherDisplayName>
+    <DisplayName>GameReader</DisplayName>
+    <PublisherDisplayName>GameReader.pl</PublisherDisplayName>
     <Logo>Assets\Square150x150Logo.png</Logo>
   </Properties>
   <Dependencies>
@@ -148,7 +148,7 @@ $manifestXml = @"
   </Resources>
   <Applications>
     <Application Id="GameReader" Executable="GameReader.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="GameReader.pl"
+      <uap:VisualElements DisplayName="GameReader"
                           Description="GameReader desktop client"
                           BackgroundColor="transparent"
                           Square150x150Logo="Assets\Square150x150Logo.png"

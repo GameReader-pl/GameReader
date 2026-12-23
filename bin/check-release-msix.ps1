@@ -20,7 +20,7 @@ try {
         $stream.Dispose()
     }
     $identity = $manifest.Package.Identity
-    if ($identity.Name -cne 'pl.gamereader' -or $identity.ProcessorArchitecture -cne 'x64' -or
+    if ($identity.Name -cne 'GameReader.pl.GameReader' -or $identity.ProcessorArchitecture -cne 'x64' -or
         $identity.Version -cne "$Version.0" -or
         $manifest.Package.Applications.Application.Executable -cne 'GameReader.exe') {
         throw "Expected GameReader x64 MSIX version $Version.0."
