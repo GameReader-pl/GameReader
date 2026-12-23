@@ -10,6 +10,9 @@ use super::noise_cost::is_slip;
 /// Agreeing text long enough that no other line is likely to share it all.
 /// Below it a line has to agree to its last word.
 pub(super) const MIN_SHARED_CHARS: usize = 40;
+/// Shortest line whose last number may be cut. Exports cut texts from about 30
+/// characters on; "Mam 1" stays another line than "Mam 15".
+const MIN_CUT_NUMBER_CHARS: usize = 25;
 
 /// Alignments of a prefix of the reading with a prefix of the line, by what
 /// happened so far to the current word of the line. One flag per variant.
@@ -43,6 +46,11 @@ impl States {
     /// one wrong letter: two mistakes around a space are a different word.
     fn joined_word(self) -> Self {
         self.map(|state| (state & READ != 0).then_some(state & WRONG))
+    }
+
+    /// Whether the current word can have been read with no wrong letter.
+    fn has_intact_word(self) -> bool {
+        self.0 & (1 << READ) != 0
     }
 
     fn or(self, other: Self) -> Self {
@@ -83,6 +91,29 @@ pub(super) fn opens_the_same(reading: &[char], line: &[char]) -> bool {
         let reading_is_over =
             read == reading.len() && states.iter().any(|&reached| reached != States::default());
         line_is_over || reading_is_over
+    })
+}
+
+/// Like [`says_the_same`], but the line may stop inside the last word of the
+/// reading, as packs with cut texts do ("ważna praw" for "ważna prawda"). A cut
+/// word needs a line of [`MIN_SHARED_CHARS`]; a cut number ("dzwoń na 91" for
+/// "dzwoń na 911") only [`MIN_CUT_NUMBER_CHARS`]. What is left of the word may be
+/// a single character, so it gets no wrong letter: "w" would otherwise stand for
+/// any word.
+pub(super) fn is_cut_in_the_last_word(reading: &[char], line: &[char]) -> bool {
+    if line.len() < MIN_CUT_NUMBER_CHARS || line.len() >= reading.len() {
+        return false;
+    }
+    align(reading, line, |read, states| {
+        let (said, rest) = reading.split_at(read);
+        let continues = |last: &char| match last {
+            ' ' => false,
+            digit if digit.is_numeric() => rest.iter().all(|ch| ch.is_alphanumeric()),
+            _ => line.len() >= MIN_SHARED_CHARS && rest.iter().all(|ch| ch.is_alphabetic()),
+        };
+        !rest.is_empty()
+            && said.last().is_some_and(continues)
+            && states[line.len()].has_intact_word()
     })
 }
 
@@ -197,6 +228,30 @@ mod tests {
         let line = "spotkamy się dziś wieczorem w hotelu na rogu w pokoju 1";
         assert!(opens(&format!("{line} albo w barze"), line));
         assert!(!opens(&format!("{line}2 albo w barze"), line));
+    }
+
+    #[test]
+    fn a_long_line_may_stop_inside_the_last_word() {
+        let cut = |reading: &str, line: &str| {
+            let reading: Vec<char> = reading.chars().collect();
+            let line: Vec<char> = line.chars().collect();
+            is_cut_in_the_last_word(&reading, &line)
+        };
+        let line = "spotkamy się dziś wieczorem w hotelu na rogu praw";
+        assert!(cut(&format!("{line}da"), line));
+        assert!(cut(&format!("{line}da").replace('ę', "e"), line));
+        assert!(!cut(&format!("{line}da stary"), line));
+        assert!(!cut(&format!("{line}12"), line));
+        assert!(!cut(&format!("{line}da").replace("rogu", "dole"), line));
+        assert!(!cut(line, &format!("{line}da")));
+        assert!(!cut("to pewnie", "to pewn"));
+
+        let call = "przebrała się miarka dzwonię na 9";
+        assert!(cut(&format!("{call}11"), call));
+        assert!(cut(&format!("{call}th"), call));
+        assert!(!cut(&format!("{call}11 stary"), call));
+        assert!(!cut(&call.replace('9', "811"), call));
+        assert!(!cut("mam 15", "mam 1"));
     }
 
     #[test]

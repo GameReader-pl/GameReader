@@ -2,7 +2,7 @@
 
 use super::lost_fragment::differs_by_a_fragment;
 use super::ocr_confusion::{substitution_cost, LETTER, SPACE};
-use super::word_check::says_the_same;
+use super::word_check::{is_cut_in_the_last_word, says_the_same};
 
 /// Largest cost two lines of `total_len` characters together may have and
 /// still reach `threshold`.
@@ -95,9 +95,12 @@ pub(crate) fn is_noisy_reading_of(reading: &[char], line: &[char], threshold: f6
 }
 
 /// Whether what differs is a misreading and not another sentence. Similarity
-/// says how much differs; this says whether the recognizer could have done it.
+/// says how much differs; this says whether the recognizer could have done it,
+/// or the pack stores the line with its end cut off.
 pub(super) fn is_the_same_line(reading: &[char], line: &[char]) -> bool {
-    says_the_same(reading, line) || differs_by_a_fragment(reading, line)
+    says_the_same(reading, line)
+        || is_cut_in_the_last_word(reading, line)
+        || differs_by_a_fragment(reading, line)
 }
 
 #[cfg(test)]

@@ -128,8 +128,7 @@ The full PP-OCRv6 small dictionary has 18,708 entries. The shipped recogniser
 keeps **142 dictionary entries / 144 CTC classes**, including printable ASCII,
 both cases of every Polish diacritic, and common subtitle punctuation, currency
 signs, and symbols. The two extra classes are the CTC blank and appended space.
-The canonical keep list follows the original dictionary order. The installed
-LoreSpeak dictionary (836 entries, 772 unique) was used as a coverage reference.
+The canonical keep list follows the original dictionary order.
 The seven additions to the previous slice cover plus/minus, prime and double
 prime, and the four arrow directions. The original weights do not have a
 class for the Polish opening double quotation mark.

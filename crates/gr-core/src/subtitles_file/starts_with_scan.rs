@@ -7,7 +7,7 @@ use rayon::prelude::*;
 
 use super::rows::Rows;
 use super::starts_with_hit::StartsWithHit;
-use super::word_check::{opens_the_same, says_the_same};
+use super::word_check::{is_cut_in_the_last_word, opens_the_same, says_the_same};
 
 /// Shortest agreeing run (in normalized chars) that counts as evidence on its
 /// own, when detection and entry are not simply the same short line.
@@ -105,7 +105,9 @@ impl<T: Copy + Ord + Sync + Send + ToKey> Rows<T> {
                         }
                         let line: Vec<char> =
                             entry_chars.iter().map(|&symbol| decode(symbol)).collect();
-                        if !opens_the_same(reading, &line) {
+                        if !opens_the_same(reading, &line)
+                            && !is_cut_in_the_last_word(reading, &line)
+                        {
                             return None;
                         }
                         score
