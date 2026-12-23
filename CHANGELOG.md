@@ -2,6 +2,10 @@
 
 ## [Niewydane]
 
+### Naprawione
+
+- Długie kwestie, których tekst w paczce jest ucięty w ostatnim słowie lub liczbie, nie są już pomijane w trybie dopasowania „Rozmyte (cały tekst)”.
+
 ## [2.1.1] - 2026-12-22
 
 ### Dodane
