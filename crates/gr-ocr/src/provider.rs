@@ -26,6 +26,7 @@ use crate::gates::{CaptureCadence, GateStats};
 use crate::inference_task::run_inference_task;
 use crate::preprocess::Pipeline;
 use crate::preprocess_task::{run_preprocess_task, PreprocessTaskDeps};
+use crate::sdr_colors::SdrColors;
 use crate::settings::PipelineSettings;
 
 /// Shared, single-instance text detector slot. `None` until a model is loaded;
@@ -66,6 +67,9 @@ pub enum ProviderStatus {
 pub struct RawRoiJob {
     pub name: String,
     pub crop: DynamicImage,
+    /// Set when `crop` is tone-mapped from HDR: the colour rules must read it
+    /// through this instead of directly.
+    pub sdr_colors: Option<SdrColors>,
     /// Monotonic instant this frame was captured. Threaded to the inference
     /// task so the emitted detection can anchor its end-to-end latency at the
     /// frame that first recognized the candidate, without reconstructing a

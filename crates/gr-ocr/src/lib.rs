@@ -30,6 +30,7 @@ mod preview;
 mod preview_diagnostics;
 mod provider;
 mod recognition_timing;
+mod sdr_colors;
 // Test doubles for the two model traits. Always compiled, not `#[cfg(test)]`:
 // the pipeline and provider are generic over the traits and their tests build
 // pipelines from these without pulling MNN in.
@@ -76,6 +77,7 @@ pub use provider::{
     SharedDetector, SharedRecognizer,
 };
 pub use recognition_timing::RecognitionTiming;
+pub use sdr_colors::{RuleColors, SdrColorMap, SdrColors};
 pub use settings::PipelineSettings;
 pub use types::{OcrError, OcrTextLine};
 

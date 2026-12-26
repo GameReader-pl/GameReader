@@ -11,6 +11,7 @@ mod monitor_route;
 mod readback;
 mod resolved_target;
 mod roi_batch;
+mod sdr_color_map;
 mod selector;
 mod session_cache;
 mod target_window;
@@ -23,6 +24,7 @@ use std::sync::{Arc, OnceLock, Weak};
 use std::time::Instant;
 
 use gr_core::PixelRect;
+use gr_ocr::SdrColors;
 use image::RgbaImage;
 use parking_lot::Mutex;
 use tracing::{info, warn};
@@ -162,6 +164,17 @@ impl GpuCaptureEngine {
             || TierLadder::new(self.caps).active(),
             |entry| entry.lock().ladder.active(),
         )
+    }
+
+    /// How to read SDR colours from `key`'s frames while its live session
+    /// tone-maps an HDR display; `None` for SDR sessions and the GDI tier.
+    pub(crate) fn sdr_colors(&self, key: &SessionKey) -> Option<SdrColors> {
+        let entry = self.sessions.peek(key)?;
+        let entry = entry.lock();
+        match entry.backend.as_ref()? {
+            BackendSession::Wgc(session) => session.sdr_colors(),
+            BackendSession::Dxgi { session, .. } => session.lock().sdr_colors(),
+        }
     }
 
     pub(crate) fn lease(&self, key: SessionKey) -> SessionLease {

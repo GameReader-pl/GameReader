@@ -75,7 +75,7 @@ pub async fn run_preprocess_task(deps: PreprocessTaskDeps, raw_rx: &mut mpsc::Re
     loop {
         tokio::select! {
             Some(raw) = raw_rx.recv() => {
-                let RawRoiJob { name, crop, captured_at, capture_ms } = raw;
+                let RawRoiJob { name, crop, sdr_colors, captured_at, capture_ms } = raw;
 
                 // Per-ROI preset data resolved at activate-time — one map
                 // lookup + Arc clone per frame, no preset lock or Vec scan.
@@ -92,17 +92,37 @@ pub async fn run_preprocess_task(deps: PreprocessTaskDeps, raw_rx: &mut mpsc::Re
                     continue;
                 };
 
+                // An HDR capture is tone-mapped for recognition, so its colour
+                // rules read a second image with SDR colours.
+                let rule_colors = sdr_colors
+                    .as_ref()
+                    .zip(roi.as_deref())
+                    .and_then(|(colors, roi)| colors.rule_colors(&crop, roi));
+                let paper_white_nits = rule_colors.as_ref().map(|c| c.paper_white_nits);
+                let color_crop = rule_colors.as_ref().map_or(&crop, |c| &c.image);
+
                 // Signal-mask gate (when the ROI configures signal_detection).
                 let decision = {
                     let mut states = gate_state.lock();
                     let state = state_for(&mut states, &name);
-                    pre_detect_gate(
+                    let decision = pre_detect_gate(
                         &name,
                         state,
-                        &crop,
+                        color_crop,
                         signal_cfg,
                         &stats,
-                    )
+                    );
+                    if matches!(decision, PreDetectDecision::Proceed)
+                        && state.paper_white_nits != paper_white_nits
+                    {
+                        debug!(
+                            roi = %name,
+                            ?paper_white_nits,
+                            "HDR capture: subtitle colours found at a new paper white"
+                        );
+                        state.paper_white_nits = paper_white_nits;
+                    }
+                    decision
                 };
 
                 // Adaptive-capture feedback: a frame that reaches detection
@@ -130,7 +150,7 @@ pub async fn run_preprocess_task(deps: PreprocessTaskDeps, raw_rx: &mut mpsc::Re
                     PipelineSettings::from_ocr_settings(&s).hold_max_skips
                 };
                 let hold_start = std::time::Instant::now();
-                let profile = signal_cfg.and_then(|cfg| SignalProfile::new(&crop, cfg));
+                let profile = signal_cfg.and_then(|cfg| SignalProfile::new(color_crop, cfg));
                 let held = {
                     let mut states = gate_state.lock();
                     let state = state_for(&mut states, &name);
@@ -158,7 +178,10 @@ pub async fn run_preprocess_task(deps: PreprocessTaskDeps, raw_rx: &mut mpsc::Re
                 let appearance = roi.as_deref().and_then(RoiPreset::active_line_appearance);
                 let needs_raw = roi.as_deref().is_some_and(RoiPreset::needs_raw_colors);
                 let (input, color_source) = if needs_raw {
-                    (pipeline.input_from(&crop), Some(crop))
+                    (
+                        pipeline.input_from(&crop),
+                        Some(rule_colors.map_or(crop, |c| c.image)),
+                    )
                 } else {
                     (crop, None)
                 };

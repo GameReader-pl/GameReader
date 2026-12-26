@@ -109,6 +109,10 @@ gr-tauri    →  composition root: repo/lib per call + session commands & tauri-
 
 `RoiPreset.speaker_label` (optional) removes speaker names without a names file: built-in `colon_prefix` / `bracket_prefix` / `name_line`, author `{name}` templates, and a per-line colour rule evaluated on the raw capture before recognition. Text rules only propose a strip — the pre-strip reading travels to the session and `resolve_speaker_strip` lets the pack decide. Presets without the field keep the legacy `strip_speaker_prefix` meaning exactly (colon rule only); writers keep that boolean equal to "colon pattern on" for older apps. See `crates/gr-core/AGENTS.md`, `crates/gr-ocr/AGENTS.md` (Speaker labels) and the preset editor's **Dialogi** section.
 
+### HDR captures and preset colours
+
+Preset colours are authored on SDR screenshots. A Windows HDR capture is tone-mapped for recognition, which leaves SDR white well below 255, so colour rules must never compare preset colours with the captured pixels directly: they read `gr_ocr::SdrColors::rule_colors`. The dev preview's screenshots are converted the same way before an author samples them. See `crates/gr-ocr/AGENTS.md` (`sdr_colors.rs`) and `crates/gr-os-windows/AGENTS.md` (`sdr_color_map.rs`).
+
 ### Line appearance
 
 `RoiPreset.line_appearance` (optional) drops detected lines that do not look like subtitle text, such as a licence plate inside the ROI, before recognition: text colour (share of ink matching), optional background colour, optional height as a share of the ROI. All measurements are relative to the line's own background and the ROI height, so a profile holds across resolutions and HDR/SDR (capture is 8-bit SDR on both platforms; see `docs/linux.md` HDR desktops). Authors learn it in the preset editor with **To jest napis** beside a read line, while **Zbędny tekst** is open. Heights (like mask floors/ceilings) are edited in pixels of the author's screenshot and stored as shares; see the preset-editor AGENTS.md **Thresholds in pixels**.

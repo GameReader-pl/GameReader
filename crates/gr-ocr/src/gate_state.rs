@@ -25,6 +25,9 @@ pub struct RoiGateState {
     /// Consecutive ticks the hold gate has skipped detection for. Bounded by
     /// the caller's budget so a real detection always runs eventually.
     pub held_skips: u16,
+    /// HDR captures only: paper white the subtitle colours were last found
+    /// at. Diagnostic, so a change is logged once instead of every frame.
+    pub paper_white_nits: Option<u16>,
 }
 
 impl RoiGateState {

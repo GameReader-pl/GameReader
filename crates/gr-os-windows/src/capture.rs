@@ -15,7 +15,7 @@ use std::fmt;
 use std::sync::Arc;
 
 use gr_core::{CaptureTarget, CaptureTargetInfo, RoiSpec};
-use gr_ocr::{OcrError, ScreenCapture};
+use gr_ocr::{OcrError, ScreenCapture, SdrColors};
 use image::{DynamicImage, RgbaImage};
 use parking_lot::Mutex;
 
@@ -205,6 +205,13 @@ impl ScreenCapture for WindowsCapture {
             .capture_resolved_rois(target, rois.as_slice())
             .map_err(|error| OcrError::CaptureFailed(error.to_string()))?;
         Ok(images.into_iter().map(DynamicImage::ImageRgba8).collect())
+    }
+
+    fn sdr_colors(&self, info: &CaptureTargetInfo) -> Option<SdrColors> {
+        match route(&info.target) {
+            Route::Engine(key) => engine_global().sdr_colors(&key),
+            Route::Device { .. } | Route::Unsupported(_) => None,
+        }
     }
 
     fn log_session_diagnostics(&self, info: &CaptureTargetInfo) {

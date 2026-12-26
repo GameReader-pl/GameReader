@@ -196,6 +196,7 @@ fn run_preview(
         .into_iter()
         .next()
         .ok_or_else(|| DevError::CaptureFailed("empty ROI batch".to_owned()))?;
+    let sdr_colors = capture.sdr_colors(&info);
     let capture_ms = capture_start.elapsed().as_secs_f64() * 1_000.0;
 
     // Prune cache entries outside the active preset/ROI/settings so
@@ -227,7 +228,7 @@ fn run_preview(
     let mut images = PreviewImages::default();
     let mut pipeline = pipeline_arc.lock();
     let mut outcome = pipeline
-        .recognize_one_with_timings(&roi, &crop, Some(&mut images))
+        .recognize_capture(&roi, &crop, sdr_colors.as_ref(), Some(&mut images))
         .map_err(map_ocr_error)?;
     drop(pipeline);
 

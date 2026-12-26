@@ -3,6 +3,7 @@ use std::sync::Arc;
 use gr_core::{CaptureTarget, CaptureTargetInfo, RoiSpec};
 use image::DynamicImage;
 
+use crate::sdr_colors::SdrColors;
 use crate::types::OcrError;
 
 pub trait ScreenCapture: Send + Sync + std::fmt::Debug {
@@ -22,6 +23,13 @@ pub trait ScreenCapture: Send + Sync + std::fmt::Debug {
         info: &CaptureTargetInfo,
         specs: &[RoiSpec],
     ) -> Result<Vec<DynamicImage>, OcrError>;
+
+    /// How to read SDR colours from the images last captured for `info`'s
+    /// target, when they are tone-mapped from HDR. `None` (the default) means
+    /// the images already carry SDR colours.
+    fn sdr_colors(&self, _info: &CaptureTargetInfo) -> Option<SdrColors> {
+        None
+    }
 
     /// Logs platform facts that explain capture behaviour for `info`'s
     /// target, such as the GPUs present and the one capture runs on. Called

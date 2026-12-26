@@ -2,6 +2,10 @@
 
 ## [Niewydane]
 
+### Naprawione
+
+- Przy włączonym HDR w systemie Windows lektor pomijał napisy w wielu grach, bo ich kolor nie zgadzał się z ustawieniami paczki.
+
 ## [2.1.2] - 2026-12-23
 
 ### Naprawione

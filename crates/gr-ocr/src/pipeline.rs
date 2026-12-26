@@ -20,6 +20,7 @@ use crate::preview::{PreviewImages, PreviewTimings, RecognizeOutcome};
 use crate::preview_diagnostics::{
     sort_diagnostics, FrameDiagnostics, FrameVerdict, LineDiagnostic, LineVerdict,
 };
+use crate::sdr_colors::SdrColors;
 use crate::settings::PipelineSettings;
 use crate::types::{OcrError, OcrTextLine};
 
@@ -239,9 +240,24 @@ impl OcrPipeline {
         &mut self,
         roi: &RoiPreset,
         crop: &DynamicImage,
+        images: Option<&mut PreviewImages>,
+    ) -> Result<RecognizeOutcome, OcrError> {
+        self.recognize_capture(roi, crop, None, images)
+    }
+
+    /// [`Self::recognize_one_with_timings`] for a live capture, whose colours
+    /// may have to be read through `sdr_colors` (see
+    /// [`crate::ScreenCapture::sdr_colors`]).
+    pub fn recognize_capture(
+        &mut self,
+        roi: &RoiPreset,
+        crop: &DynamicImage,
+        sdr_colors: Option<&SdrColors>,
         mut images: Option<&mut PreviewImages>,
     ) -> Result<RecognizeOutcome, OcrError> {
         let total_start = Instant::now();
+        let rule_colors = sdr_colors.and_then(|colors| colors.rule_colors(crop, roi));
+        let color_crop = rule_colors.as_ref().map_or(crop, |c| &c.image);
         // Diagnostics beyond the frame verdict (signal figures, per-line
         // verdicts, every removed line read) are paid for only when the caller
         // asked for preview images — the `recognize_one` wrapper passes `None`.
@@ -252,7 +268,7 @@ impl OcrPipeline {
             .as_ref()
             .filter(|c| !c.signals.is_empty());
         let signal_evaluation = match signal_cfg {
-            Some(cfg) if keep_raw => Some(crate::signal_mask::evaluate(crop, cfg)),
+            Some(cfg) if keep_raw => Some(crate::signal_mask::evaluate(color_crop, cfg)),
             _ => None,
         };
 
@@ -261,7 +277,7 @@ impl OcrPipeline {
             let pipeline = Pipeline::from_steps(&roi.preprocessing);
             let decision = {
                 let state = self.gate_state.entry(roi.name.clone()).or_default();
-                pre_detect_gate(&roi.name, state, crop, signal_cfg, &self.stats)
+                pre_detect_gate(&roi.name, state, color_crop, signal_cfg, &self.stats)
             };
             let phash_ms = phash_start.elapsed().as_secs_f64() * 1_000.0;
             match decision {
@@ -320,7 +336,7 @@ impl OcrPipeline {
         let (crops, appearance_rejection) = match roi.active_line_appearance() {
             Some(rule) => {
                 let split = crate::line_appearance::split_by_appearance(
-                    crop,
+                    color_crop,
                     prepared.width(),
                     prepared.height(),
                     crops,
@@ -354,7 +370,7 @@ impl OcrPipeline {
         let (crops, color_rejection) = match roi.speaker_line_color() {
             Some(rule) => {
                 let split = crate::speaker_color::split_by_color(
-                    crop,
+                    color_crop,
                     prepared.width(),
                     prepared.height(),
                     crops,

@@ -7,6 +7,7 @@ use std::time::Instant;
 
 use frame_slot::FrameSlot;
 use gr_core::PixelRect;
+use gr_ocr::SdrColors;
 use image::RgbaImage;
 use tracing::info;
 use windows::core::{factory, IInspectable, Interface, Ref};
@@ -207,6 +208,10 @@ impl WgcSession {
             self.expected_size.Width.max(1) as u32,
             self.expected_size.Height.max(1) as u32,
         )
+    }
+
+    pub(crate) fn sdr_colors(&self) -> Option<SdrColors> {
+        self.staging.tonemap().map(HdrToSdrLut::sdr_colors)
     }
 
     pub(crate) fn is_lost(&self) -> bool {

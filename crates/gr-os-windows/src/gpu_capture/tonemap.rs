@@ -9,12 +9,18 @@
 //! The mapping is per channel through a 65 536-entry table indexed by the raw
 //! half-float bit pattern, so a pixel costs three table reads. Hue shifts from
 //! per-channel mapping are irrelevant to OCR.
+//!
+//! Preset colour rules are not: they expect SDR white at 255, which this curve
+//! deliberately does not give them. They read the capture through
+//! [`super::sdr_color_map`] instead.
 
 use std::fmt;
 
+use gr_ocr::SdrColors;
 use image::RgbaImage;
 
 use super::readback::ReadbackError;
+use super::sdr_color_map;
 
 /// scRGB reference: `1.0` in the composition surface is 80 nits.
 const SCRGB_UNIT_NITS: f32 = 80.0;
@@ -45,6 +51,7 @@ pub(crate) struct HdrInfo {
 pub(crate) struct HdrToSdrLut {
     info: HdrInfo,
     table: Box<[u8]>,
+    sdr_colors: SdrColors,
 }
 
 // Not derived: the derived impl would print all 65 536 table entries.
@@ -69,11 +76,20 @@ impl HdrToSdrLut {
             FALLBACK_PEAK_NITS
         };
         let exposure = SCRGB_UNIT_NITS / sdr_white;
-        let shoulder = Shoulder::new(srgb_oetf((peak / sdr_white).clamp(MIN_WHITE, MAX_WHITE)));
+        let shoulder = Shoulder::for_display(sdr_white, peak);
         let table: Box<[u8]> = (0..=u16::MAX)
             .map(|bits| encode(f16_to_f32(bits) * exposure, shoulder))
             .collect();
-        Self { info, table }
+        Self {
+            info,
+            table,
+            sdr_colors: sdr_color_map::build(sdr_white, shoulder),
+        }
+    }
+
+    /// How the colour rules read images converted with this table.
+    pub(super) fn sdr_colors(&self) -> SdrColors {
+        self.sdr_colors.clone()
     }
 
     /// The display state this table was built for.
@@ -132,7 +148,7 @@ pub(crate) fn rgba16f_to_rgba_image(
 }
 
 /// Maps SDR-white-relative linear light to an sRGB-encoded byte.
-fn encode(linear: f32, shoulder: Shoulder) -> u8 {
+pub(super) fn encode(linear: f32, shoulder: Shoulder) -> u8 {
     if linear.is_nan() || linear <= 0.0 {
         return 0;
     }
@@ -149,13 +165,18 @@ fn encode(linear: f32, shoulder: Shoulder) -> u8 {
 /// Encoded rather than linear space, because in linear light everything above
 /// a high knee lands in the top couple dozen codes and is clipped again.
 #[derive(Debug, Clone, Copy)]
-struct Shoulder {
+pub(super) struct Shoulder {
     white: f32,
     a: f32,
     norm: f32,
 }
 
 impl Shoulder {
+    pub(super) fn for_display(sdr_white_nits: f32, peak_nits: f32) -> Self {
+        let white = (peak_nits / sdr_white_nits).clamp(MIN_WHITE, MAX_WHITE);
+        Self::new(srgb_oetf(white))
+    }
+
     fn new(white: f32) -> Self {
         let span = 1.0 - KNEE;
         let range = white - KNEE;
@@ -188,11 +209,20 @@ impl Shoulder {
             KNEE + (1.0 - KNEE) * (self.a * (encoded - KNEE)).ln_1p() / self.norm
         }
     }
+
+    /// Inverse of [`Self::apply`]; `1.0` gives the white point.
+    pub(super) fn invert(self, mapped: f32) -> f32 {
+        if mapped <= KNEE {
+            mapped
+        } else {
+            KNEE + ((mapped - KNEE) / (1.0 - KNEE) * self.norm).exp_m1() / self.a
+        }
+    }
 }
 
 /// sRGB transfer function. Above `1.0` the power segment simply continues,
 /// which is what lets [`Shoulder`] see HDR highlights in encoded units.
-fn srgb_oetf(linear: f32) -> f32 {
+pub(super) fn srgb_oetf(linear: f32) -> f32 {
     if linear <= 0.003_130_8 {
         linear * 12.92
     } else {

@@ -41,5 +41,11 @@ pub fn capture_for_target(target: &CaptureTarget) -> Result<Vec<u8>, DevError> {
     let image = capture
         .capture_full_target(&info)
         .map_err(|error| DevError::CaptureFailed(error.to_string()))?;
+    // Authors sample subtitle colours from this picture, so it must show an HDR
+    // desktop as an SDR one: those colours go into presets for every player.
+    let image = match capture.sdr_colors(&info) {
+        Some(colors) => colors.to_sdr(&image),
+        None => image,
+    };
     super::encoding::encode_png_bytes(&image)
 }

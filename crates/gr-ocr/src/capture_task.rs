@@ -13,6 +13,7 @@ use tokio::sync::{mpsc, watch};
 use crate::cadence::CONFIRMATION_GAP;
 use crate::capture::ScreenCapture;
 use crate::gates::CaptureCadence;
+use crate::sdr_colors::SdrColors;
 use crate::stage_perf::{Stage, StagePerf};
 use crate::types::OcrError;
 
@@ -26,6 +27,10 @@ pub(crate) type SharedCaptureList = Arc<PlMutex<Arc<[(String, RoiSpec)]>>>;
 /// allocation the capture task used to carry besides the screen-capture
 /// syscall itself.
 pub(crate) type SharedCaptureSpecs = Arc<PlMutex<Arc<[RoiSpec]>>>;
+
+/// One tick's named crops, and how to read their colours when they are
+/// tone-mapped from HDR.
+type CapturedTick = (Vec<(String, DynamicImage)>, Option<SdrColors>);
 
 #[allow(clippy::too_many_arguments)]
 pub async fn run_capture_task(
@@ -104,23 +109,21 @@ pub async fn run_capture_task(
         // the session log, which is the only log players send.
         let span = tracing::Span::current();
         let capture_start = Instant::now();
-        let crops = tokio::task::spawn_blocking(
-            move || -> Result<Vec<(String, DynamicImage)>, OcrError> {
-                let images = span.in_scope(|| {
-                    capture_for_blocking
-                        .capture_target_regions(&info_for_blocking, &specs_for_blocking)
-                })?;
-                let out = rois_for_blocking
-                    .iter()
-                    .zip(images)
-                    .map(|((name, _), img)| (name.clone(), img))
-                    .collect();
-                Ok(out)
-            },
-        )
+        let crops = tokio::task::spawn_blocking(move || -> Result<CapturedTick, OcrError> {
+            let images = span.in_scope(|| {
+                capture_for_blocking.capture_target_regions(&info_for_blocking, &specs_for_blocking)
+            })?;
+            let sdr_colors = capture_for_blocking.sdr_colors(&info_for_blocking);
+            let out = rois_for_blocking
+                .iter()
+                .zip(images)
+                .map(|((name, _), img)| (name.clone(), img))
+                .collect();
+            Ok((out, sdr_colors))
+        })
         .await;
-        let crops = match crops {
-            Ok(Ok(crops)) => crops,
+        let (crops, sdr_colors) = match crops {
+            Ok(Ok(captured)) => captured,
             Ok(Err(OcrError::CaptureUnavailable)) => {
                 tracing::debug!("capture unavailable — stopping capture task");
                 return;
@@ -154,6 +157,7 @@ pub async fn run_capture_task(
             let job = crate::provider::RawRoiJob {
                 name,
                 crop,
+                sdr_colors: sdr_colors.clone(),
                 captured_at,
                 capture_ms,
             };

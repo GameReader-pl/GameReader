@@ -6,6 +6,7 @@ use std::sync::Arc;
 use std::time::Instant;
 
 use gr_core::PixelRect;
+use gr_ocr::SdrColors;
 use image::RgbaImage;
 use windows::core::Interface;
 use windows::Win32::Graphics::Direct3D11::{
@@ -85,6 +86,10 @@ impl DxgiSession {
 
     pub(crate) fn hdr(&self) -> Option<HdrInfo> {
         self.staging.tonemap().map(HdrToSdrLut::info)
+    }
+
+    pub(crate) fn sdr_colors(&self) -> Option<SdrColors> {
+        self.staging.tonemap().map(HdrToSdrLut::sdr_colors)
     }
 
     pub(crate) fn is_lost(&self) -> bool {
